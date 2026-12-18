@@ -8,6 +8,7 @@ Catálogo público de sitios de muestra para comercios y empresas de la Región 
 - **Panadería Freire (Curicó):** https://cr1sdev.github.io/Demos-Web/panaderia-freire/
 - **Detalles y Delicias (Curicó):** https://cr1sdev.github.io/Demos-Web/detalles-y-delicias/
 - **Espacio Alma Curicó:** https://cr1sdev.github.io/Demos-Web/espacio-alma-curico/
+- **Clínica Veterinaria Tolwaka (Curicó):** https://cr1sdev.github.io/Demos-Web/veterinaria-tolwaka/
 - **Portafolio principal:** https://cr1sdev.github.io/
 
 ---
@@ -44,12 +45,19 @@ Demos-Web/
 │   │   ├── brownies.glb
 │   │   └── alfajores.glb
 │   └── assets/                 # Renders 3D y portada de la muestra
-└── espacio-alma-curico/
+├── espacio-alma-curico/
+│   ├── index.html
+│   ├── styles.css
+│   ├── hero-gl.js              # Orbe líquido WebGL con Three.js y shader GLSL
+│   ├── app.js                  # Fichas de protocolo, selector de zonas láser, GSAP y WhatsApp
+│   └── assets/                 # Fotografía editorial optimizada (.webp) y portada del hub
+└── veterinaria-tolwaka/
     ├── index.html
     ├── styles.css
-    ├── hero-gl.js              # Orbe líquido WebGL con Three.js y shader GLSL
-    ├── app.js                  # Fichas de protocolo, selector de zonas láser, GSAP y WhatsApp
-    └── assets/                 # Fotografía editorial optimizada (.webp) y portada del hub
+    ├── pets.js                 # Ilustraciones vectoriales SVG animables (Pancho, Mora e iconos)
+    ├── app.js                  # Estado abierto/cerrado en vivo, armador de hora, vacunas y GSAP
+    └── assets/
+        └── hub-cover.svg       # Portada vectorial para el catálogo de muestras
 ```
 
 ---

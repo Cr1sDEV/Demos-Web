@@ -38,6 +38,19 @@ export const DEMOS = [
       'Centro de estética y medicina estética en El Álamo 413: fichas de protocolo por tratamiento (ácido hialurónico, toxina, bioestimuladores, láser), selector interactivo de zonas láser, enlace directo a su agenda AgendaPro y WhatsApp.',
     highlights: 'Hero WebGL · Fichas de protocolo · Agenda + WhatsApp integrados',
   },
+  {
+    id: 'veterinaria-tolwaka',
+    title: 'Clínica Veterinaria Tolwaka',
+    city: 'Curicó, Maule',
+    category: 'Servicios',
+    status: 'Disponible',
+    path: './veterinaria-tolwaka/?v=20261218-1',
+    image: './veterinaria-tolwaka/assets/hub-cover.svg',
+    alt: 'Ilustración vectorial de perro y gata de la Clínica Veterinaria Tolwaka en Curicó',
+    summary:
+      "Clínica veterinaria en Av. O'Higgins 407: ilustraciones vectoriales animadas que siguen el cursor, estado abierto/cerrado en vivo, prestaciones interactivas, armador de hora por WhatsApp, calendario de vacunas y calculadora de edad humana.",
+    highlights: 'Mascotas SVG animadas · Horario en vivo · Agenda por WhatsApp',
+  },
 ];
 
 let currentCategory = 'all';
