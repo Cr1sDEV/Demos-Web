@@ -12,6 +12,19 @@ export const DEMOS = [
       'Muestra para panadería tradicional en Av. Freire 647: vitrina 3D interactiva para marraqueta, hallulla, empanada y torta mil hojas, reseña del premio 2025 y pedidos hacia WhatsApp.',
     highlights: 'Vitrina 3D en Three.js · Horario en vivo · Pedido por WhatsApp',
   },
+  {
+    id: 'detalles-y-delicias',
+    title: 'Detalles y Delicias',
+    city: 'Curicó, Maule',
+    category: 'Gastronomía',
+    status: 'Disponible',
+    path: './detalles-y-delicias/?v=20261218-1',
+    image: './detalles-y-delicias/assets/hub-cover.png',
+    alt: 'Torta artesanal de chocolate sin azúcar de Detalles y Delicias en Curicó',
+    summary:
+      'Repostería artesanal saludable en Yungay 98: vitrina 3D interactiva con modelos Meshy (torta de chocolate, cheesecake, brownies y alfajores), catálogo filtrable sin gluten, sin lactosa y sin azúcar, y carrito directo a WhatsApp.',
+    highlights: 'Vitrina 3D Meshy · Filtros alimentarios combinables · Pedido por WhatsApp',
+  },
 ];
 
 let currentCategory = 'all';

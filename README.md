@@ -6,6 +6,7 @@ Catálogo público de sitios de muestra para comercios y empresas de la Región 
 
 - **Portada:** https://cr1sdev.github.io/Demos-Web/
 - **Panadería Freire (Curicó):** https://cr1sdev.github.io/Demos-Web/panaderia-freire/
+- **Detalles y Delicias (Curicó):** https://cr1sdev.github.io/Demos-Web/detalles-y-delicias/
 - **Portafolio principal:** https://cr1sdev.github.io/
 
 ---
@@ -18,19 +19,30 @@ Demos-Web/
 ├── styles.css
 ├── app.js
 ├── .nojekyll
-└── panaderia-freire/
+├── panaderia-freire/
+│   ├── index.html
+│   ├── styles.css
+│   ├── scene3d.js              # Vitrina 3D con Three.js, PBR y GLTFLoader
+│   ├── app.js                  # Carta del día y pedido directo por WhatsApp
+│   ├── models/                 # Modelos .glb optimizados (Meshy)
+│   │   ├── marraqueta.glb
+│   │   ├── hallulla.glb
+│   │   ├── empanada.glb
+│   │   └── torta.glb
+│   └── assets/
+│       ├── *.webp              # Fotografías únicas por producto
+│       └── textures/           # Mapas PBR seamless (albedo, normal, roughness)
+└── detalles-y-delicias/
     ├── index.html
     ├── styles.css
-    ├── scene3d.js              # Vitrina 3D con Three.js, PBR y GLTFLoader
-    ├── app.js                  # Carta del día y pedido directo por WhatsApp
+    ├── scene3d.js              # Vitrina 3D boutique con Three.js y GLTFLoader
+    ├── app.js                  # Catálogo filtrable (sin gluten/lactosa/azúcar) y WhatsApp
     ├── models/                 # Modelos .glb optimizados (Meshy)
-    │   ├── marraqueta.glb
-    │   ├── hallulla.glb
-    │   ├── empanada.glb
-    │   └── torta.glb
-    └── assets/
-        ├── *.webp              # Fotografías únicas por producto
-        └── textures/           # Mapas PBR seamless (albedo, normal, roughness)
+    │   ├── torta-chocolate.glb
+    │   ├── cheesecake.glb
+    │   ├── brownies.glb
+    │   └── alfajores.glb
+    └── assets/                 # Renders 3D y portada de la muestra
 ```
 
 ---

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalles &amp; Delicias | Repostería artesanal saludable en Curicó</title>
+  <meta
+    name="description"
+    content="Detalles y Delicias en Yungay 98, Curicó. Repostería artesanal saludable con opciones sin gluten, sin lactosa, sin azúcar y clásicas. Explora nuestras tortas en 3D y encarga por WhatsApp."
+  />
+  <meta property="og:title" content="Detalles &amp; Delicias | Repostería artesanal saludable en Curicó" />
+  <meta
+    property="og:description"
+    content="Tortas, cheesecakes, brownies y alfajores hechos a mano en Curicó. Catálogo filtrable sin gluten, sin lactosa y sin azúcar con pedido directo a WhatsApp."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233B2A24'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23C9A15B' stroke-width='1.5' stroke-opacity='0.65'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-style='italic' font-weight='600' font-size='26' fill='%23FBF5EE'%3ED%26D%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=20261218-1" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#vitrina-3d" class="brand" aria-label="Inicio Detalles y Delicias">
+        <span class="brand-monogram" aria-hidden="true">D&amp;D</span>
+        <span class="brand-text">
+          <span class="brand-name">Detalles &amp; Delicias</span>
+          <span class="brand-sub">Repostería artesanal · Curicó</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#vitrina-3d">Vitrina 3D</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#encargos">Encargos</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://instagram.com/detalles_y_delicias_"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-ig"
+          aria-label="Instagram de Detalles y Delicias"
+        >
+          @detalles_y_delicias_
+        </a>
+        <button type="button" class="cart-trigger" id="open-cart-btn" aria-controls="order-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Mi pedido</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Hero + Vitrina 3D -->
+    <section class="hero" id="vitrina-3d">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-location">Yungay 98, Curicó · 5,0 ★ en Google</p>
+          <h1>Repostería artesanal saludable para disfrutar sin culpas.</h1>
+          <p class="hero-lead">
+            Horneamos a mano tortas, cheesecakes, brownies y alfajores con opciones
+            <strong>sin gluten, sin lactosa y sin azúcar añadida</strong>, además de nuestras
+            recetas tradicionales. Gira nuestras piezas destacadas en 3D y arma tu pedido directo a
+            WhatsApp.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#catalogo" class="btn btn-primary" id="hero-catalog-btn">
+              Explorar catálogo saludable
+            </a>
+            <a
+              href="https://wa.me/56975149129?text=Hola%20Detalles%20y%20Delicias%2C%20quisiera%20consultar%20por%20disponibilidad%20y%20encargos."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+              id="hero-wa-btn"
+            >
+              Pedir por WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-trust" aria-label="Resumen de confianza">
+            <div class="trust-stars" aria-hidden="true">★★★★★</div>
+            <p>
+              <strong>5,0 estrellas</strong> en 18 reseñas verificadas en Google Maps ·
+              Elaboración fresca por encargo en Curicó.
+            </p>
+          </div>
+        </div>
+
+        <!-- Vitrina 3D Boutique -->
+        <div class="stage-cabinet" id="stage-frame">
+          <div class="stage-viewport">
+            <div class="stage-aura" aria-hidden="true"></div>
+            <canvas
+              id="pastry-canvas"
+              class="pastry-canvas"
+              aria-label="Vitrina 3D interactiva de tortas y repostería de Detalles y Delicias"
+            ></canvas>
+
+            <div class="stage-loader" id="stage-loader" aria-live="polite">
+              <span class="loader-ring" aria-hidden="true"></span>
+              <span id="stage-loader-text">Preparando vitrina 3D…</span>
+            </div>
+
+            <div class="webgl-fallback" id="webgl-fallback" hidden>
+              <img
+                src="./assets/torta-chocolate-3d.png"
+                alt="Torta de chocolate sin azúcar de Detalles y Delicias"
+                id="fallback-stage-img"
+              />
+            </div>
+
+            <div class="stage-controls-hint">
+              <span id="stage-drag-hint">Arrastra para girar · Rueda para acercar</span>
+            </div>
+          </div>
+
+          <div class="stage-panel">
+            <div class="stage-switcher" role="tablist" aria-label="Seleccionar producto en 3D">
+              <button
+                type="button"
+                class="model-chip is-active"
+                id="btn-model-torta-chocolate"
+                data-model="torta-chocolate"
+                role="tab"
+                aria-selected="true"
+              >
+                Torta chocolate
+              </button>
+              <button
+                type="button"
+                class="model-chip"
+                id="btn-model-cheesecake"
+                data-model="cheesecake"
+                role="tab"
+                aria-selected="false"
+              >
+                Cheesecake
+              </button>
+              <button
+                type="button"
+                class="model-chip"
+                id="btn-model-brownies"
+                data-model="brownies"
+                role="tab"
+                aria-selected="false"
+              >
+                Brownies
+              </button>
+              <button
+                type="button"
+                class="model-chip"
+                id="btn-model-alfajores"
+                data-model="alfajores"
+                role="tab"
+                aria-selected="false"
+              >
+                Alfajores
+              </button>
+            </div>
+
+            <div class="stage-details">
+              <div class="stage-info">
+                <div class="stage-badges" id="stage-badges"></div>
+                <div class="stage-heading-row">
+                  <strong class="stage-title" id="model-caption">Torta de chocolate y frambuesa</strong>
+                  <span class="stage-price" id="model-price">$28.900</span>
+                </div>
+                <p class="stage-subcaption" id="model-subcaption">
+                  Bizcocho húmedo de cacao amargo 70%, ganache brillante sin azúcar añadida y frambuesas frescas.
+                </p>
+              </div>
+              <div class="stage-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="add-active-3d-btn">
+                  + Agregar al pedido
+                </button>
+                <a
+                  href="https://wa.me/56975149129"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost btn-sm"
+                  id="wa-active-3d-btn"
+                >
+                  Consultar esta pieza
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Franja de valor: Repostería saludable -->
+    <section class="pillars-strip" aria-label="Pilares de nuestra repostería saludable">
+      <div class="container">
+        <ul class="pillars-grid">
+          <li class="pillar-item">
+            <span class="pillar-icon pillar-sage" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Sin gluten</strong>
+              <span>Harinas de almendra, arroz y avena certificada.</span>
+            </div>
+          </li>
+          <li class="pillar-item">
+            <span class="pillar-icon pillar-rose" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Sin lactosa</strong>
+              <span>Cremas vegetales y preparaciones libres de lácteos.</span>
+            </div>
+          </li>
+          <li class="pillar-item">
+            <span class="pillar-icon pillar-gold" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l2.4 4.86L20 8.6l-4 3.9.94 5.5L12 15.4 7.06 18 8 12.5 4 8.6l5.6-.74L12 3z"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Sin azúcar añadida</strong>
+              <span>Endulzados con alulosa, tagatosa o fruta natural.</span>
+            </div>
+          </li>
+          <li class="pillar-item">
+            <span class="pillar-icon pillar-cocoa" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Hecho a mano en Curicó</strong>
+              <span>Tandas pequeñas, fruta de temporada y cariño real.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Catálogo filtrable por restricción alimentaria -->
+    <section class="catalog-section" id="catalogo">
+      <div class="container">
+        <div class="catalog-top">
+          <div class="catalog-intro">
+            <h2>Carta filtrable según tu alimentación</h2>
+            <p class="catalog-subtitle">
+              Combina los filtros que necesites para ver exactamente qué puedes disfrutar.
+              <span class="price-disclaimer">Precios referenciales de demostración.</span>
+            </p>
+          </div>
+          <p class="catalog-count" id="catalog-count" aria-live="polite">Mostrando 12 productos</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar por restricción alimentaria">
+          <button
+            type="button"
+            class="filter-chip is-active"
+            id="filter-all"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            Todos
+          </button>
+          <button
+            type="button"
+            class="filter-chip"
+            id="filter-sin-gluten"
+            data-filter="sin-gluten"
+            aria-pressed="false"
+          >
+            <span class="chip-dot dot-sage" aria-hidden="true"></span>
+            Sin gluten
+          </button>
+          <button
+            type="button"
+            class="filter-chip"
+            id="filter-sin-lactosa"
+            data-filter="sin-lactosa"
+            aria-pressed="false"
+          >
+            <span class="chip-dot dot-rose" aria-hidden="true"></span>
+            Sin lactosa
+          </button>
+          <button
+            type="button"
+            class="filter-chip"
+            id="filter-sin-azucar"
+            data-filter="sin-azucar"
+            aria-pressed="false"
+          >
+            <span class="chip-dot dot-gold" aria-hidden="true"></span>
+            Sin azúcar
+          </button>
+          <button
+            type="button"
+            class="filter-chip"
+            id="filter-tradicional"
+            data-filter="tradicional"
+            aria-pressed="false"
+          >
+            <span class="chip-dot dot-cocoa" aria-hidden="true"></span>
+            Tradicional
+          </button>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+
+        <div class="catalog-empty" id="catalog-empty" hidden>
+          <p class="empty-title">Ningún producto reúne todos esos filtros a la vez.</p>
+          <p class="empty-desc">
+            Si buscas una combinación especial (por ejemplo, una receta tradicional adaptada sin
+            gluten o sin lactosa), la preparamos a pedido por WhatsApp.
+          </p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn">
+              Ver todos los productos
+            </button>
+            <a
+              href="https://wa.me/56975149129?text=Hola%20Detalles%20y%20Delicias%2C%20busco%20una%20torta%20con%20restricciones%20alimentarias%20especiales."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+            >
+              Consultar receta a pedido
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Encargos personalizados -->
+    <section class="custom-section" id="encargos">
+      <div class="container">
+        <div class="custom-card">
+          <div class="custom-copy">
+            <h2>Tortas y mesas dulces a medida</h2>
+            <p>
+              Cumpleaños, bautizos, aniversarios o celebraciones familiares donde todos puedan
+              compartir el mismo postre. Adaptamos rellenos, decoración y tamaño según tus
+              alergias o preferencias.
+            </p>
+            <ul class="custom-highlights">
+              <li>Porciones desde 10 hasta 40 personas</li>
+              <li>Alternativas aptas para celíacos, intolerantes a la lactosa y diabéticos</li>
+              <li>Retiro coordinado en Yungay 98, Curicó</li>
+            </ul>
+            <a
+              href="https://wa.me/56975149129?text=Hola%20Detalles%20y%20Delicias%2C%20quisiera%20cotizar%20un%20encargo%20personalizado%20(fecha%2C%20porciones%20y%20restricciones)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              id="custom-wa-btn"
+            >
+              Cotizar encargo por WhatsApp
+            </a>
+          </div>
+
+          <aside class="rating-panel" aria-label="Valoración en Google Maps">
+            <div class="rating-score">5,0</div>
+            <div class="rating-stars" aria-label="Cinco de cinco estrellas">★★★★★</div>
+            <p class="rating-meta">18 reseñas verificadas en Google Maps</p>
+            <p class="rating-copy">
+              Reconocidas en Curicó por la calidad de los ingredientes, la puntualidad en cada
+              encargo y el sabor casero incluso en nuestras líneas sin azúcar ni gluten.
+            </p>
+            <div class="rating-links">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Detalles+y+Delicias+Yungay+98+Curic%C3%B3"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver reseñas en Google
+              </a>
+              <a
+                href="https://descubrecurico.cl/directory/detalles-y-delicias/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ficha en Descubre Curicó
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ubicación y contacto -->
+    <section class="location-section" id="ubicacion">
+      <div class="container location-grid">
+        <div class="location-info">
+          <h2>Encuéntranos en el centro de Curicó</h2>
+          <p class="location-lead">
+            Retira tus encargos frescos en nuestra dirección en calle Yungay o escríbenos por
+            WhatsApp para coordinar disponibilidad del día.
+          </p>
+
+          <dl class="contact-list">
+            <div>
+              <dt>Dirección</dt>
+              <dd>Yungay 98, Curicó, Región del Maule</dd>
+            </div>
+            <div>
+              <dt>WhatsApp directo</dt>
+              <dd>
+                <a href="https://wa.me/56975149129" target="_blank" rel="noopener noreferrer">
+                  +56 9 7514 9129
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd>
+                <a
+                  href="https://instagram.com/detalles_y_delicias_"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  @detalles_y_delicias_
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Directorio local</dt>
+              <dd>
+                <a
+                  href="https://descubrecurico.cl/directory/detalles-y-delicias/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Descubre Curicó
+                </a>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="location-actions">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Yungay+98,+Curic%C3%B3,+Chile"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              Abrir en Google Maps
+            </a>
+            <a
+              href="https://instagram.com/detalles_y_delicias_"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost btn-sm"
+            >
+              Ver fotos en Instagram
+            </a>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            title="Mapa de ubicación de Detalles y Delicias en Yungay 98, Curicó"
+            src="https://www.google.com/maps?q=Yungay+98,+Curic%C3%B3&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Detalles &amp; Delicias</strong>
+        <span>Repostería artesanal saludable · Yungay 98, Curicó</span>
+      </div>
+      <div class="footer-meta">
+        <span>
+          Demo por
+          <a href="https://cr1sdev.github.io/Demos-Web/" target="_blank" rel="noopener noreferrer">
+            Cristóbal Soto (@Cr1sDEV)
+          </a>
+        </span>
+        <a href="../" class="footer-back">Ver más demos</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a
+    href="https://wa.me/56975149129?text=Hola%20Detalles%20y%20Delicias%2C%20quisiera%20hacer%20una%20consulta."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-fab"
+    id="wa-fab"
+    aria-label="Escribir por WhatsApp a Detalles y Delicias"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.78 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
+    </svg>
+    <span class="wa-fab-label">WhatsApp</span>
+  </a>
+
+  <!-- Barra flotante del carrito cuando hay productos -->
+  <div class="floating-cart-bar" id="floating-cart-bar" hidden>
+    <div class="floating-cart-inner">
+      <div class="floating-cart-info">
+        <span class="floating-kicker">Tu pedido</span>
+        <strong id="floating-cart-summary">0 productos · $0</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="floating-open-btn">
+        Ver y enviar
+      </button>
+    </div>
+  </div>
+
+  <!-- Carrito lateral con <dialog> nativo -->
+  <dialog
+    class="order-drawer"
+    id="order-drawer"
+    closedby="any"
+    aria-labelledby="drawer-title"
+  >
+    <div class="drawer-shell">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-sub">Detalles &amp; Delicias · Yungay 98, Curicó</span>
+          <h1 class="drawer-title" id="drawer-title">Tu pedido</h1>
+        </div>
+        <button
+          type="button"
+          class="icon-close-btn"
+          id="close-drawer-btn"
+          aria-label="Cerrar panel de pedido"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-empty" id="drawer-empty">
+          <p class="drawer-empty-title">Tu bolsa está vacía.</p>
+          <p class="drawer-empty-sub">
+            Agrega tortas, brownies o alfajores desde la vitrina o el catálogo para generar tu
+            mensaje listo para WhatsApp.
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm" id="drawer-browse-btn">
+            Ir al catálogo
+          </button>
+        </div>
+
+        <ul class="drawer-items" id="drawer-items"></ul>
+
+        <div class="order-form-section" id="order-form-section" hidden>
+          <div class="form-row">
+            <label class="field">
+              <span>Tu nombre (opcional)</span>
+              <input
+                type="text"
+                id="customer-name"
+                placeholder="Ej. Francisca Muñoz"
+                maxlength="60"
+                autocomplete="name"
+              />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Fecha estimada de retiro o entrega (opcional)</span>
+              <input type="date" id="customer-date" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Notas, alergias o dedicatoria (opcional)</span>
+              <textarea
+                id="customer-note"
+                rows="2"
+                maxlength="180"
+                placeholder="Ej. Alergia a frutos secos, mensaje de feliz cumpleaños, horario de retiro…"
+              ></textarea>
+            </label>
+          </div>
+
+          <div class="whatsapp-preview-box">
+            <span class="preview-label">Vista previa del mensaje para WhatsApp</span>
+            <pre id="whatsapp-preview"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-total-row">
+          <span>Subtotal referencial</span>
+          <strong id="drawer-total">$0</strong>
+        </div>
+        <div class="drawer-actions">
+          <a
+            href="https://wa.me/56975149129"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-full is-disabled"
+            id="whatsapp-order-link"
+            aria-disabled="true"
+          >
+            Enviar pedido por WhatsApp
+          </a>
+          <div class="drawer-secondary-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-order-btn" disabled>
+              Copiar texto
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-cart-btn" disabled>
+              Vaciar bolsa
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js?v=20261218-1"></script>
+</body>
+</html>
