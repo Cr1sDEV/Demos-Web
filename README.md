@@ -23,6 +23,9 @@ Demos-Web/
     ├── styles.css
     ├── scene3d.js              # Vitrina 3D con Three.js, PBR y GLTFLoader
     ├── app.js                  # Carta del día y pedido directo por WhatsApp
+    ├── models/                 # Modelos .glb optimizados (Meshy)
+    │   ├── marraqueta.glb
+    │   └── torta.glb
     └── assets/
         ├── *.webp              # Fotografías únicas por producto
         └── textures/           # Mapas PBR seamless (albedo, normal, roughness)
@@ -30,21 +33,21 @@ Demos-Web/
 
 ---
 
-## Integrar modelos `.glb` generados en Meshy (opcional)
+## Modelos `.glb` de Meshy e integración
 
-La vitrina 3D de Panadería Freire (`panaderia-freire/scene3d.js`) ya incluye `GLTFLoader` listo para cargar archivos `.glb` externos sin modificar la escena:
+La vitrina 3D de Panadería Freire (`panaderia-freire/scene3d.js`) ya carga de forma asíncrona `panaderia-freire/models/marraqueta.glb` y `panaderia-freire/models/torta.glb` con respaldo procedural automático:
 
-1. Guarda tus archivos exportados desde Meshy dentro de `panaderia-freire/models/` (por ejemplo `marraqueta.glb`, `hallulla.glb`, `empanada.glb`, `torta.glb`).
-2. En `panaderia-freire/scene3d.js`, asigna la ruta correspondiente dentro de `EXTERNAL_GLB_MODELS`:
+1. Para reemplazar o sumar otra pieza (por ejemplo `hallulla.glb` o `empanada.glb`), guarda el archivo optimizado dentro de `panaderia-freire/models/`.
+2. En `panaderia-freire/scene3d.js`, asigna su configuración dentro de `EXTERNAL_GLB_MODELS`:
    ```js
    const EXTERNAL_GLB_MODELS = {
-     marraqueta: './models/marraqueta.glb',
-     hallulla: './models/hallulla.glb',
-     empanada: './models/empanada.glb',
-     torta: './models/torta.glb',
+     marraqueta: { url: './models/marraqueta.glb', rotY: 0, maxHoriz: 2.48, maxVert: 1.42 },
+     hallulla: null,
+     empanada: null,
+     torta: { url: './models/torta.glb', rotY: 0, maxHoriz: 2.38, maxVert: 1.48 },
    };
    ```
-3. Cada modelo `.glb` se centrará, escalará y apoyará automáticamente sobre la superficie de estudio con sombras suaves e iluminación `RoomEnvironment`. Si una clave permanece en `null`, se muestra la malla esculpida con texturas PBR.
+3. Cada `.glb` se centra, escala, rota (`rotY`) y apoya automáticamente sobre la superficie de estudio con sombras suaves e iluminación `RoomEnvironment`. Mientras carga o si permanece en `null`, se muestra la malla procedural con texturas PBR.
 
 ---
 

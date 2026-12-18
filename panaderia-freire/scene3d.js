@@ -12,7 +12,7 @@ const MODEL_META = {
   hallulla: {
     tag: 'Para el desayuno y la once',
     title: 'Hallulla tradicional',
-    subcaption: 'Masa sobada de grosor parejo, orilla enharinada y su clásico punteado de tenedor.',
+    subcaption: 'Disco grueso de masa sobada, borde blanco mate y picado tradicional.',
     fallbackImg: './assets/hallulla-pan.webp',
     fallbackAlt: 'Hallullas doradas de Panadería Freire',
     productId: 'hallulla-1kg',
@@ -20,7 +20,7 @@ const MODEL_META = {
   empanada: {
     tag: 'Mejor Empanada de Curicó 2025',
     title: 'Empanada de pino horneada',
-    subcaption: 'Masa delgada quebradiza, repulgue trenzado a mano y pino jugoso de carne picada.',
+    subcaption: 'Masa delgada quebradiza, doblez tradicional con pliegues y cachos dorados, y pino jugoso de carne picada.',
     fallbackImg: './assets/empanada-pino.webp',
     fallbackAlt: 'Empanada de pino horneada de Panadería Freire',
     productId: 'empanada-pino',
@@ -35,13 +35,21 @@ const MODEL_META = {
   },
 };
 
-// Opcional: asignar rutas locales './models/archivo.glb' al exportar piezas desde Meshy.
+// Rutas locales './models/archivo.glb' de piezas generadas con Meshy (con fallback procedural).
 const EXTERNAL_GLB_MODELS = {
-  marraqueta: null,
+  marraqueta: { url: './models/marraqueta.glb', rotY: 0, maxHoriz: 2.48, maxVert: 1.42 },
   hallulla: null,
   empanada: null,
-  torta: null,
+  torta: { url: './models/torta.glb', rotY: 0, maxHoriz: 2.38, maxVert: 1.48 },
 };
+
+// Exact top pinhole coordinates matching hallulla-top-albedo.webp & hallulla-top-normal.webp
+const HALLULLA_PINHOLES = [
+  [-0.42, -0.58], [-0.13, -0.62], [0.17, -0.59], [0.44, -0.52],
+  [-0.66, -0.24], [-0.34, -0.19], [-0.02, -0.25], [0.31, -0.20], [0.64, -0.26],
+  [-0.64, 0.19], [-0.30, 0.24], [0.04, 0.17], [0.37, 0.23], [0.67, 0.17],
+  [-0.41, 0.54], [-0.10, 0.59], [0.21, 0.55], [0.48, 0.49],
+];
 
 let state = {
   ready: false,
@@ -114,10 +122,11 @@ function fbm3(x, y, z, octaves = 3) {
 }
 
 /* ---------- Texture & Geometry Helpers ---------- */
-function loadPBRSet(loader, prefix, repeatX = 2, repeatY = 2) {
+function loadPBRSet(loader, prefix, repeatX = 1, repeatY = 1, wrap = true) {
+  const wrapMode = wrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
   const cfg = (tex, isSRGB) => {
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
+    tex.wrapS = wrapMode;
+    tex.wrapT = wrapMode;
     tex.repeat.set(repeatX, repeatY);
     tex.anisotropy = 4;
     if (isSRGB) tex.colorSpace = THREE.SRGBColorSpace;
@@ -143,7 +152,7 @@ function applyShadows(root) {
       obj.castShadow = true;
       obj.receiveShadow = true;
       if (obj.material && typeof obj.material.envMapIntensity === 'number') {
-        obj.material.envMapIntensity = 0.8;
+        obj.material.envMapIntensity = 0.78;
       }
     }
   });
@@ -179,7 +188,7 @@ function buildMarraquetaModel(texLoader) {
   const mat = new THREE.MeshStandardMaterial({
     map: pbr.map,
     normalMap: pbr.normalMap,
-    normalScale: new THREE.Vector2(1.05, 1.05),
+    normalScale: new THREE.Vector2(1.02, 1.02),
     roughnessMap: pbr.roughnessMap,
     roughness: 0.94,
     metalness: 0.0,
@@ -193,10 +202,10 @@ function buildMarraquetaModel(texLoader) {
   const uv = geo.attributes.uv;
   const colors = new Float32Array(pos.count * 3);
 
-  const colLight = new THREE.Color('#f7ebd8');
-  const colGold = new THREE.Color('#f0c88f');
-  const colToast = new THREE.Color('#c9823c');
-  const colBase = new THREE.Color('#a0744d');
+  const colLight = new THREE.Color('#fcf4e6');
+  const colGold = new THREE.Color('#f7dfb4');
+  const colToast = new THREE.Color('#d6934c');
+  const colBase = new THREE.Color('#b08256');
   const tmpColor = new THREE.Color();
 
   for (let i = 0; i < pos.count; i++) {
@@ -249,7 +258,7 @@ function buildMarraquetaModel(texLoader) {
 
     const highMask = Math.max(0, Math.min(1, (py - 0.26) / 0.52));
     const cleftPale = Math.max(cleftZ * 0.9, cleftX * 0.68) * (oy > -0.1 ? 1 : 0.3);
-    const toastFactor = Math.max(0, Math.min(1, highMask * 0.62 + oreja * 0.3 + warp * 0.2));
+    const toastFactor = Math.max(0, Math.min(1, highMask * 0.6 + oreja * 0.28 + warp * 0.18));
 
     tmpColor.copy(colGold).lerp(colToast, toastFactor);
     if (cleftPale > 0.05) {
@@ -257,7 +266,7 @@ function buildMarraquetaModel(texLoader) {
     }
     if (py < 0.12) {
       const aoT = 1 - Math.max(0, py / 0.12);
-      tmpColor.lerp(colBase, aoT * 0.48);
+      tmpColor.lerp(colBase, aoT * 0.42);
     }
 
     colors[i * 3] = tmpColor.r;
@@ -276,199 +285,242 @@ function buildMarraquetaModel(texLoader) {
   return normalizeAndGround(group, 2.45, 1.35);
 }
 
-/* ---------- 2. Hallulla Tradicional (Pair with Concave Fork Dimples) ---------- */
-function buildSingleHallulla(mat, seedOffset = 0, radiusScale = 1.0) {
-  const geo = new THREE.SphereGeometry(1, 136, 84);
-  geo.rotateZ(Math.PI / 2);
+/* ---------- 2. Hallulla Tradicional (Thick Cylindrical Disc, White Sidewall + Dotted Golden Top) ---------- */
+function buildStampedHallullaMesh(topMat, sideMat, seedOffset = 0, radiusScale = 1.0) {
+  const radialSegs = 96;
+  const profile = [];
 
-  const pos = geo.attributes.position;
-  const uv = geo.attributes.uv;
-  const colors = new Float32Array(pos.count * 3);
-
-  const colSide = new THREE.Color('#f7eedf');
-  const colTop = new THREE.Color('#edd1a4');
-  const colToast = new THREE.Color('#c98e52');
-  const colDimple = new THREE.Color('#9e5c22');
-  const colBase = new THREE.Color('#a47952');
-  const tmpColor = new THREE.Color();
-
-  const forkPoints = [];
-  const rows = [-0.54, -0.18, 0.18, 0.54];
-  rows.forEach((rz, ri) => {
-    const cols = ri === 0 || ri === 3 ? [-0.36, 0, 0.36] : [-0.52, -0.18, 0.18, 0.52];
-    cols.forEach((rx) => {
-      const jx = rx + hash3(rx * 10 + seedOffset, ri, 1) * 0.028 - 0.014;
-      const jz = rz + hash3(rx * 10 + seedOffset, ri, 2) * 0.028 - 0.014;
-      forkPoints.push([jx * radiusScale, jz * radiusScale]);
+  // 1. Flat oven bottom (r: 0 -> 0.88, y: 0)
+  for (let i = 0; i <= 6; i++) {
+    const t = i / 6;
+    profile.push({ r: Math.max(0.0005, t * 0.88), y: 0.0, isTop: false });
+  }
+  // 2. Soft bottom bevel (r: 0.88 -> 0.99, y: 0 -> 0.06)
+  for (let i = 1; i <= 4; i++) {
+    const t = i / 4;
+    const ang = t * Math.PI * 0.5;
+    profile.push({
+      r: 0.88 + Math.sin(ang) * 0.11,
+      y: 0.06 * (1 - Math.cos(ang)),
+      isTop: false,
     });
-  });
+  }
+  // 3. Tall pale matte-white vertical cylindrical dough sidewall (y: 0.06 -> 0.34)
+  for (let i = 1; i <= 10; i++) {
+    const t = i / 10;
+    const bulge = Math.sin(t * Math.PI) * 0.028;
+    profile.push({
+      r: 0.99 + bulge,
+      y: 0.06 + t * 0.28,
+      isTop: false,
+    });
+  }
+  const sideEndRing = profile.length - 1;
 
-  for (let i = 0; i < pos.count; i++) {
-    const ox = pos.getX(i);
-    const oy = pos.getY(i);
-    const oz = pos.getZ(i);
-
-    const ang = Math.atan2(oz, ox);
-    const rimRipple = 1 + 0.024 * Math.sin(ang * 5 + seedOffset) + 0.014 * fbm3(ox * 2 + seedOffset, 0, oz * 2, 2);
-    const rad = 1.04 * radiusScale * rimRipple;
-
-    const px = ox * rad;
-    const pz = oz * rad;
-    const rNorm = Math.min(1.05, Math.hypot(px, pz) / (1.04 * radiusScale));
-    const plateau = 1 - Math.pow(rNorm, 5.2) * 0.42;
-
-    let py = 0;
-    let holeDepth = 0;
-    if (oy <= 0) {
-      const bt = -oy;
-      py = 0.13 * (1 - Math.pow(bt, 1.8));
-    } else {
-      const topCurve = Math.pow(oy, 0.52) * 0.21 * plateau;
-      const subtleWave = 0.013 * fbm3(px * 3.1 + seedOffset, 0.4, pz * 3.1, 3);
-      py = 0.13 + topCurve + subtleWave;
-
-      for (let k = 0; k < forkPoints.length; k++) {
-        const dx = px - forkPoints[k][0];
-        const dz = pz - forkPoints[k][1];
-        const d2 = dx * dx + dz * dz;
-        if (d2 < 0.028) {
-          const dent = Math.exp(-d2 / 0.0024);
-          const halo = Math.exp(-Math.pow(Math.sqrt(d2) - 0.068, 2) / 0.0014);
-          py -= 0.068 * dent;
-          py += 0.011 * halo;
-          holeDepth = Math.max(holeDepth, dent);
-        }
-      }
-    }
-
-    pos.setXYZ(i, px, py, pz);
-    const [u, v] = domeUV(px, py, pz, -0.65, 1.02);
-    uv.setXY(i, u, v);
-
-    const mottling = fbm3(px * 2.8 + seedOffset, 1.2, pz * 2.8, 3);
-    const waistMask = Math.exp(-Math.pow((oy - 0.02) / 0.28, 2)) * Math.max(0, rNorm - 0.62) / 0.38;
-    tmpColor.copy(colTop).lerp(colToast, Math.max(0, Math.min(1, 0.32 + mottling * 0.32)));
-    if (waistMask > 0.05) {
-      tmpColor.lerp(colSide, Math.min(0.85, waistMask * 0.85));
-    }
-    if (holeDepth > 0.04) {
-      tmpColor.lerp(colDimple, Math.min(0.86, holeDepth * 0.86));
-    }
-    if (oy < -0.25) {
-      tmpColor.lerp(colBase, Math.min(0.55, (-oy - 0.25) * 0.7));
-    }
-
-    colors[i * 3] = tmpColor.r;
-    colors[i * 3 + 1] = tmpColor.g;
-    colors[i * 3 + 2] = tmpColor.b;
+  // 4. Rounded upper shoulder (r: 0.99 -> 0.86, y: 0.34 -> 0.42)
+  for (let i = 1; i <= 5; i++) {
+    const t = i / 5;
+    const ang = t * Math.PI * 0.5;
+    profile.push({
+      r: 0.86 + Math.cos(ang) * 0.13,
+      y: 0.34 + Math.sin(ang) * 0.08,
+      isTop: true,
+    });
+  }
+  // 5. Gently pillowed smooth top plateau (r: 0.86 -> 0.0, y: 0.42 -> 0.46)
+  for (let i = 1; i <= 22; i++) {
+    const t = i / 22;
+    const r = (1 - t) * 0.86;
+    const rNorm = r / 0.86;
+    const crown = 0.042 * (1 - rNorm * rNorm);
+    profile.push({
+      r: Math.max(0.0005, r),
+      y: 0.42 + crown,
+      isTop: true,
+    });
   }
 
-  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  const positions = [];
+  const uvs = [];
+  const colors = [];
+  const topIndices = [];
+  const sideIndices = [];
+
+  const colClean = new THREE.Color('#ffffff');
+  const colWarmSide = new THREE.Color('#f7f2ea');
+  const colPinShadow = new THREE.Color('#e6d2b8');
+  const tmpColor = new THREE.Color();
+
+  for (let ri = 0; ri < profile.length; ri++) {
+    const p = profile[ri];
+    for (let j = 0; j <= radialSegs; j++) {
+      const theta = (j / radialSegs) * Math.PI * 2;
+      const organicR =
+        p.r *
+        radiusScale *
+        (1 +
+          0.014 * Math.sin(theta * 5 + seedOffset) +
+          0.01 * fbm3(Math.cos(theta) * 2.1 + seedOffset, p.y * 2, Math.sin(theta) * 2.1, 2));
+
+      const px = Math.cos(theta) * organicR;
+      const pz = Math.sin(theta) * organicR;
+      let py = p.y * radiusScale;
+      let dimpleMask = 0;
+
+      if (p.isTop) {
+        py += 0.008 * fbm3(px * 2.8 + seedOffset, 0.5, pz * 2.8, 2);
+        for (let k = 0; k < HALLULLA_PINHOLES.length; k++) {
+          const hx = HALLULLA_PINHOLES[k][0] * radiusScale;
+          const hz = HALLULLA_PINHOLES[k][1] * radiusScale;
+          const d2 = (px - hx) * (px - hx) + (pz - hz) * (pz - hz);
+          if (d2 < 0.024) {
+            const dent = Math.exp(-d2 / 0.0024);
+            py -= 0.022 * radiusScale * dent;
+            dimpleMask = Math.max(dimpleMask, dent);
+          }
+        }
+        uvs.push(0.5 + px / (2.02 * radiusScale), 0.5 + pz / (2.02 * radiusScale));
+        tmpColor.copy(colClean).lerp(colPinShadow, dimpleMask * 0.45);
+      } else {
+        uvs.push((j / radialSegs) * 2.0, py / (0.38 * radiusScale));
+        tmpColor.copy(colWarmSide);
+        if (py < 0.04) {
+          tmpColor.multiplyScalar(0.92 + (py / 0.04) * 0.08);
+        }
+      }
+
+      positions.push(px, py, pz);
+      colors.push(tmpColor.r, tmpColor.g, tmpColor.b);
+    }
+  }
+
+  const ringStride = radialSegs + 1;
+  for (let ri = 0; ri < profile.length - 1; ri++) {
+    const targetList = ri < sideEndRing ? sideIndices : topIndices;
+    for (let j = 0; j < radialSegs; j++) {
+      const a = ri * ringStride + j;
+      const b = (ri + 1) * ringStride + j;
+      const c = (ri + 1) * ringStride + (j + 1);
+      const d = ri * ringStride + (j + 1);
+      targetList.push(a, b, d, b, c, d);
+    }
+  }
+
+  const allIndices = [...topIndices, ...sideIndices];
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geo.setIndex(allIndices);
+  geo.clearGroups();
+  geo.addGroup(0, topIndices.length, 0);
+  geo.addGroup(topIndices.length, sideIndices.length, 1);
   geo.computeVertexNormals();
-  return new THREE.Mesh(geo, mat);
+
+  return new THREE.Mesh(geo, [topMat, sideMat]);
 }
 
 function buildHallullaModel(texLoader) {
-  const pbr = loadPBRSet(texLoader, 'hallulla', 1.8, 1.8);
-  const mat = new THREE.MeshStandardMaterial({
-    map: pbr.map,
-    normalMap: pbr.normalMap,
-    normalScale: new THREE.Vector2(0.95, 0.95),
-    roughnessMap: pbr.roughnessMap,
-    roughness: 0.95,
+  const topPBR = loadPBRSet(texLoader, 'hallulla-top', 1, 1, false);
+  const topMat = new THREE.MeshStandardMaterial({
+    map: topPBR.map,
+    normalMap: topPBR.normalMap,
+    normalScale: new THREE.Vector2(1.15, 1.15),
+    roughnessMap: topPBR.roughnessMap,
+    roughness: 0.94,
+    metalness: 0.0,
+    vertexColors: true,
+  });
+
+  const sidePBR = loadPBRSet(texLoader, 'hallulla-side', 1, 1, true);
+  const sideMat = new THREE.MeshStandardMaterial({
+    map: sidePBR.map,
+    normalMap: sidePBR.normalMap,
+    normalScale: new THREE.Vector2(0.55, 0.55),
+    roughnessMap: sidePBR.roughnessMap,
+    roughness: 0.98,
     metalness: 0.0,
     vertexColors: true,
   });
 
   const group = new THREE.Group();
 
-  const h1 = buildSingleHallulla(mat, 1.4, 1.0);
-  h1.position.set(-0.32, 0, 0.08);
-  h1.rotation.y = 0.22;
-  group.add(h1);
+  // Base pair resting flat
+  const hLeft = buildStampedHallullaMesh(topMat, sideMat, 1.1, 0.95);
+  hLeft.position.set(-0.46, 0, -0.2);
+  hLeft.rotation.y = 0.45;
+  group.add(hLeft);
 
-  const h2 = buildSingleHallulla(mat, 7.9, 0.94);
-  h2.rotation.set(0.14, -0.35, -0.26);
-  h2.updateMatrixWorld(true);
-  const b2 = new THREE.Box3().setFromObject(h2);
-  h2.position.set(0.64, -b2.min.y, -0.14);
-  group.add(h2);
+  const hRight = buildStampedHallullaMesh(topMat, sideMat, 5.7, 0.93);
+  hRight.position.set(0.46, 0, -0.24);
+  hRight.rotation.y = 1.25;
+  group.add(hRight);
 
-  return normalizeAndGround(group, 2.5, 1.2);
+  // Hero hallulla tilted naturally across the front stack so both thick white edge and dotted golden top shine
+  const hHero = buildStampedHallullaMesh(topMat, sideMat, 9.3, 1.0);
+  hHero.rotation.set(0.245, 0.32, -0.04);
+  hHero.updateMatrixWorld(true);
+  const heroBox = new THREE.Box3().setFromObject(hHero);
+  hHero.position.set(0.02, -heroBox.min.y, 0.25);
+  group.add(hHero);
+
+  return normalizeAndGround(group, 2.52, 1.38);
 }
 
-/* ---------- 3. Empanada de Pino (Sculpted Belly + Seamless Braided Repulgue) ---------- */
-function buildContinuousRepulgueGeometry() {
-  const uSteps = 190;
-  const rSteps = 20;
+/* ---------- 3. Empanada de Pino (Traditional Chilean Folded Rectangular w/ Pliegues & Cachos) ---------- */
+function buildLoftedFoldGeometry(uSteps, rSteps, sampleStationFn, colorFn) {
   const positions = [];
   const uvs = [];
   const colors = [];
   const indices = [];
 
-  const colDough = new THREE.Color('#f0c581');
-  const colToasted = new THREE.Color('#ba6d2a');
-  const colCrease = new THREE.Color('#d89d52');
-  const tmpColor = new THREE.Color();
-
-  const sampleCurve = (u) => {
-    const taper = Math.sqrt(Math.max(0.01, 1 - u * u));
-    const x = u * 1.44;
-    // Recessed slightly into pinched front body rim for zero air gap
-    const zFront = 0.9 * taper + 0.085 * (1 - u * u) - 0.16;
-    const y = 0.088 + 0.025 * (1 - u * u);
-    return new THREE.Vector3(x, y, zFront);
-  };
+  // Sample orientation check to guarantee outward CCW triangles
+  const s0 = sampleStationFn(0.48);
+  const s1 = sampleStationFn(0.52);
+  const tangent0 = new THREE.Vector3().subVectors(s1.base, s0.base).normalize();
+  const up0 = new THREE.Vector3().subVectors(s0.tip, s0.base).normalize();
+  const crossCheck = new THREE.Vector3().crossVectors(tangent0, up0);
+  const flipU = crossCheck.dot(s0.outDir) < 0;
 
   for (let i = 0; i <= uSteps; i++) {
-    const frac = i / uSteps;
-    const u = -0.95 + frac * 1.9;
-    const pt = sampleCurve(u);
-    const ptNext = sampleCurve(Math.min(0.96, u + 0.01));
-    const ptPrev = sampleCurve(Math.max(-0.96, u - 0.01));
+    const rawFrac = i / uSteps;
+    const uFrac = flipU ? 1 - rawFrac : rawFrac;
+    const st = sampleStationFn(uFrac);
 
-    const tangent = new THREE.Vector3().subVectors(ptNext, ptPrev).normalize();
-    const up = new THREE.Vector3(0, 1, 0);
-    const outward = new THREE.Vector3().crossVectors(up, tangent).normalize();
-
-    const tipTaper = Math.pow(Math.max(0.04, Math.sin(frac * Math.PI)), 0.36);
-    const baseRadius = 0.095 * tipTaper;
+    const endPinch = Math.pow(Math.max(0, Math.sin(uFrac * Math.PI)), 0.36);
 
     for (let j = 0; j <= rSteps; j++) {
       const vFrac = j / rSteps;
       const theta = vFrac * Math.PI * 2;
 
-      const braidFreq = 22;
-      const braidWave = Math.sin(frac * Math.PI * 2 * braidFreq + theta * 2.0);
-      const secondaryPleat = Math.cos(frac * Math.PI * 2 * braidFreq - theta);
-      const rMod = 1 + 0.25 * braidWave + 0.08 * secondaryPleat;
+      const sinT = Math.sin(theta);
+      const cosT = Math.cos(theta);
+      const s = (sinT + 1) * 0.5; // 0 = tucked base, 1 = top folded edge
 
-      const rx = Math.cos(theta) * baseRadius * rMod * 1.38;
-      const ry = Math.sin(theta) * baseRadius * rMod * 0.66;
+      const pt = new THREE.Vector3().lerpVectors(st.base, st.tip, s);
+      // Rounded dough flap profile: slightly thicker at bottom fold, crisp soft lip along upper crest
+      const thicknessProfile = 0.68 + 0.48 * (1 - s * 0.55);
+      const off = cosT * st.halfThick * thicknessProfile * endPinch;
+      pt.addScaledVector(st.outDir, off);
 
-      const vx = pt.x + outward.x * rx;
-      const vy = Math.max(0.008, pt.y + up.y * ry);
-      const vz = pt.z + outward.z * rx;
+      pt.y = Math.max(0.004, pt.y);
+      positions.push(pt.x, pt.y, pt.z);
 
-      positions.push(vx, vy, vz);
-      uvs.push(frac * 4.5, vFrac);
+      const [uvx, uvy] = domeUV(pt.x, pt.y, pt.z, -0.5, 1.0);
+      uvs.push(uvx, uvy);
 
-      const ridge = Math.max(0, Math.min(1, 0.5 + 0.5 * braidWave));
-      tmpColor.copy(colCrease).lerp(colDough, ridge);
-      if (Math.sin(theta) > 0.25 && ridge > 0.55) {
-        tmpColor.lerp(colToasted, (ridge - 0.55) * 0.9);
-      }
-      colors.push(tmpColor.r, tmpColor.g, tmpColor.b);
+      const col = colorFn(uFrac, s, off);
+      colors.push(col.r, col.g, col.b);
     }
   }
 
-  const ringVerts = rSteps + 1;
+  const ringStride = rSteps + 1;
   for (let i = 0; i < uSteps; i++) {
     for (let j = 0; j < rSteps; j++) {
-      const a = i * ringVerts + j;
-      const b = (i + 1) * ringVerts + j;
-      const c = (i + 1) * ringVerts + (j + 1);
-      const d = i * ringVerts + (j + 1);
+      const a = i * ringStride + j;
+      const b = (i + 1) * ringStride + j;
+      const c = (i + 1) * ringStride + (j + 1);
+      const d = i * ringStride + (j + 1);
       indices.push(a, b, d, b, c, d);
     }
   }
@@ -482,88 +534,71 @@ function buildContinuousRepulgueGeometry() {
   return geo;
 }
 
-function buildEmpanadaModel(texLoader) {
-  const pbr = loadPBRSet(texLoader, 'empanada', 1.85, 1.85);
-  const pastryMat = new THREE.MeshStandardMaterial({
-    map: pbr.map,
-    normalMap: pbr.normalMap,
-    normalScale: new THREE.Vector2(0.95, 0.95),
-    roughnessMap: pbr.roughnessMap,
-    roughness: 0.7,
-    metalness: 0.02,
-    vertexColors: true,
-  });
+function buildEmpanadaBellyGeometry() {
+  const geo = new THREE.SphereGeometry(1, 144, 96);
+  geo.rotateZ(Math.PI / 2);
 
-  const bodyGeo = new THREE.SphereGeometry(1, 136, 84);
-  bodyGeo.rotateZ(Math.PI / 2);
-
-  const pos = bodyGeo.attributes.position;
-  const uv = bodyGeo.attributes.uv;
+  const pos = geo.attributes.position;
+  const uv = geo.attributes.uv;
   const colors = new Float32Array(pos.count * 3);
 
-  const colGolden = new THREE.Color('#f3d194');
-  const colToasted = new THREE.Color('#cc8036');
-  const colPale = new THREE.Color('#f8e7c7');
-  const colBase = new THREE.Color('#b6814b');
+  const colPale = new THREE.Color('#faedd0');
+  const colButter = new THREE.Color('#f0d290');
+  const colGolden = new THREE.Color('#d49344');
+  const colPin = new THREE.Color('#6f4419');
   const tmpColor = new THREE.Color();
-
-  const steamVents = [
-    [-0.18, 0.04],
-    [-0.05, 0.06],
-    [0.08, 0.06],
-    [0.2, 0.03],
-  ];
 
   for (let i = 0; i < pos.count; i++) {
     const ox = pos.getX(i);
     const oy = pos.getY(i);
     const oz = pos.getZ(i);
 
-    const u = ox;
-    const taper = Math.max(0.05, Math.sqrt(Math.max(0, 1 - u * u)));
-    const px = u * 1.46;
+    // Map circular horizontal slice to a soft rounded-rectangle pillow so belly meets side & front folds seamlessly
+    const rXZ = Math.hypot(ox, oz);
+    let sx = ox;
+    let sz = oz;
+    if (rXZ > 1e-4) {
+      const l4 = Math.pow(Math.pow(Math.abs(ox), 4) + Math.pow(Math.abs(oz), 4), 0.25);
+      const squircle = rXZ / Math.max(1e-4, l4);
+      const blend = 0.86;
+      sx = ox * lerp(1, squircle, blend);
+      sz = oz * lerp(1, squircle, blend);
+    }
 
-    const zBack = -0.34 * taper - 0.04;
-    const zFront = 0.96 * taper + 0.095 * (1 - u * u);
-    const t = (oz + 1) * 0.5;
-    const pz = zBack + (zFront - zBack) * t - 0.16;
+    const px = sx * 0.94;
+    const bowZ = -0.055 * sx * sx;
+    const pz = sz * 0.41 + bowZ;
 
-    const rimPinch = t > 0.68 ? Math.max(0.18, 1 - ((t - 0.68) / 0.32) * 0.82) : 1;
-    const organicFill = 1 + 0.1 * fbm3(px * 2.1 + 1.5, oy, pz * 2.1, 3);
-    const centerPlump = (1 + 0.24 * (1 - u * u) * Math.sin(t * Math.PI)) * organicFill;
+    const radialSq = Math.min(1, sx * sx * 0.82 + sz * sz * 0.88);
+    const centerFill = Math.pow(Math.max(0, 1 - radialSq * 0.84), 0.62);
+    const doughRipple = 0.018 * fbm3(px * 2.4 + 3.1, oy * 1.8, pz * 2.4, 3);
 
     let py = 0;
-    let ventMask = 0;
+    let pinMask = 0;
     if (oy <= 0) {
-      py = 0.085 * (1 - Math.pow(-oy, 1.5));
+      py = 0.065 * (1 - Math.pow(-oy, 1.55));
     } else {
-      py = 0.085 + oy * 0.68 * centerPlump * rimPinch;
-      for (let v = 0; v < steamVents.length; v++) {
-        const dx = px - steamVents[v][0];
-        const dz = pz - steamVents[v][1];
-        const d2 = dx * dx + dz * dz;
-        if (d2 < 0.012) {
-          const dent = Math.exp(-d2 / 0.001);
-          py -= 0.04 * dent;
-          ventMask = Math.max(ventMask, dent);
-        }
+      const slope = 0.09 + 0.46 * centerFill;
+      py = 0.065 + Math.pow(oy, 0.72) * slope + doughRipple * Math.min(1, oy * 2.2);
+
+      const d2 = px * px + (pz + 0.025) * (pz + 0.025);
+      if (d2 < 0.0065) {
+        const dent = Math.exp(-d2 / 0.00075);
+        py -= 0.042 * dent;
+        pinMask = dent;
       }
     }
 
     pos.setXYZ(i, px, py, pz);
-
-    const [uu, vv] = domeUV(px, py, pz, -0.56, 1.04);
+    const [uu, vv] = domeUV(px, py, pz, -0.55, 1.04);
     uv.setXY(i, uu, vv);
 
-    const crestHeat = Math.max(0, Math.min(1, (py - 0.24) / 0.52));
-    const flakeNoise = fbm3(px * 3.8, oy * 2.0, pz * 3.8, 2) * 0.16;
-    tmpColor.copy(colPale).lerp(colGolden, Math.min(1, crestHeat * 0.85 + 0.4));
-    tmpColor.lerp(colToasted, Math.max(0, Math.min(1, crestHeat * 0.48 + flakeNoise)));
-    if (ventMask > 0.05) {
-      tmpColor.lerp(colToasted, Math.min(0.82, ventMask * 0.82));
-    }
-    if (py < 0.09) {
-      tmpColor.lerp(colBase, (1 - Math.max(0, py / 0.09)) * 0.45);
+    const crestHeat = Math.max(0, Math.min(1, (py - 0.28) / 0.34));
+    const blush = Math.max(0, fbm3(px * 2.2, 1.1, pz * 2.2, 2)) * 0.25;
+    tmpColor.copy(colPale).lerp(colButter, Math.min(1, crestHeat * 0.68 + 0.35));
+    tmpColor.lerp(colGolden, Math.max(0, Math.min(0.62, crestHeat * 0.4 + blush)));
+    if (pinMask > 0.05) {
+      tmpColor.lerp(colPin, Math.min(0.88, pinMask * 0.88));
     }
 
     colors[i * 3] = tmpColor.r;
@@ -571,21 +606,105 @@ function buildEmpanadaModel(texLoader) {
     colors[i * 3 + 2] = tmpColor.b;
   }
 
-  bodyGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  bodyGeo.computeVertexNormals();
-
-  const group = new THREE.Group();
-  group.add(new THREE.Mesh(bodyGeo, pastryMat));
-
-  const repulgueGeo = buildContinuousRepulgueGeometry();
-  const repulgueMesh = new THREE.Mesh(repulgueGeo, pastryMat);
-  group.add(repulgueMesh);
-  group.rotation.y = 0.28;
-
-  return normalizeAndGround(group, 2.45, 1.35);
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  geo.computeVertexNormals();
+  return geo;
 }
 
-/* ---------- 4. Torta Mil Hojas Manjar-Nuez (Warm Caramel Manjar + Hojarasca) ---------- */
+function buildSideFoldGeometry(side) {
+  const colDough = new THREE.Color('#f7e8c4');
+  const colLip = new THREE.Color('#cb8438');
+  const tmpColor = new THREE.Color();
+
+  return buildLoftedFoldGeometry(
+    48,
+    24,
+    (frac) => {
+      const z = lerp(-0.37, 0.34, frac);
+      const env = Math.sin(frac * Math.PI);
+      const bowSide = -0.045;
+
+      const baseX = side * (0.91 + 0.04 * Math.sin(frac * Math.PI * 0.65));
+      const base = new THREE.Vector3(baseX, 0.03, z + bowSide);
+
+      const foldHeight = 0.14 + 0.25 * Math.pow(env, 0.55);
+      const tipX = side * (0.76 - 0.04 * env);
+      const tip = new THREE.Vector3(tipX, foldHeight, z + bowSide);
+
+      const outDir = new THREE.Vector3(side * 0.94, 0.34, 0).normalize();
+      return { base, tip, outDir, halfThick: 0.064 };
+    },
+    (_uFrac, s) => {
+      tmpColor.copy(colDough).lerp(colLip, Math.pow(Math.max(0, s), 1.8) * 0.68);
+      return tmpColor;
+    }
+  );
+}
+
+function buildFrontFoldGeometry() {
+  const colDough = new THREE.Color('#f6e4bc');
+  const colCrease = new THREE.Color('#ead096');
+  const colCacho = new THREE.Color('#c47b30');
+  const tmpColor = new THREE.Color();
+
+  return buildLoftedFoldGeometry(
+    88,
+    24,
+    (frac) => {
+      const x = lerp(-1.05, 1.05, frac);
+      const uBody = Math.max(-1.0, Math.min(1.0, x / 0.94));
+      const bowZ = -0.055 * uBody * uBody;
+
+      const cachoT = Math.max(0, (Math.abs(x) - 0.8) / 0.25);
+      const cachoSmooth = cachoT * cachoT * (3 - 2 * cachoT);
+
+      const baseZ = 0.375 + bowZ - 0.03 * cachoSmooth;
+      const base = new THREE.Vector3(x, 0.025, baseZ);
+
+      const centerArc = 0.31 + 0.03 * (1 - uBody * uBody);
+      const handmadeWave = 0.01 * Math.sin(x * 3.8 + 0.4);
+      const tipY = centerArc * (1 - 0.52 * cachoSmooth) + handmadeWave;
+      const tipZ = 0.26 + bowZ + 0.06 * cachoSmooth;
+      const tip = new THREE.Vector3(x, tipY, tipZ);
+
+      const outDir = new THREE.Vector3((x < 0 ? -0.14 : 0.14) * cachoSmooth, 0.34, 0.93).normalize();
+      return { base, tip, outDir, halfThick: 0.068 * (1 - 0.36 * cachoSmooth) };
+    },
+    (uFrac, s) => {
+      const x = lerp(-1.05, 1.05, uFrac);
+      const cachoT = Math.max(0, (Math.abs(x) - 0.8) / 0.25);
+      tmpColor.copy(colCrease).lerp(colDough, 0.65);
+      const lipFactor = s > 0.65 ? Math.pow((s - 0.65) / 0.35, 1.4) * 0.78 : 0;
+      tmpColor.lerp(colCacho, Math.min(0.88, lipFactor + cachoT * 0.5));
+      return tmpColor;
+    }
+  );
+}
+
+function buildEmpanadaModel(texLoader) {
+  const pbr = loadPBRSet(texLoader, 'empanada-chile', 1.6, 1.6, true);
+  const pastryMat = new THREE.MeshStandardMaterial({
+    map: pbr.map,
+    normalMap: pbr.normalMap,
+    normalScale: new THREE.Vector2(0.55, 0.55),
+    roughnessMap: pbr.roughnessMap,
+    roughness: 0.78,
+    metalness: 0.01,
+    vertexColors: true,
+    side: THREE.DoubleSide,
+  });
+
+  const group = new THREE.Group();
+  group.add(new THREE.Mesh(buildEmpanadaBellyGeometry(), pastryMat));
+  group.add(new THREE.Mesh(buildSideFoldGeometry(-1), pastryMat));
+  group.add(new THREE.Mesh(buildSideFoldGeometry(1), pastryMat));
+  group.add(new THREE.Mesh(buildFrontFoldGeometry(), pastryMat));
+
+  group.rotation.y = 0.08;
+  return normalizeAndGround(group, 2.48, 1.32);
+}
+
+/* ---------- 4. Torta Mil Hojas Manjar-Nuez (Warm Caramel Dulce de Leche) ---------- */
 function buildWavyDiscGeometry(radius, height, radialRipple, vertRipple, seed, colCenter, colRim) {
   const geo = new THREE.CylinderGeometry(radius, radius, height, 72, 1, false);
   const pos = geo.attributes.position;
@@ -690,17 +809,20 @@ function buildTortaModel(texLoader) {
     vertexColors: true,
   });
 
+  // Authentic warm toasted caramel dulce de leche manjar (not orange-red)
   const manjarMat = new THREE.MeshStandardMaterial({
-    color: '#c97c3b',
-    roughness: 0.34,
+    color: '#b57740',
+    normalMap: hojPBR.normalMap,
+    normalScale: new THREE.Vector2(0.18, 0.18),
+    roughness: 0.36,
     metalness: 0.02,
     vertexColors: true,
   });
 
   const colHojIn = new THREE.Color('#faeccf');
   const colHojRim = new THREE.Color('#dfb072');
-  const colManIn = new THREE.Color('#e8a864');
-  const colManRim = new THREE.Color('#bd7030');
+  const colManIn = new THREE.Color('#d6a066');
+  const colManRim = new THREE.Color('#8a5123');
 
   let curY = 0.088;
   for (let i = 0; i < 7; i++) {
@@ -731,7 +853,7 @@ function buildTortaModel(texLoader) {
   topGlaze.position.y = curY + 0.01;
   group.add(topGlaze);
 
-  const nutMat = new THREE.MeshStandardMaterial({ color: '#a36c3d', roughness: 0.82 });
+  const nutMat = new THREE.MeshStandardMaterial({ color: '#9c683a', roughness: 0.82 });
   const nutBase = new THREE.IcosahedronGeometry(0.058, 1);
   const nPos = nutBase.attributes.position;
   for (let i = 0; i < nPos.count; i++) {
@@ -755,7 +877,7 @@ function buildTortaModel(texLoader) {
     group.add(nut);
   }
 
-  const berryMat = new THREE.MeshStandardMaterial({ color: '#a81c32', roughness: 0.34, metalness: 0.02 });
+  const berryMat = new THREE.MeshStandardMaterial({ color: '#9e1b30', roughness: 0.34, metalness: 0.02 });
   const leafMat = new THREE.MeshStandardMaterial({ color: '#45592b', roughness: 0.78 });
   const berrySpots = [
     [0.02, 0.03, 0.1],
@@ -775,11 +897,38 @@ function buildTortaModel(texLoader) {
 }
 
 /* ---------- GLTF / GLB Optional Loader (Meshy Ready) ---------- */
-async function loadGLBModel(url, GLTFLoader) {
+async function loadGLBModel(cfg, GLTFLoader) {
+  const opts = typeof cfg === 'string'
+    ? { url: cfg, rotY: 0, maxHoriz: 2.45, maxVert: 1.45 }
+    : cfg;
   const loader = new GLTFLoader();
-  const gltf = await loader.loadAsync(url);
-  const root = gltf.scene || new THREE.Group();
-  return normalizeAndGround(root, 2.45, 1.45);
+  const gltf = await loader.loadAsync(opts.url);
+  const rawRoot = gltf.scene || new THREE.Group();
+
+  const lightsToRemove = [];
+  rawRoot.traverse((node) => {
+    if (node.isLight) {
+      lightsToRemove.push(node);
+    } else if (node.isMesh) {
+      node.castShadow = true;
+      node.receiveShadow = true;
+      const mats = Array.isArray(node.material) ? node.material : [node.material];
+      mats.forEach((mat) => {
+        if (mat && typeof mat === 'object' && 'envMapIntensity' in mat) {
+          mat.envMapIntensity = 0.65;
+          mat.needsUpdate = true;
+        }
+      });
+    }
+  });
+  lightsToRemove.forEach((light) => light.parent && light.parent.remove(light));
+
+  rawRoot.updateMatrixWorld(true);
+  const wrapper = new THREE.Group();
+  if (opts.rotY) rawRoot.rotation.y = opts.rotY;
+  wrapper.add(rawRoot);
+
+  return normalizeAndGround(wrapper, opts.maxHoriz || 2.45, opts.maxVert || 1.45);
 }
 
 /* ---------- Stage HUD & Public API ---------- */
@@ -896,7 +1045,6 @@ export async function initBakery3D({ onModelChange } = {}) {
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 30);
   camera.position.set(0, 1.98, 4.4);
 
-  // Soft overhead-angled natural daylight lighting
   const hemiLight = new THREE.HemisphereLight('#fffaf2', '#d1c2af', 0.85);
   scene.add(hemiLight);
 
@@ -966,24 +1114,13 @@ export async function initBakery3D({ onModelChange } = {}) {
   };
 
   const models = {};
-  await Promise.all(
-    Object.keys(MODEL_META).map(async (k) => {
-      let mesh = null;
-      if (EXTERNAL_GLB_MODELS[k]) {
-        try {
-          mesh = await loadGLBModel(EXTERNAL_GLB_MODELS[k], GLTFLoader);
-        } catch (err) {
-          console.warn(`No se pudo cargar GLB para ${k}, usando malla esculpida:`, err);
-        }
-      }
-      if (!mesh) {
-        mesh = proceduralBuilders[k]();
-      }
-      mesh.visible = k === state.activeKey;
-      stageGroup.add(mesh);
-      models[k] = mesh;
-    })
-  );
+  Object.keys(MODEL_META).forEach((k) => {
+    const mesh = proceduralBuilders[k]();
+    mesh.userData.source = 'procedural';
+    mesh.visible = k === state.activeKey;
+    stageGroup.add(mesh);
+    models[k] = mesh;
+  });
 
   state.ready = true;
   state.renderer = renderer;
@@ -1029,4 +1166,35 @@ export async function initBakery3D({ onModelChange } = {}) {
   }
 
   animate();
+
+  // Carga asíncrona no bloqueante de modelos .glb de Meshy con respaldo procedural
+  Promise.all(
+    Object.keys(MODEL_META).map(async (k) => {
+      const cfg = EXTERNAL_GLB_MODELS[k];
+      if (!cfg) return;
+      try {
+        const glbMesh = await loadGLBModel(cfg, GLTFLoader);
+        glbMesh.userData.source = 'glb';
+        const prev = models[k];
+        if (prev) {
+          stageGroup.remove(prev);
+        }
+        glbMesh.visible = k === state.activeKey;
+        stageGroup.add(glbMesh);
+        models[k] = glbMesh;
+        if (k === state.activeKey) {
+          state.switchAnim = 1;
+        }
+      } catch (err) {
+        console.warn(`No se pudo cargar GLB para ${k}, usando malla esculpida:`, err);
+        if (!models[k]) {
+          const fallback = proceduralBuilders[k]();
+          fallback.userData.source = 'procedural';
+          fallback.visible = k === state.activeKey;
+          stageGroup.add(fallback);
+          models[k] = fallback;
+        }
+      }
+    })
+  );
 }
