@@ -38,8 +38,8 @@ const MODEL_META = {
 // Rutas locales './models/archivo.glb' de piezas generadas con Meshy (con fallback procedural).
 const EXTERNAL_GLB_MODELS = {
   marraqueta: { url: './models/marraqueta.glb', rotY: 0, maxHoriz: 2.48, maxVert: 1.42 },
-  hallulla: null,
-  empanada: null,
+  hallulla: { url: './models/hallulla.glb', rotY: 0.82, maxHoriz: 2.44, maxVert: 1.38 },
+  empanada: { url: './models/empanada.glb', rotX: -Math.PI / 2, rotY: Math.PI, maxHoriz: 2.52, maxVert: 1.25 },
   torta: { url: './models/torta.glb', rotY: 0, maxHoriz: 2.38, maxVert: 1.48 },
 };
 
@@ -905,6 +905,7 @@ async function loadGLBModel(cfg, GLTFLoader) {
   const gltf = await loader.loadAsync(opts.url);
   const rawRoot = gltf.scene || new THREE.Group();
 
+  const envIntensity = opts.envMapIntensity ?? 0.65;
   const lightsToRemove = [];
   rawRoot.traverse((node) => {
     if (node.isLight) {
@@ -915,7 +916,7 @@ async function loadGLBModel(cfg, GLTFLoader) {
       const mats = Array.isArray(node.material) ? node.material : [node.material];
       mats.forEach((mat) => {
         if (mat && typeof mat === 'object' && 'envMapIntensity' in mat) {
-          mat.envMapIntensity = 0.65;
+          mat.envMapIntensity = envIntensity;
           mat.needsUpdate = true;
         }
       });
@@ -925,7 +926,10 @@ async function loadGLBModel(cfg, GLTFLoader) {
 
   rawRoot.updateMatrixWorld(true);
   const wrapper = new THREE.Group();
+  rawRoot.rotation.order = 'YXZ';
+  if (opts.rotX) rawRoot.rotation.x = opts.rotX;
   if (opts.rotY) rawRoot.rotation.y = opts.rotY;
+  if (opts.rotZ) rawRoot.rotation.z = opts.rotZ;
   wrapper.add(rawRoot);
 
   return normalizeAndGround(wrapper, opts.maxHoriz || 2.45, opts.maxVert || 1.45);

@@ -25,6 +25,8 @@ Demos-Web/
     ├── app.js                  # Carta del día y pedido directo por WhatsApp
     ├── models/                 # Modelos .glb optimizados (Meshy)
     │   ├── marraqueta.glb
+    │   ├── hallulla.glb
+    │   ├── empanada.glb
     │   └── torta.glb
     └── assets/
         ├── *.webp              # Fotografías únicas por producto
@@ -35,19 +37,19 @@ Demos-Web/
 
 ## Modelos `.glb` de Meshy e integración
 
-La vitrina 3D de Panadería Freire (`panaderia-freire/scene3d.js`) ya carga de forma asíncrona `panaderia-freire/models/marraqueta.glb` y `panaderia-freire/models/torta.glb` con respaldo procedural automático:
+La vitrina 3D de Panadería Freire (`panaderia-freire/scene3d.js`) carga de forma asíncrona los 4 modelos `.glb` desde `panaderia-freire/models/` (`marraqueta.glb`, `hallulla.glb`, `empanada.glb`, `torta.glb`) con respaldo procedural automático:
 
-1. Para reemplazar o sumar otra pieza (por ejemplo `hallulla.glb` o `empanada.glb`), guarda el archivo optimizado dentro de `panaderia-freire/models/`.
-2. En `panaderia-freire/scene3d.js`, asigna su configuración dentro de `EXTERNAL_GLB_MODELS`:
+1. Para actualizar cualquiera de las piezas, reemplaza el archivo optimizado correspondiente dentro de `panaderia-freire/models/`.
+2. En `panaderia-freire/scene3d.js`, ajusta su ruta, rotación (`rotY`) o dimensiones máximas dentro de `EXTERNAL_GLB_MODELS`:
    ```js
    const EXTERNAL_GLB_MODELS = {
      marraqueta: { url: './models/marraqueta.glb', rotY: 0, maxHoriz: 2.48, maxVert: 1.42 },
-     hallulla: null,
-     empanada: null,
+     hallulla: { url: './models/hallulla.glb', rotY: 0, maxHoriz: 2.44, maxVert: 1.38 },
+     empanada: { url: './models/empanada.glb', rotY: 0, maxHoriz: 2.52, maxVert: 1.36 },
      torta: { url: './models/torta.glb', rotY: 0, maxHoriz: 2.38, maxVert: 1.48 },
    };
    ```
-3. Cada `.glb` se centra, escala, rota (`rotY`) y apoya automáticamente sobre la superficie de estudio con sombras suaves e iluminación `RoomEnvironment`. Mientras carga o si permanece en `null`, se muestra la malla procedural con texturas PBR.
+3. Cada `.glb` se centra, escala, rota (`rotY`) y apoya automáticamente sobre la superficie de estudio con sombras suaves e iluminación `RoomEnvironment`. Mientras carga o si ocurre algún error de red, se muestra la malla procedural con texturas PBR.
 
 ---
 
