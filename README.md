@@ -7,6 +7,7 @@ Catálogo público de sitios de muestra para comercios y empresas de la Región 
 - **Portada:** https://cr1sdev.github.io/Demos-Web/
 - **Panadería Freire (Curicó):** https://cr1sdev.github.io/Demos-Web/panaderia-freire/
 - **Detalles y Delicias (Curicó):** https://cr1sdev.github.io/Demos-Web/detalles-y-delicias/
+- **Espacio Alma Curicó:** https://cr1sdev.github.io/Demos-Web/espacio-alma-curico/
 - **Portafolio principal:** https://cr1sdev.github.io/
 
 ---
@@ -32,17 +33,23 @@ Demos-Web/
 │   └── assets/
 │       ├── *.webp              # Fotografías únicas por producto
 │       └── textures/           # Mapas PBR seamless (albedo, normal, roughness)
-└── detalles-y-delicias/
+├── detalles-y-delicias/
+│   ├── index.html
+│   ├── styles.css
+│   ├── scene3d.js              # Vitrina 3D boutique con Three.js y GLTFLoader
+│   ├── app.js                  # Catálogo filtrable (sin gluten/lactosa/azúcar) y WhatsApp
+│   ├── models/                 # Modelos .glb optimizados (Meshy)
+│   │   ├── torta-chocolate.glb
+│   │   ├── cheesecake.glb
+│   │   ├── brownies.glb
+│   │   └── alfajores.glb
+│   └── assets/                 # Renders 3D y portada de la muestra
+└── espacio-alma-curico/
     ├── index.html
     ├── styles.css
-    ├── scene3d.js              # Vitrina 3D boutique con Three.js y GLTFLoader
-    ├── app.js                  # Catálogo filtrable (sin gluten/lactosa/azúcar) y WhatsApp
-    ├── models/                 # Modelos .glb optimizados (Meshy)
-    │   ├── torta-chocolate.glb
-    │   ├── cheesecake.glb
-    │   ├── brownies.glb
-    │   └── alfajores.glb
-    └── assets/                 # Renders 3D y portada de la muestra
+    ├── hero-gl.js              # Orbe líquido WebGL con Three.js y shader GLSL
+    ├── app.js                  # Fichas de protocolo, selector de zonas láser, GSAP y WhatsApp
+    └── assets/                 # Fotografía editorial optimizada (.webp) y portada del hub
 ```
 
 ---

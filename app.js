@@ -25,6 +25,19 @@ export const DEMOS = [
       'Repostería artesanal saludable en Yungay 98: vitrina 3D interactiva con modelos Meshy (torta de chocolate, cheesecake, brownies y alfajores), catálogo filtrable sin gluten, sin lactosa y sin azúcar, y carrito directo a WhatsApp.',
     highlights: 'Vitrina 3D Meshy · Filtros alimentarios combinables · Pedido por WhatsApp',
   },
+  {
+    id: 'espacio-alma-curico',
+    title: 'Espacio Alma Curicó',
+    city: 'Curicó, Maule',
+    category: 'Servicios',
+    status: 'Disponible',
+    path: './espacio-alma-curico/?v=20261218-1',
+    image: './espacio-alma-curico/assets/hub-cover.webp',
+    alt: 'Centro de estética y medicina estética Espacio Alma en Curicó',
+    summary:
+      'Centro de estética y medicina estética en El Álamo 413: fichas de protocolo por tratamiento (ácido hialurónico, toxina, bioestimuladores, láser), selector interactivo de zonas láser, enlace directo a su agenda AgendaPro y WhatsApp.',
+    highlights: 'Hero WebGL · Fichas de protocolo · Agenda + WhatsApp integrados',
+  },
 ];
 
 let currentCategory = 'all';
