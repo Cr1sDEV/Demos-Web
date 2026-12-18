@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panadería Freire — Curicó | Mejor Empanada 2025, Pan del Día y Encargos Sin Fila</title>
+  <title>Panadería Freire | Av. Freire 647, Curicó</title>
   <meta
     name="description"
-    content="Panadería Freire en Av. Freire 647, Curicó. Ganadores del 1.er Lugar Mejor Empanada de Curicó 2025. Marraquetas y hallullas recién horneadas desde las 07:00 hrs y retiro programado sin fila."
+    content="Panadería Freire en Av. Freire 647, Curicó. Ganadores del 1.er Lugar a la Mejor Empanada de Curicó 2025. Marraquetas y hallullas desde las 07:00 hrs y pedidos directos por WhatsApp."
   />
-  <meta property="og:title" content="Panadería Freire — Curicó | Vitrina 3D y Encargo Sin Fila" />
+  <meta property="og:title" content="Panadería Freire | Curicó" />
   <meta
     property="og:description"
-    content="Pan crujiente al alba, empanadas premiadas de Curicó y encargos programados sin hacer fila en Av. Freire 647."
+    content="Pan caliente desde las 7 de la mañana, mejor empanada de Curicó 2025 y pedidos directos para retirar sin fila en Av. Freire 647."
   />
   <meta property="og:type" content="website" />
 
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23231810'/%3E%3Cpath d='M12 37c4-12 18-17 28-14 7 2 11 8 12 14-12 5-28 5-40 0z' fill='%23D99B43' stroke='%23FAF5EC' stroke-width='2'/%3E%3Cpath d='M15 36c6-7 15-10 24-9 6 1 10 4 12 8' fill='none' stroke='%239E3F24' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231D1815'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='600' font-size='28' fill='%23FBF8F3'%3EPF%3C/text%3E%3C/svg%3E"
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
@@ -32,38 +32,31 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
       }
     }
   </script>
 </head>
 <body>
-  <div class="grain-overlay" aria-hidden="true"></div>
-
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#vitrina-3d" class="brand" aria-label="Inicio Panadería Freire">
-        <span class="brand-seal" aria-hidden="true">PF</span>
-        <span class="brand-copy">
-          <span class="brand-name">Panadería Freire</span>
-          <span class="brand-sub">Av. Freire 647 · Curicó</span>
-        </span>
+        <span class="brand-name">Panadería Freire</span>
+        <span class="brand-sub">Av. Freire 647, Curicó</span>
       </a>
 
       <nav class="site-nav" aria-label="Navegación principal">
         <a href="#vitrina-3d">Vitrina 3D</a>
-        <a href="#premio-2025">Empanada 2025</a>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#ubicacion">Horarios y Mapa</a>
+        <a href="#premio-2025">Mejor empanada</a>
+        <a href="#catalogo">La carta</a>
+        <a href="#ubicacion">Horarios</a>
       </nav>
 
       <div class="header-actions">
-        <div class="live-status" id="live-status-pill" aria-live="polite">
-          <span class="status-mark" aria-hidden="true"></span>
-          <span id="live-status-text">Horario Curicó</span>
-        </div>
+        <span class="live-status" id="live-status-text" aria-live="polite">Abierto hasta las 21:00</span>
         <button type="button" class="cart-trigger" id="open-cart-btn" aria-controls="order-drawer">
-          <span>Encargo Sin Fila</span>
+          <span>Tu pedido</span>
           <span class="cart-badge" id="cart-count">0</span>
         </button>
       </div>
@@ -73,83 +66,86 @@
   <main>
     <section class="hero" id="vitrina-3d">
       <div class="container hero-grid">
-        <div class="hero-copy reveal-on-scroll">
-          <p class="eyebrow">TRADICIÓN CURICANA · DESDE LAS 07:00 HRS</p>
-          <h1>Pan crujiente al alba y la mejor empanada de Curicó.</h1>
+        <div class="hero-copy">
+          <p class="place-kicker">Panadería de barrio · Av. Freire 647, Curicó</p>
+          <h1>Pan caliente desde las 7 y la mejor empanada de Curicó.</h1>
           <p class="hero-lead">
-            Horneado constante durante todo el día en Av. Freire 647. Reconocidos con el
-            <strong>1.er Lugar a la Mejor Empanada de Curicó 2025</strong> y valorados con
-            <strong>4,7 estrellas en 245 reseñas</strong>. Ahora puedes revisar el mostrador en
-            3D y apartar tu encargo para retirar directo sin hacer fila.
+            Horneamos marraquetas, hallullas y empanadas durante todo el día. Reconocidos con el
+            <strong>1.er Lugar a la Mejor Empanada de Curicó 2025</strong>, ahora también puedes
+            revisar cada pieza en 3D y dejar tu pedido encargado por WhatsApp para pasar directo a
+            retirar.
           </p>
 
           <div class="hero-cta-row">
             <button type="button" class="btn btn-primary" id="hero-order-btn">
-              Armar Encargo Sin Fila
+              Hacer un pedido
             </button>
             <a href="#catalogo" class="btn btn-secondary" id="hero-catalog-btn">
-              Explorar Catálogo
+              Ver la carta
             </a>
           </div>
 
-          <div class="oven-telemetry" id="batch-timer" aria-live="polite">
-            <div class="telemetry-item">
-              <span class="telemetry-label">PRÓXIMA TANDA CALIENTE</span>
-              <strong class="telemetry-value" id="next-batch-countdown">En 14 min · Marraquetas y Empanadas</strong>
+          <dl class="hero-facts" aria-label="Datos del local">
+            <div>
+              <dt>Lunes a viernes</dt>
+              <dd>07:00 a 21:00 hrs</dd>
             </div>
-            <div class="telemetry-divider" aria-hidden="true"></div>
-            <div class="telemetry-item">
-              <span class="telemetry-label">ATENCIÓN CONTINUA</span>
-              <strong class="telemetry-value">Lun–Vie 07:00–21:00 · Sáb–Dom 07:00–20:45</strong>
+            <div>
+              <dt>Sábados y domingos</dt>
+              <dd>07:00 a 20:45 hrs</dd>
             </div>
-          </div>
+            <div>
+              <dt>Valoración local</dt>
+              <dd>4,7 en Google (245 reseñas)</dd>
+            </div>
+          </dl>
         </div>
 
-        <div class="hero-stage-wrap reveal-on-scroll" data-delay="120">
-          <div class="stage-frame" id="stage-frame">
-            <div class="stage-ambient-glow" aria-hidden="true"></div>
+        <div class="stage-card" id="stage-frame">
+          <div class="stage-viewport">
             <canvas
               id="bakery-canvas"
               class="bakery-canvas"
-              aria-label="Modelo 3D interactivo de productos de Panadería Freire"
+              aria-label="Vitrina 3D interactiva de panes y pastelería de Panadería Freire"
             ></canvas>
 
             <div class="webgl-fallback" id="webgl-fallback" hidden>
               <img
-                src="./assets/empanada-pino.webp"
-                alt="Empanada de pino recién horneada de Panadería Freire"
+                src="./assets/marraqueta-pan.webp"
+                alt="Marraquetas recién horneadas de Panadería Freire"
                 id="fallback-stage-img"
               />
             </div>
 
-            <div class="stage-hud-top">
-              <div class="stage-caption">
-                <span class="stage-tag" id="model-tag">VITRINA INTERACTIVA 3D</span>
-                <strong id="model-caption">Empanada de Pino Horneada</strong>
-                <span class="stage-subcaption" id="model-subcaption">
-                  Masa quebradiza, 22 pliegues artesanales y pino jugoso de carne picada.
-                </span>
-              </div>
-              <span class="drag-hint">Arrastra para girar 360°</span>
+            <span class="drag-hint">Arrastra para girar</span>
+          </div>
+
+          <div class="stage-footer">
+            <div class="stage-tabs" role="tablist" aria-label="Elegir pieza en 3D">
+              <button type="button" class="model-btn is-active" id="btn-model-marraqueta" data-model="marraqueta" role="tab">
+                Marraqueta
+              </button>
+              <button type="button" class="model-btn" id="btn-model-hallulla" data-model="hallulla" role="tab">
+                Hallulla
+              </button>
+              <button type="button" class="model-btn" id="btn-model-empanada" data-model="empanada" role="tab">
+                Empanada de pino
+              </button>
+              <button type="button" class="model-btn" id="btn-model-torta" data-model="torta" role="tab">
+                Torta mil hojas
+              </button>
             </div>
 
-            <div class="stage-controls">
-              <div class="model-switcher" role="group" aria-label="Elegir pieza en 3D">
-                <button type="button" class="model-btn is-active" id="btn-model-empanada" data-model="empanada">
-                  Empanada
-                </button>
-                <button type="button" class="model-btn" id="btn-model-marraqueta" data-model="marraqueta">
-                  Marraqueta
-                </button>
-                <button type="button" class="model-btn" id="btn-model-hallulla" data-model="hallulla">
-                  Hallulla
-                </button>
-                <button type="button" class="model-btn" id="btn-model-torta" data-model="torta">
-                  Torta Mil Hojas
-                </button>
+            <div class="stage-meta">
+              <div class="stage-caption">
+                <span class="stage-tag" id="model-tag">Horno continuo desde las 07:00</span>
+                <strong id="model-caption">Marraqueta chilena</strong>
+                <p class="stage-subcaption" id="model-subcaption">
+                  Cuatro lóbulos aireados, corteza crujiente y miga liviana recién salida del horno.
+                </p>
               </div>
-              <button type="button" class="btn btn-accent-sm" id="add-active-3d-btn">
-                + Agregar al encargo
+              <button type="button" class="btn btn-outline-sm" id="add-active-3d-btn">
+                + Agregar al pedido
               </button>
             </div>
           </div>
@@ -159,58 +155,52 @@
 
     <section class="award-section" id="premio-2025">
       <div class="container award-grid">
-        <div class="award-media reveal-on-scroll">
-          <div class="tilt-card award-photo-card" id="award-photo-card">
-            <img
-              src="./assets/empanada-pino.webp"
-              alt="Empanada de pino horneada ganadora del 1.er lugar en Curicó 2025"
-            />
-            <div class="tilt-glare" aria-hidden="true"></div>
-            <div class="award-ribbon">
-              <span class="award-ribbon-kicker">DEGUSTACIÓN A CIEGAS · SEPTIEMBRE 2025</span>
-              <strong>1.er Lugar · Mejor Empanada de Curicó</strong>
-            </div>
-          </div>
-        </div>
+        <figure class="award-figure">
+          <img
+            src="./assets/empanada-pino.webp"
+            alt="Empanada de pino horneada de Panadería Freire"
+          />
+          <figcaption>
+            Empanada de pino premiada en degustación a ciegas, septiembre de 2025 en Curicó.
+          </figcaption>
+        </figure>
 
-        <div class="award-content reveal-on-scroll" data-delay="120">
-          <p class="eyebrow">DISTINCIÓN GASTRONÓMICA OFICIAL</p>
-          <h2>Elegida N.º 1 entre diez hornos tradicionales de la ciudad.</h2>
+        <div class="award-content">
+          <p class="section-kicker">Mejor Empanada de Curicó 2025</p>
+          <h2>Elegida N.º 1 entre diez panaderías de la ciudad.</h2>
           <p class="section-lead">
-            Un jurado integrado por <strong>INACAP Sede Curicó</strong>, la
-            <strong>Ruta del Vino de Curicó</strong> y el <strong>Círculo de Cronistas Gastronómicos de Chile</strong>
-            evaluó a ciegas diez empanadas compradas de forma anónima, otorgando el primer lugar a
-            Panadería Freire.
+            En septiembre de 2025, un jurado integrado por <strong>INACAP Sede Curicó</strong>, la
+            <strong>Ruta del Vino de Curicó</strong> y el
+            <strong>Círculo de Cronistas Gastronómicos de Chile</strong> probó a ciegas diez
+            empanadas compradas de forma anónima, otorgando el primer lugar a Panadería Freire.
           </p>
 
-          <div class="criteria-grid" role="tablist" aria-label="Criterios evaluados por el jurado">
-            <button type="button" class="criterion-btn is-active" id="criterion-0" data-index="0" role="tab" aria-selected="true">
-              <span class="criterion-num">01</span>
-              <span class="criterion-name">Masa quebradiza</span>
-            </button>
-            <button type="button" class="criterion-btn" id="criterion-1" data-index="1" role="tab" aria-selected="false">
-              <span class="criterion-num">02</span>
-              <span class="criterion-name">Pliegues y repulgue</span>
-            </button>
-            <button type="button" class="criterion-btn" id="criterion-2" data-index="2" role="tab" aria-selected="false">
-              <span class="criterion-num">03</span>
-              <span class="criterion-name">Pino jugoso</span>
-            </button>
-            <button type="button" class="criterion-btn" id="criterion-3" data-index="3" role="tab" aria-selected="false">
-              <span class="criterion-num">04</span>
-              <span class="criterion-name">Horneado parejo</span>
-            </button>
-          </div>
-
-          <div class="criterion-panel" id="criterion-panel" aria-live="polite">
-            <div class="criterion-panel-head">
-              <strong id="criterion-title">Masa delgada, suave y ligeramente quebradiza</strong>
-              <span class="criterion-score" id="criterion-score">Atributo destacado · Certamen 2025</span>
+          <dl class="award-notes">
+            <div>
+              <dt>Masa quebradiza</dt>
+              <dd>Delgada y firme al primer bocado, pensada para contener el caldo sin humedecerse.</dd>
             </div>
-            <p id="criterion-desc">
-              Capas finas que crujen al primer bocado sin resecarse ni desarmarse al sostener el
-              caldo del pino.
-            </p>
+            <div>
+              <dt>Repulgue a mano</dt>
+              <dd>Pliegues trenzados uno a uno para cerrar la orilla sin abrirse en el horno.</dd>
+            </div>
+            <div>
+              <dt>Pino de carne picada</dt>
+              <dd>Cebolla pochada a fuego lento, aliño equilibrado, aceituna negra y huevo duro.</dd>
+            </div>
+            <div>
+              <dt>Horneado parejo</dt>
+              <dd>Piso dorado y cocción uniforme en tandas frescas desde Av. Freire 647.</dd>
+            </div>
+          </dl>
+
+          <div class="award-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="inspect-empanada-btn">
+              Ver empanada en 3D
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" data-add="empanada-pino">
+              + Agregar una empanada
+            </button>
           </div>
         </div>
       </div>
@@ -218,30 +208,30 @@
 
     <section class="catalog-section" id="catalogo">
       <div class="container">
-        <div class="catalog-header reveal-on-scroll">
+        <div class="catalog-header">
           <div>
-            <p class="eyebrow">MOSTRADOR DEL DÍA</p>
-            <h2>Arma tu encargo para retirar sin esperar fila.</h2>
+            <p class="section-kicker">Mostrador del día</p>
+            <h2>La carta para encargar y retirar sin fila.</h2>
             <p class="catalog-note">
-              Valores referenciales de demostración — ajustables a la carta diaria de Panadería Freire.
+              Precios referenciales de demostración; adaptables a la carta vigente en tienda.
             </p>
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filtrar productos">
             <button type="button" class="filter-btn is-active" id="filter-all" data-filter="all">
-              Todos (8)
+              Todos
             </button>
             <button type="button" class="filter-btn" id="filter-empanadas" data-filter="empanadas">
-              Empanadas (2)
+              Empanadas
             </button>
             <button type="button" class="filter-btn" id="filter-pan" data-filter="pan">
-              Pan del Día (3)
+              Pan del día
             </button>
             <button type="button" class="filter-btn" id="filter-pasteleria" data-filter="pasteleria">
-              Pastelería (2)
+              Pastelería
             </button>
             <button type="button" class="filter-btn" id="filter-packs" data-filter="packs">
-              Packs (1)
+              Packs
             </button>
           </div>
         </div>
@@ -250,98 +240,66 @@
       </div>
     </section>
 
-    <section class="story-section" id="horno">
-      <div class="container">
-        <div class="story-card reveal-on-scroll">
-          <div class="story-image-wrap">
-            <img
-              src="./assets/horno-panaderia.webp"
-              alt="Interior cálido de panadería tradicional con horno de ladrillo y pan recién horneado"
-              id="story-parallax-img"
-            />
-          </div>
-          <div class="story-overlay"></div>
-          <div class="story-content">
-            <p class="eyebrow eyebrow-light">CALIDAD RECONOCIDA EN RESEÑAS</p>
-            <h2>Pan recién horneado y trato cercano, ahora sin espera en hora punta.</h2>
-            <p>
-              Quienes visitan Av. Freire 647 destacan el pan crujiente y la amabilidad del equipo —y
-              también mencionan las filas en horarios clave del día. Con este sistema web de reserva
-              por WhatsApp, el pedido queda agendado por ventana horaria antes de pasar por el local.
-            </p>
-            <div class="story-highlights">
-              <div class="story-stat">
-                <strong>4,7 / 5</strong>
-                <span>Calificación en 245 reseñas</span>
-              </div>
-              <div class="story-stat">
-                <strong>07:00 hrs</strong>
-                <span>Apertura diaria lunes a domingo</span>
-              </div>
-              <div class="story-stat">
-                <strong>Retiro Express</strong>
-                <span>Listo en caja al mostrar su nombre</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="visit-section" id="ubicacion">
       <div class="container visit-grid">
-        <div class="visit-card tilt-card reveal-on-scroll">
-          <div class="tilt-glare" aria-hidden="true"></div>
-          <p class="eyebrow">VISÍTANOS EN CURICÓ</p>
-          <h2>Av. Freire 647, Región del Maule</h2>
-          <p class="visit-text">
-            Panadería y pastelería artesanal de barrio a minutos del centro de Curicó, con horneado
-            fresco desde primera hora y pedidos especiales para reuniones, celebraciones y fines de
-            semana.
+        <div class="visit-photo-col">
+          <img
+            src="./assets/horno-panaderia.webp"
+            alt="Horno tradicional de Panadería Freire con pan recién horneado"
+            class="visit-photo"
+          />
+          <p class="visit-caption">
+            En horas punta suele juntarse gente en mostrador. Al enviar tu pedido antes por
+            WhatsApp, lo dejamos preparado con tu nombre para retirar directo en caja.
           </p>
-          <div class="visit-actions">
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Av.+Freire+647,+Curic%C3%B3,+Maule,+Chile"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary"
-            >
-              Abrir en Google Maps
-            </a>
-            <a
-              href="https://waze.com/ul?q=Av.%20Freire%20647%2C%20Curic%C3%B3"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary"
-            >
-              Ir con Waze
-            </a>
-          </div>
         </div>
 
-        <div class="hours-card tilt-card reveal-on-scroll" data-delay="120">
-          <div class="tilt-glare" aria-hidden="true"></div>
-          <p class="eyebrow">HORARIOS Y CONTACTO DIRECTO</p>
-          <dl class="hours-list">
+        <div class="visit-info-col">
+          <p class="section-kicker">Dónde estamos y horarios</p>
+          <h2>Av. Freire 647, Curicó</h2>
+
+          <dl class="directory-list">
             <div>
-              <dt>Lunes a Viernes</dt>
-              <dd>07:00 – 21:00 hrs</dd>
+              <dt>Lunes a viernes</dt>
+              <dd>07:00 a 21:00 hrs</dd>
             </div>
             <div>
-              <dt>Sábados y Domingos</dt>
-              <dd>07:00 – 20:45 hrs</dd>
+              <dt>Sábados y domingos</dt>
+              <dd>07:00 a 20:45 hrs</dd>
             </div>
             <div>
-              <dt>WhatsApp Pedidos</dt>
-              <dd><a href="https://wa.me/56984099278" target="_blank" rel="noopener noreferrer">+56 9 8409 9278</a></dd>
+              <dt>WhatsApp directo</dt>
+              <dd>
+                <a href="https://wa.me/56984099278" target="_blank" rel="noopener noreferrer">
+                  +56 9 8409 9278
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Cómo llegar</dt>
+              <dd class="map-links">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Av.+Freire+647,+Curic%C3%B3,+Maule,+Chile"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google Maps
+                </a>
+                <a
+                  href="https://waze.com/ul?q=Av.%20Freire%20647%2C%20Curic%C3%B3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Waze
+                </a>
+              </dd>
             </div>
           </dl>
-          <div class="review-excerpt">
-            <p>
-              “Pan recién horneado, crujiente, y excelente trato al comprar.”
-            </p>
-            <span>Resumen de reseñas verificadas de clientes en Curicó</span>
-          </div>
+
+          <blockquote class="review-quote">
+            <p>“Pan recién horneado, crujiente, y muy buen trato al atender.”</p>
+            <footer>4,7 estrellas en 245 reseñas de clientes en Curicó</footer>
+          </blockquote>
         </div>
       </div>
     </section>
@@ -349,31 +307,22 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <strong>Panadería Freire · Av. Freire 647, Curicó</strong>
-        <p class="footer-meta">
-          Propuesta de demostración interactiva 3D desarrollada por
-          <a href="https://cr1sdev.github.io/" target="_blank" rel="noopener noreferrer">
-            Cristóbal Soto Valenzuela (@Cr1sDEV)
-          </a>
-          · Región del Maule.
-        </p>
-      </div>
-      <div class="footer-links">
-        <a href="../">Ver catálogo de demos</a>
-        <a href="https://cr1sdev.github.io/" target="_blank" rel="noopener noreferrer">Portafolio @Cr1sDEV</a>
-      </div>
+      <p>
+        Panadería Freire · Av. Freire 647, Curicó · Sitio de muestra hecho por
+        <a href="https://cr1sdev.github.io/" target="_blank" rel="noopener noreferrer">Cristóbal Soto (@Cr1sDEV)</a>
+      </p>
+      <a href="../" class="footer-back">Ver más demos</a>
     </div>
   </footer>
 
   <div class="floating-cart-bar" id="floating-cart-bar" hidden>
     <div class="floating-cart-inner">
-      <div>
-        <span class="floating-kicker">ENCARGO EN PREPARACIÓN</span>
+      <div class="floating-cart-info">
+        <span class="floating-kicker">En tu pedido</span>
         <strong id="floating-cart-summary">0 productos · $0</strong>
       </div>
-      <button type="button" class="btn btn-primary" id="floating-open-btn">
-        Revisar y Enviar
+      <button type="button" class="btn btn-primary btn-sm" id="floating-open-btn">
+        Revisar y enviar
       </button>
     </div>
   </div>
@@ -389,8 +338,8 @@
   >
     <div class="drawer-header">
       <div>
-        <p class="eyebrow">AV. FREIRE 647 · CURICÓ</p>
-        <h2 id="drawer-title">Encargo Sin Fila</h2>
+        <span class="drawer-kicker">Av. Freire 647, Curicó</span>
+        <h2 id="drawer-title">Tu pedido</h2>
       </div>
       <button type="button" class="icon-close-btn" id="close-drawer-btn" aria-label="Cerrar panel de pedido">
         &times;
@@ -399,10 +348,10 @@
 
     <div class="drawer-body">
       <div class="drawer-empty" id="drawer-empty">
-        <p>Tu bandeja de encargo está vacía.</p>
+        <p>Todavía no agregas productos.</p>
         <p class="drawer-empty-sub">
-          Agrega empanadas, marraquetas o pastelería desde la vitrina 3D o el catálogo para generar
-          tu pedido ordenado por WhatsApp.
+          Elige pan, empanadas o pastelería desde la carta para armar el mensaje de WhatsApp listo
+          para enviar.
         </p>
       </div>
 
@@ -410,43 +359,43 @@
 
       <div class="order-form-section" id="order-form-section" hidden>
         <div class="form-group">
-          <span class="form-label">Modalidad de entrega</span>
+          <span class="form-label">¿Cómo lo retiras?</span>
           <div class="modality-grid">
-            <button type="button" class="chip-btn is-active" id="modality-retiro" data-modality="Retiro Sin Fila en Av. Freire 647">
-              Retiro en local (Sin fila)
+            <button type="button" class="chip-btn is-active" id="modality-retiro" data-modality="Retiro en Av. Freire 647 (sin fila)">
+              Retiro en el local
             </button>
             <button type="button" class="chip-btn" id="modality-despacho" data-modality="Consultar despacho en Curicó">
-              Consultar despacho Curicó
+              Consultar despacho
             </button>
           </div>
         </div>
 
         <div class="form-group">
-          <span class="form-label">Ventana horaria preferida</span>
+          <span class="form-label">¿A qué hora pasas?</span>
           <div class="time-slot-grid" id="time-slot-group">
             <button type="button" class="chip-btn is-active" data-slot="En 25 minutos">En 25 min</button>
-            <button type="button" class="chip-btn" data-slot="Mañana 08:00 hrs">Mañana 08:00</button>
-            <button type="button" class="chip-btn" data-slot="Once 18:00 hrs">Once 18:00</button>
+            <button type="button" class="chip-btn" data-slot="Mañana a las 08:00">Mañana 08:00</button>
+            <button type="button" class="chip-btn" data-slot="Para la once (18:00)">Once 18:00</button>
             <button type="button" class="chip-btn" data-slot="Fin de semana">Fin de semana</button>
           </div>
         </div>
 
         <div class="form-row">
           <label class="field">
-            <span>Tu nombre (para retirar en caja)</span>
+            <span>Nombre para retirar en caja</span>
             <input type="text" id="customer-name" placeholder="Ej. Camila Rojas" maxlength="60" />
           </label>
         </div>
 
         <div class="form-row">
           <label class="field">
-            <span>Preferencias o nota (opcional)</span>
-            <input type="text" id="customer-note" placeholder="Ej. Marraquetas bien crujientes, empanadas calientes" maxlength="140" />
+            <span>Nota opcional</span>
+            <input type="text" id="customer-note" placeholder="Ej. Marraquetas bien tostadas, empanadas calientes" maxlength="140" />
           </label>
         </div>
 
         <div class="whatsapp-preview-box">
-          <span class="form-label">Vista previa del mensaje WhatsApp</span>
+          <span class="form-label">Mensaje que se abrirá en WhatsApp</span>
           <pre id="whatsapp-preview"></pre>
         </div>
       </div>
@@ -466,10 +415,10 @@
           id="whatsapp-order-link"
           aria-disabled="true"
         >
-          Enviar Pedido por WhatsApp
+          Enviar pedido por WhatsApp
         </a>
         <button type="button" class="btn btn-secondary btn-full" id="copy-order-btn" disabled>
-          Copiar resumen
+          Copiar mensaje
         </button>
       </div>
     </div>

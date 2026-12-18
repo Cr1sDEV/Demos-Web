@@ -1,23 +1,12 @@
-# Demos Web Interactivas — @Cr1sDEV
+# Demos Web — @Cr1sDEV
 
-Catálogo público de demostraciones web interactivas 3D y flujos de pedidos o reservas desarrollados por **Cristóbal Soto Valenzuela** (`@Cr1sDEV`) para comercios locales y empresas de la Región del Maule y Chile.
+Catálogo público de sitios de muestra para comercios y empresas de la Región del Maule y Chile, desarrollados por **Cristóbal Soto Valenzuela** (`@Cr1sDEV`).
 
 ## Enlaces en vivo (GitHub Pages)
 
-- **Portada de Demos:** https://cr1sdev.github.io/Demos-Web/
-- **Portafolio Principal:** https://cr1sdev.github.io/
-
----
-
-## Demos publicadas
-
-### 1. Panadería Freire (Av. Freire 647, Curicó)
-- **Demo en vivo:** https://cr1sdev.github.io/Demos-Web/panaderia-freire/
-- **Carpeta:** [`panaderia-freire/`](./panaderia-freire/)
-- **Incluye:**
-  - Escena **WebGL 3D interactiva en Three.js** con 4 modelos rotables 360° con arrastre mouse/touch (`Empanada de Pino`, `Marraqueta`, `Hallulla` y `Torta Mil Hojas`) y partículas suaves en suspensión.
-  - Sección dedicada al reconocimiento oficial **1.er Lugar Mejor Empanada de Curicó 2025** (INACAP Sede Curicó, Ruta del Vino y Círculo de Cronistas Gastronómicos).
-  - Indicador de horario en tiempo real (`America/Santiago`), catálogo filtrable, tarjetas con perspectiva física 3D y cajón **"Encargo Sin Fila"** conectado directo al WhatsApp del local (`+56 9 8409 9278`).
+- **Portada:** https://cr1sdev.github.io/Demos-Web/
+- **Panadería Freire (Curicó):** https://cr1sdev.github.io/Demos-Web/panaderia-freire/
+- **Portafolio principal:** https://cr1sdev.github.io/
 
 ---
 
@@ -25,20 +14,42 @@ Catálogo público de demostraciones web interactivas 3D y flujos de pedidos o r
 
 ```text
 Demos-Web/
-├── index.html                 # Portada índice extensible del catálogo
-├── styles.css                 # Estilos del hub de demos
-├── app.js                     # Lista DEMOS y filtros por rubro
-├── .nojekyll                  # Desactiva Jekyll para publicación estática directa
-└── panaderia-freire/          # Demo 1: Panadería Freire (Curicó)
+├── index.html
+├── styles.css
+├── app.js
+├── .nojekyll
+└── panaderia-freire/
     ├── index.html
     ├── styles.css
-    ├── scene3d.js             # Escena WebGL Three.js + texturas y modelos 3D procedurales
-    ├── app.js                 # Catálogo, reloj Curicó y carrito hacia WhatsApp
-    └── assets/                # Fotografías optimizadas (.webp)
+    ├── scene3d.js              # Vitrina 3D con Three.js, PBR y GLTFLoader
+    ├── app.js                  # Carta del día y pedido directo por WhatsApp
+    └── assets/
+        ├── *.webp              # Fotografías únicas por producto
+        └── textures/           # Mapas PBR seamless (albedo, normal, roughness)
 ```
 
-## Cómo agregar una nueva demo
+---
 
-1. Crea una carpeta `<nombre-negocio>/` con su `index.html`, estilos, lógica y recursos locales (`./assets/...`).
-2. Agrega una entrada al arreglo `DEMOS` en [`app.js`](./app.js) indicando `id`, `title`, `city`, `category`, `path`, `image`, `summary` y `tags`.
-3. Haz `git push` a `main`: GitHub Pages publicará automáticamente `<usuario>.github.io/Demos-Web/<nombre-negocio>/`.
+## Integrar modelos `.glb` generados en Meshy (opcional)
+
+La vitrina 3D de Panadería Freire (`panaderia-freire/scene3d.js`) ya incluye `GLTFLoader` listo para cargar archivos `.glb` externos sin modificar la escena:
+
+1. Guarda tus archivos exportados desde Meshy dentro de `panaderia-freire/models/` (por ejemplo `marraqueta.glb`, `hallulla.glb`, `empanada.glb`, `torta.glb`).
+2. En `panaderia-freire/scene3d.js`, asigna la ruta correspondiente dentro de `EXTERNAL_GLB_MODELS`:
+   ```js
+   const EXTERNAL_GLB_MODELS = {
+     marraqueta: './models/marraqueta.glb',
+     hallulla: './models/hallulla.glb',
+     empanada: './models/empanada.glb',
+     torta: './models/torta.glb',
+   };
+   ```
+3. Cada modelo `.glb` se centrará, escalará y apoyará automáticamente sobre la superficie de estudio con sombras suaves e iluminación `RoomEnvironment`. Si una clave permanece en `null`, se muestra la malla esculpida con texturas PBR.
+
+---
+
+## Cómo agregar una nueva muestra
+
+1. Crea una carpeta `<nombre-negocio>/` con su `index.html`, estilos, lógica y recursos en `./assets/`.
+2. Registra la nueva entrada dentro de `DEMOS` en [`app.js`](./app.js).
+3. Haz `git push` a `main` para publicarla automáticamente en GitHub Pages.
