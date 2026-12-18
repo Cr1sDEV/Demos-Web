@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demos Web Interactivas — @Cr1sDEV | Región del Maule y Chile</title>
+  <meta
+    name="description"
+    content="Catálogo de demos web interactivas 3D y sistemas de pedidos desarrollados por Cristóbal Soto Valenzuela (@Cr1sDEV) para comercios locales de la Región del Maule y Chile."
+  />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E1813'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='28' fill='%23E5A952'%3EC%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="hub-header">
+    <div class="container hub-header-inner">
+      <a href="./" class="hub-brand">
+        <span class="hub-mark" aria-hidden="true">C/</span>
+        <span>
+          <strong>Cristóbal Soto · Demos Web</strong>
+          <small>Región del Maule, Chile</small>
+        </span>
+      </a>
+
+      <div class="hub-header-links">
+        <a href="https://cr1sdev.github.io/" target="_blank" rel="noopener noreferrer" class="link-quiet">
+          Portafolio y CV
+        </a>
+        <a
+          href="https://wa.me/56941298173"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-dark-sm"
+          id="hub-whatsapp-btn"
+        >
+          Contactar +56 9 4129 8173
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hub-hero">
+      <div class="container">
+        <p class="eyebrow">LABORATORIO DE SOLUCIONES COMERCIALES · @CR1SDEV</p>
+        <h1>Demos interactivas para comercios y empresas de Chile.</h1>
+        <p class="hub-lead">
+          Prototipos reales listos para probar en navegador y celular: vitrinas 3D en WebGL,
+          catálogos filtrables y flujos de pedidos o reservas conectados directo a WhatsApp sin
+          intermediarios.
+        </p>
+
+        <div class="hub-toolbar">
+          <div class="hub-filters" id="hub-filters" role="group" aria-label="Filtrar demos por rubro">
+            <button type="button" class="filter-chip is-active" id="hub-filter-all" data-category="all">
+              Todas
+            </button>
+            <button type="button" class="filter-chip" id="hub-filter-gastronomia" data-category="Gastronomía">
+              Gastronomía
+            </button>
+            <button type="button" class="filter-chip" id="hub-filter-comercio" data-category="Comercio">
+              Comercio
+            </button>
+            <button type="button" class="filter-chip" id="hub-filter-servicios" data-category="Servicios">
+              Servicios
+            </button>
+          </div>
+          <span class="hub-counter" id="hub-counter">1 demo publicada</span>
+        </div>
+
+        <div class="demos-grid" id="demos-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <div class="container hub-footer-inner">
+      <p>
+        Desarrollado por
+        <a href="https://cr1sdev.github.io/" target="_blank" rel="noopener noreferrer">Cristóbal Soto Valenzuela</a>
+        ·
+        <a href="https://github.com/Cr1sDEV/Demos-Web" target="_blank" rel="noopener noreferrer">GitHub Cr1sDEV/Demos-Web</a>
+      </p>
+      <a href="https://wa.me/56941298173" target="_blank" rel="noopener noreferrer">WhatsApp +56 9 4129 8173</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
