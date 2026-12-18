@@ -2,7 +2,7 @@ import {
   initBakery3D,
   setBakeryModel,
   getActiveProductForModel,
-} from './scene3d.js';
+} from './scene3d.js?v=20261218-4';
 
 const WHATSAPP_NUMBER = '56984099278';
 

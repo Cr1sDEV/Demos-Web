@@ -5,7 +5,7 @@ export const DEMOS = [
     city: 'Curicó, Maule',
     category: 'Gastronomía',
     status: 'Disponible',
-    path: './panaderia-freire/',
+    path: './panaderia-freire/?v=20261218-4',
     image: './panaderia-freire/assets/marraqueta-pan.webp',
     alt: 'Marraquetas horneadas de Panadería Freire en Curicó',
     summary:

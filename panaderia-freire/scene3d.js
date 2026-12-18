@@ -37,10 +37,10 @@ const MODEL_META = {
 
 // Rutas locales './models/archivo.glb' de piezas generadas con Meshy (con fallback procedural).
 const EXTERNAL_GLB_MODELS = {
-  marraqueta: { url: './models/marraqueta.glb', rotY: 0, maxHoriz: 2.48, maxVert: 1.42 },
-  hallulla: { url: './models/hallulla.glb', rotY: 0.82, maxHoriz: 2.44, maxVert: 1.38 },
-  empanada: { url: './models/empanada.glb', rotX: -Math.PI / 2, rotY: Math.PI, maxHoriz: 2.52, maxVert: 1.25 },
-  torta: { url: './models/torta.glb', rotY: 0, maxHoriz: 2.38, maxVert: 1.48 },
+  marraqueta: { url: './models/marraqueta.glb?v=20261218-4', rotY: 0, maxHoriz: 2.48, maxVert: 1.42 },
+  hallulla: { url: './models/hallulla.glb?v=20261218-4', rotY: 0.82, maxHoriz: 2.44, maxVert: 1.38 },
+  empanada: { url: './models/empanada.glb?v=20261218-4', rotX: -Math.PI / 2, rotY: Math.PI, maxHoriz: 2.52, maxVert: 1.25 },
+  torta: { url: './models/torta.glb?v=20261218-4', rotY: 0, maxHoriz: 2.38, maxVert: 1.48 },
 };
 
 // Exact top pinhole coordinates matching hallulla-top-albedo.webp & hallulla-top-normal.webp
@@ -55,6 +55,8 @@ let state = {
   ready: false,
   activeKey: 'marraqueta',
   models: {},
+  loadPromises: {},
+  ensureModelLoaded: null,
   stageGroup: null,
   renderer: null,
   scene: null,
@@ -968,6 +970,16 @@ function updateStageHUD(key) {
   }
 }
 
+function updateDragHint() {
+  const hint = document.getElementById('stage-drag-hint');
+  if (!hint) return;
+  const isWaitingGlb =
+    state.ready &&
+    !state.models[state.activeKey] &&
+    Boolean(EXTERNAL_GLB_MODELS[state.activeKey]);
+  hint.textContent = isWaitingGlb ? 'Cargando modelo 3D…' : 'Arrastra para girar';
+}
+
 export function setBakeryModel(key) {
   if (!MODEL_META[key]) return;
   state.activeKey = key;
@@ -977,7 +989,12 @@ export function setBakeryModel(key) {
     Object.entries(state.models).forEach(([k, mesh]) => {
       mesh.visible = k === key;
     });
-    state.switchAnim = 1;
+    if (state.models[key]) {
+      state.switchAnim = 1;
+    } else if (typeof state.ensureModelLoaded === 'function') {
+      state.ensureModelLoaded(key);
+    }
+    updateDragHint();
   }
 
   if (typeof state.onModelChangeCb === 'function') {
@@ -1119,12 +1136,47 @@ export async function initBakery3D({ onModelChange } = {}) {
 
   const models = {};
   Object.keys(MODEL_META).forEach((k) => {
+    if (EXTERNAL_GLB_MODELS[k]) return;
     const mesh = proceduralBuilders[k]();
     mesh.userData.source = 'procedural';
     mesh.visible = k === state.activeKey;
     stageGroup.add(mesh);
     models[k] = mesh;
   });
+
+  async function ensureModelLoaded(k) {
+    if (models[k]) return models[k];
+    if (state.loadPromises[k]) return state.loadPromises[k];
+
+    state.loadPromises[k] = (async () => {
+      const cfg = EXTERNAL_GLB_MODELS[k];
+      let mesh;
+      if (cfg) {
+        try {
+          mesh = await loadGLBModel(cfg, GLTFLoader);
+          mesh.userData.source = 'glb';
+        } catch (err) {
+          console.warn(`No se pudo cargar GLB para ${k}, usando malla esculpida:`, err);
+          mesh = proceduralBuilders[k]();
+          mesh.userData.source = 'procedural';
+        }
+      } else {
+        mesh = proceduralBuilders[k]();
+        mesh.userData.source = 'procedural';
+      }
+
+      mesh.visible = k === state.activeKey;
+      stageGroup.add(mesh);
+      models[k] = mesh;
+      if (k === state.activeKey) {
+        state.switchAnim = 1;
+      }
+      updateDragHint();
+      return mesh;
+    })();
+
+    return state.loadPromises[k];
+  }
 
   state.ready = true;
   state.renderer = renderer;
@@ -1133,6 +1185,7 @@ export async function initBakery3D({ onModelChange } = {}) {
   state.controls = controls;
   state.stageGroup = stageGroup;
   state.models = models;
+  state.ensureModelLoaded = ensureModelLoaded;
   state.reducedMotion = reducedMotion;
   state.clock = new THREE.Clock();
 
@@ -1170,35 +1223,14 @@ export async function initBakery3D({ onModelChange } = {}) {
   }
 
   animate();
+  updateDragHint();
 
-  // Carga asíncrona no bloqueante de modelos .glb de Meshy con respaldo procedural
-  Promise.all(
-    Object.keys(MODEL_META).map(async (k) => {
-      const cfg = EXTERNAL_GLB_MODELS[k];
-      if (!cfg) return;
-      try {
-        const glbMesh = await loadGLBModel(cfg, GLTFLoader);
-        glbMesh.userData.source = 'glb';
-        const prev = models[k];
-        if (prev) {
-          stageGroup.remove(prev);
-        }
-        glbMesh.visible = k === state.activeKey;
-        stageGroup.add(glbMesh);
-        models[k] = glbMesh;
-        if (k === state.activeKey) {
-          state.switchAnim = 1;
-        }
-      } catch (err) {
-        console.warn(`No se pudo cargar GLB para ${k}, usando malla esculpida:`, err);
-        if (!models[k]) {
-          const fallback = proceduralBuilders[k]();
-          fallback.userData.source = 'procedural';
-          fallback.visible = k === state.activeKey;
-          stageGroup.add(fallback);
-          models[k] = fallback;
-        }
-      }
-    })
-  );
+  const initialKey = state.activeKey;
+  ensureModelLoaded(initialKey).finally(() => {
+    Promise.all(
+      Object.keys(MODEL_META)
+        .filter((k) => k !== initialKey)
+        .map((k) => ensureModelLoaded(k))
+    );
+  });
 }
