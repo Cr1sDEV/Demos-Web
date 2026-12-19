@@ -44,12 +44,12 @@ export const DEMOS = [
     city: 'Curicó, Maule',
     category: 'Servicios',
     status: 'Disponible',
-    path: './veterinaria-tolwaka/?v=20261218-2',
-    image: './veterinaria-tolwaka/assets/hub-cover.svg?v=20261218-2',
-    alt: 'Ilustración vectorial de perro y gata de la Clínica Veterinaria Tolwaka en Curicó',
+    path: './veterinaria-tolwaka/?v=20261218-3',
+    image: './veterinaria-tolwaka/assets/hub-cover.webp',
+    alt: 'Perro mestizo y gato descansando sobre una manta de lino para Clínica Veterinaria Tolwaka en Curicó',
     summary:
-      "Clínica veterinaria en Av. O'Higgins 407: ilustraciones vectoriales animadas que siguen el cursor, estado abierto/cerrado en vivo, prestaciones interactivas, armador de hora por WhatsApp, calendario de vacunas y calculadora de edad humana.",
-    highlights: 'Mascotas SVG animadas · Horario en vivo · Agenda por WhatsApp',
+      "Clínica veterinaria en Av. O'Higgins 407: escena editorial en luz natural, horario en vivo según hora de Chile, prestaciones desplegables, armador de solicitud para WhatsApp, calendario de vacunas y calculadora de edad humana.",
+    highlights: 'Horario en vivo · Armador de WhatsApp · Vacunas y edad humana',
   },
 ];
 

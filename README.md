@@ -54,10 +54,10 @@ Demos-Web/
 └── veterinaria-tolwaka/
     ├── index.html
     ├── styles.css
-    ├── pets.js                 # Ilustraciones vectoriales SVG animables (Pancho, Mora e iconos)
-    ├── app.js                  # Estado abierto/cerrado en vivo, armador de hora, vacunas y GSAP
+    ├── app.js                  # Estado abierto/cerrado en vivo, armador de WhatsApp, vacunas y calculadora
     └── assets/
-        └── hub-cover.svg       # Portada vectorial para el catálogo de muestras
+        ├── hero-scene.webp     # Fotografía editorial del Hero
+        └── hub-cover.webp      # Portada para el catálogo de muestras
 ```
 
 ---
