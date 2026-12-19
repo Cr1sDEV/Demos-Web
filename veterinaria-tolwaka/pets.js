@@ -1,78 +1,136 @@
-// Ilustraciones vectoriales originales para Clínica Veterinaria Tolwaka (Curicó)
-// Estilo sticker editorial con trazos ink (#1E2B2A) y grupos animables por CSS/JS.
+// Ilustraciones vectoriales editoriales originales para Clínica Veterinaria Tolwaka (Curicó)
+// Vista 3/4 orgánica, bloques planos con cel-shading sutil y trazos de tinta selectivos.
 
 function tagFontSize(text) {
   const len = String(text || '').trim().length;
-  if (len <= 4) return 10.5;
-  if (len <= 6) return 8.2;
-  if (len <= 8) return 6.8;
-  return 5.8;
+  if (len <= 5) return 9.8;
+  if (len <= 6) return 9.0;
+  if (len <= 8) return 7.8;
+  return 6.6;
 }
 
-export function createDogSVG({ tag = '?', sleeping = false, size = 240 } = {}) {
+export function createDogSVG({ tag = '?', sleeping = false, size = 250 } = {}) {
   const sleepClass = sleeping ? ' is-sleeping' : '';
   const fontSize = tagFontSize(tag);
   return `
-    <svg class="pet-svg pet-dog${sleepClass}" viewBox="0 0 240 240" width="${size}" height="${size}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Sombra de apoyo -->
-      <ellipse cx="120" cy="216" rx="72" ry="11" fill="#1E2B2A" opacity="0.12" />
+    <svg class="pet-svg pet-dog${sleepClass}" viewBox="0 0 260 240" width="${size}" height="${Math.round(size * 240 / 260)}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Sombra suave de apoyo -->
+      <ellipse cx="128" cy="218" rx="74" ry="9.5" fill="#1E2B2A" opacity="0.11" />
 
-      <!-- Cola alegre (detrás del cuerpo) -->
+      <!-- Cola plumosa (detrás del anca izquierda) -->
       <g class="pet-tail">
         <path
-          d="M160 176 C190 166 206 138 197 115 C192 104 179 109 177 121 C174 139 166 152 154 160 Z"
-          fill="#E9A05B"
+          d="M78 188 C45 184 26 156 36 128 C40 116 53 118 53 132 C53 150 61 165 80 172 Z"
+          fill="#E5954E"
           stroke="#1E2B2A"
-          stroke-width="3"
+          stroke-width="2.2"
           stroke-linejoin="round"
         />
         <path
-          d="M194 114 C191 108 183 111 180 120 C179 125 184 127 189 124 C194 121 196 118 194 114 Z"
+          d="M36 128 C40 116 53 118 53 132 C50 138 42 140 36 135 Z"
           fill="#FFF6E9"
         />
       </g>
 
-      <!-- Cuerpo sentado -->
+      <!-- Cuerpo sentado en 3/4 mirando hacia la derecha -->
       <g class="pet-body">
+        <!-- Anca trasera izquierda (plano posterior, sombra cálida) -->
         <path
-          d="M74 196 C70 156 84 126 120 126 C156 126 170 156 166 196 C165 206 152 212 120 212 C88 212 75 206 74 196 Z"
-          fill="#E9A05B"
+          d="M74 198 C64 170 72 138 102 126 L132 132 C134 166 122 198 108 214 L84 214 C76 214 75 207 74 198 Z"
+          fill="#CE7E3A"
           stroke="#1E2B2A"
-          stroke-width="3"
+          stroke-width="2.2"
           stroke-linejoin="round"
         />
-        <!-- Pecho crema -->
+        <!-- Pata trasera apoyada -->
         <path
-          d="M97 146 C106 136 134 136 143 146 C147 166 139 188 120 192 C101 188 93 166 97 146 Z"
+          d="M72 208 C72 201 82 199 95 201 C102 202 104 209 98 214 L78 214 C73 214 72 211 72 208 Z"
+          fill="#FFF6E9"
+          stroke="#1E2B2A"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+
+        <!-- Torso principal y espalda en 3/4 -->
+        <path
+          d="M92 124 C106 114 148 116 164 134 C177 150 175 182 164 204 C157 212 134 213 116 210 C98 207 86 192 84 172 C82 148 84 132 92 124 Z"
+          fill="#E5954E"
+          stroke="#1E2B2A"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+
+        <!-- Pecho crema orgánico -->
+        <path
+          d="M135 128 C156 130 171 148 167 174 C164 188 153 194 140 190 C129 186 126 160 132 138 Z"
           fill="#FFF6E9"
         />
-        <!-- Patita izquierda -->
-        <g class="pet-paw-l">
-          <ellipse cx="94" cy="206" rx="17" ry="10.5" fill="#FFF6E9" stroke="#1E2B2A" stroke-width="3" />
-          <path d="M88 202 V211 M95 201 V212 M102 203 V211" stroke="#1E2B2A" stroke-width="2.2" stroke-linecap="round" />
-        </g>
-        <!-- Patita derecha (puede saludar en CTA) -->
-        <g class="pet-paw-r pet-wave-paw">
-          <ellipse cx="146" cy="206" rx="17" ry="10.5" fill="#FFF6E9" stroke="#1E2B2A" stroke-width="3" />
-          <path d="M138 203 V211 M145 201 V212 M152 202 V211" stroke="#1E2B2A" stroke-width="2.2" stroke-linecap="round" />
+
+        <!-- Pata delantera lejana (derecha, saluda en CTA) -->
+        <g class="pet-wave-paw">
+          <path
+            d="M150 162 L166 204 C168 210 164 214 157 214 L145 214 C141 214 141 208 143 203 L139 166"
+            fill="#D68642"
+            stroke="#1E2B2A"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M145 203 H167 C173 203 177 209 172 214 H146 C142 214 142 207 145 203 Z"
+            fill="#FFF6E9"
+            stroke="#1E2B2A"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+          <path d="M156 208 V213 M163 208 V213" stroke="#1E2B2A" stroke-width="1.8" stroke-linecap="round" />
         </g>
 
-        <!-- Collar clínico teal + placa butter -->
-        <path
-          d="M86 128 Q120 143 154 128 L152 141 Q120 155 88 141 Z"
-          fill="#0F6E64"
-          stroke="#1E2B2A"
-          stroke-width="3"
-          stroke-linejoin="round"
-        />
-        <circle cx="120" cy="146" r="3" fill="#FFD36E" stroke="#1E2B2A" stroke-width="2" />
+        <!-- Pata delantera cercana (izquierda) -->
+        <g class="pet-front-leg">
+          <path
+            d="M113 156 L118 204 C118 210 123 214 130 214 L144 214 C148 214 149 208 145 203 L135 198 L131 158"
+            fill="#E5954E"
+            stroke="#1E2B2A"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M118 203 H141 C148 203 151 209 147 214 H122 C118 214 117 207 118 203 Z"
+            fill="#FFF6E9"
+            stroke="#1E2B2A"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+          <path d="M129 208 V213 M136 208 V213" stroke="#1E2B2A" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+
+        <!-- Sombra suave bajo el mentón -->
+        <path d="M104 122 Q132 134 160 122 L156 130 Q132 140 106 128 Z" fill="#B86B2B" opacity="0.45" />
+
+        <!-- Pañuelo / bandana editorial teal anudado al cuello -->
+        <g class="pet-bandana">
+          <path d="M97 122 L81 128 L87 137 L102 130 Z" fill="#0A544C" stroke="#1E2B2A" stroke-width="2" stroke-linejoin="round" />
+          <path
+            d="M97 118 Q132 130 164 120 L161 135 L139 152 L108 137 Z"
+            fill="#0F6E64"
+            stroke="#1E2B2A"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+          <path d="M115 129 Q136 135 154 129" stroke="#BFE6D6" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+          <circle cx="98" cy="126" r="4.5" fill="#0F6E64" stroke="#1E2B2A" stroke-width="2" />
+        </g>
+
+        <!-- Placa colgante horizontal butter (amplia y legible) -->
         <g class="pet-tag">
-          <circle cx="120" cy="164" r="19" fill="#FFD36E" stroke="#1E2B2A" stroke-width="2.8" />
-          <circle cx="120" cy="164" r="15" fill="none" stroke="#1E2B2A" stroke-width="1" stroke-dasharray="2 3" opacity="0.35" />
+          <line x1="142" y1="146" x2="142" y2="152" stroke="#1E2B2A" stroke-width="2" />
+          <rect x="116" y="151" width="52" height="21" rx="10.5" fill="#FFD36E" stroke="#1E2B2A" stroke-width="2.2" />
           <text
             class="pet-tag-text"
-            x="120"
-            y="167.2"
+            x="142"
+            y="164"
             text-anchor="middle"
             font-family="'Bricolage Grotesque', sans-serif"
             font-weight="800"
@@ -82,123 +140,134 @@ export function createDogSVG({ tag = '?', sleeping = false, size = 240 } = {}) {
         </g>
       </g>
 
-      <!-- Cabeza y expresiones -->
+      <!-- Cabeza en perspectiva 3/4 mirando hacia la derecha -->
       <g class="pet-head">
-        <!-- Orejas caídas -->
-        <g class="pet-ear-l">
-          <path
-            d="M72 68 C50 71 42 98 48 121 C52 134 67 134 73 119 C78 106 80 86 78 72 Z"
-            fill="#D68742"
-            stroke="#1E2B2A"
-            stroke-width="3"
-            stroke-linejoin="round"
-          />
-        </g>
+        <!-- Oreja lejana (derecha, semi-levantada con curiosidad) -->
         <g class="pet-ear-r">
           <path
-            d="M168 68 C190 71 198 98 192 121 C188 134 173 134 167 119 C162 106 160 86 162 72 Z"
-            fill="#D68742"
+            d="M150 47 C165 32 180 39 178 57 C177 67 169 72 162 68 Z"
+            fill="#B86628"
             stroke="#1E2B2A"
-            stroke-width="3"
+            stroke-width="2.2"
             stroke-linejoin="round"
           />
         </g>
 
-        <!-- Silueta cabeza -->
+        <!-- Cráneo y mejilla en 3/4 -->
         <path
-          d="M68 86 C68 48 89 34 120 34 C151 34 172 48 172 86 C172 117 151 132 120 132 C89 132 68 117 68 86 Z"
-          fill="#E9A05B"
+          d="M90 86 C86 56 105 39 133 39 C159 39 174 56 174 82 C174 109 156 125 128 125 C103 125 92 109 90 86 Z"
+          fill="#E5954E"
           stroke="#1E2B2A"
-          stroke-width="3"
+          stroke-width="2.2"
           stroke-linejoin="round"
         />
 
-        <!-- Mechón superior y mancha suave en ojo izquierdo -->
+        <!-- Mechón orgánico en la frente -->
         <path
-          d="M111 36 Q117 21 124 34 Q131 24 134 36"
-          fill="#E9A05B"
+          d="M119 40 Q124 29 131 38 Q138 30 140 41"
+          fill="#E5954E"
           stroke="#1E2B2A"
-          stroke-width="3"
+          stroke-width="2.2"
           stroke-linecap="round"
           stroke-linejoin="round"
         />
-        <ellipse cx="95" cy="80" rx="18" ry="17" fill="#D68742" opacity="0.42" />
 
-        <!-- Mejillas blush -->
-        <ellipse cx="82" cy="100" rx="8.5" ry="5" fill="#FFC9C0" opacity="0.85" />
-        <ellipse cx="158" cy="100" rx="8.5" ry="5" fill="#FFC9C0" opacity="0.85" />
+        <!-- Mancha cálida sutil en el contorno del ojo cercano -->
+        <ellipse cx="129" cy="76" rx="14" ry="13" fill="#CE7E3A" opacity="0.38" />
 
-        <!-- Hocico crema -->
-        <ellipse cx="120" cy="105" rx="31" ry="22" fill="#FFF6E9" stroke="#1E2B2A" stroke-width="3" />
+        <!-- Hocico proyectado en 3/4 hacia la derecha -->
+        <path
+          d="M140 78 C156 74 183 78 189 92 C193 102 185 114 169 116 C152 118 136 111 135 98 C134 88 136 80 140 78 Z"
+          fill="#FFF6E9"
+          stroke="#1E2B2A"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+        <!-- Tinte canoso suave en modo senior -->
+        <path
+          class="pet-senior-muzzle"
+          d="M140 78 C156 74 183 78 189 92 C193 102 185 114 169 116 C152 118 136 111 135 98 C134 88 136 80 140 78 Z"
+          fill="#CBD5E1"
+        />
 
-        <!-- Lengua alegre -->
+        <!-- Lengüita sutil y amable -->
         <g class="pet-tongue">
           <path
-            d="M112 114 Q120 113 128 114 L127 126 C127 133 113 133 113 126 Z"
-            fill="#FFC9C0"
+            d="M159 107 C159 117 171 118 172 108 Z"
+            fill="#EFA096"
             stroke="#1E2B2A"
-            stroke-width="2.6"
+            stroke-width="2"
             stroke-linejoin="round"
           />
-          <path d="M120 115 V125" stroke="#1E2B2A" stroke-width="1.8" stroke-linecap="round" opacity="0.45" />
         </g>
 
-        <!-- Boca y nariz -->
+        <!-- Sonrisa editorial y nariz esculpida en la punta del hocico -->
         <path
-          d="M120 103 V110 M107 110 Q113.5 117 120 110 Q126.5 117 133 110"
+          d="M180 95 C178 104 166 109 154 106"
           stroke="#1E2B2A"
-          stroke-width="2.8"
+          stroke-width="2.4"
           stroke-linecap="round"
-          stroke-linejoin="round"
         />
         <path
-          d="M110 94 Q120 89 130 94 Q128 104 120 105 Q112 104 110 94 Z"
+          d="M175 83 C182 80 192 83 192 90 C191 95 182 97 176 94 C173 91 173 85 175 83 Z"
           fill="#1E2B2A"
         />
-        <ellipse cx="117" cy="94.5" rx="3" ry="1.6" fill="#FFFDF8" opacity="0.7" />
+        <ellipse cx="184" cy="85.5" rx="2.6" ry="1.3" fill="#FFFDF8" opacity="0.65" />
 
-        <!-- Cejas (cambian a gris en modo senior) -->
+        <!-- Oreja cercana (izquierda, caída suave sobre la mejilla) -->
+        <g class="pet-ear-l">
+          <path
+            d="M108 58 C89 59 75 82 80 107 C83 119 98 119 106 105 C113 92 117 74 114 60 Z"
+            fill="#C77234"
+            stroke="#1E2B2A"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+          <path d="M98 70 C92 82 91 96 95 106" stroke="#1E2B2A" stroke-width="1.6" stroke-linecap="round" opacity="0.24" />
+        </g>
+
+        <!-- Cejas expresivas -->
         <g class="pet-brows">
-          <path d="M86 63 Q96 58 105 62" stroke="#1E2B2A" stroke-width="3.2" stroke-linecap="round" />
-          <path d="M135 62 Q144 58 154 63" stroke="#1E2B2A" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M124 61 Q132 57 139 60" stroke="#5A371C" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M155 60 Q162 57 168 61" stroke="#5A371C" stroke-width="2.6" stroke-linecap="round" />
         </g>
 
-        <!-- Ojos que siguen el cursor + párpados -->
-        <g class="pet-eye" data-cx="96" data-cy="80">
-          <circle cx="96" cy="80" r="11.5" fill="#FFFDF8" stroke="#1E2B2A" stroke-width="2.8" />
+        <!-- Ojos editoriales proporcionados (no círculos gigantes) -->
+        <g class="pet-eye" data-cx="132" data-cy="74">
+          <ellipse cx="132" cy="74" rx="6.2" ry="7.2" fill="#FFFDF8" stroke="#1E2B2A" stroke-width="2.1" />
           <g class="pet-pupil">
-            <circle cx="96" cy="80" r="6" fill="#1E2B2A" />
-            <circle cx="98.5" cy="77.5" r="2.2" fill="#FFFDF8" />
+            <circle cx="133" cy="74" r="4" fill="#1E2B2A" />
+            <circle cx="134.5" cy="72.2" r="1.3" fill="#FFFDF8" />
           </g>
-          <ellipse class="pet-lid" cx="96" cy="80" rx="12.5" ry="12.5" fill="#E9A05B" />
-          <path class="pet-sleep-arc" d="M87 81 Q96 88 105 81" stroke="#1E2B2A" stroke-width="2.8" stroke-linecap="round" />
+          <ellipse class="pet-lid" cx="132" cy="74" rx="7.2" ry="8.2" fill="#E5954E" />
+          <path class="pet-sleep-arc" d="M126 75 Q132 80 138 75" stroke="#1E2B2A" stroke-width="2.3" stroke-linecap="round" />
         </g>
 
-        <g class="pet-eye" data-cx="144" data-cy="80">
-          <circle cx="144" cy="80" r="11.5" fill="#FFFDF8" stroke="#1E2B2A" stroke-width="2.8" />
+        <g class="pet-eye" data-cx="161" data-cy="73">
+          <ellipse cx="161" cy="73" rx="5.4" ry="6.8" fill="#FFFDF8" stroke="#1E2B2A" stroke-width="2.1" />
           <g class="pet-pupil">
-            <circle cx="144" cy="80" r="6" fill="#1E2B2A" />
-            <circle cx="146.5" cy="77.5" r="2.2" fill="#FFFDF8" />
+            <circle cx="162" cy="73" r="3.7" fill="#1E2B2A" />
+            <circle cx="163.3" cy="71.4" r="1.2" fill="#FFFDF8" />
           </g>
-          <ellipse class="pet-lid" cx="144" cy="80" rx="12.5" ry="12.5" fill="#E9A05B" />
-          <path class="pet-sleep-arc" d="M135 81 Q144 88 153 81" stroke="#1E2B2A" stroke-width="2.8" stroke-linecap="round" />
+          <ellipse class="pet-lid" cx="161" cy="73" rx="6.4" ry="7.8" fill="#E5954E" />
+          <path class="pet-sleep-arc" d="M156 74 Q161 79 166 74" stroke="#1E2B2A" stroke-width="2.3" stroke-linecap="round" />
         </g>
 
-        <!-- Gafas modo senior (ocultas por defecto) -->
+        <!-- Gafas editoriales modo senior -->
         <g class="pet-glasses">
-          <circle cx="96" cy="80" r="15.5" fill="#BFE6D6" fill-opacity="0.24" stroke="#0F6E64" stroke-width="3" />
-          <circle cx="144" cy="80" r="15.5" fill="#BFE6D6" fill-opacity="0.24" stroke="#0F6E64" stroke-width="3" />
-          <path d="M111.5 80 Q120 76 128.5 80" stroke="#0F6E64" stroke-width="3" stroke-linecap="round" />
-          <path d="M80.5 78 L70 74 M159.5 78 L170 74" stroke="#0F6E64" stroke-width="2.8" stroke-linecap="round" />
-          <path d="M88 73 L93 70 M136 73 L141 70" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+          <circle cx="132" cy="74" r="11.5" fill="#BFE6D6" fill-opacity="0.22" stroke="#0F6E64" stroke-width="2.4" />
+          <circle cx="161" cy="73" r="10.5" fill="#BFE6D6" fill-opacity="0.22" stroke="#0F6E64" stroke-width="2.4" />
+          <path d="M143.5 73.5 Q147 71 150.5 73" stroke="#0F6E64" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M120.5 72 L106 68" stroke="#0F6E64" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M126 68 L130 66 M156 67 L159 65.5" stroke="#FFFDF8" stroke-width="1.7" stroke-linecap="round" opacity="0.85" />
         </g>
       </g>
 
       <!-- Zzz modo dormido -->
       <g class="pet-zzz" fill="#0F6E64" font-family="'Bricolage Grotesque', sans-serif" font-weight="800">
-        <text class="zzz-1" x="174" y="54" font-size="14">z</text>
-        <text class="zzz-2" x="188" y="39" font-size="18">Z</text>
-        <text class="zzz-3" x="204" y="25" font-size="22">Z</text>
+        <text class="zzz-1" x="188" y="54" font-size="14">z</text>
+        <text class="zzz-2" x="202" y="38" font-size="18">Z</text>
+        <text class="zzz-3" x="218" y="24" font-size="22">Z</text>
       </g>
     </svg>
   `;
@@ -208,71 +277,118 @@ export function createCatSVG({ tag = '?', sleeping = false, size = 240 } = {}) {
   const sleepClass = sleeping ? ' is-sleeping' : '';
   const fontSize = tagFontSize(tag);
   return `
-    <svg class="pet-svg pet-cat${sleepClass}" viewBox="0 0 240 240" width="${size}" height="${size}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Sombra de apoyo -->
-      <ellipse cx="120" cy="216" rx="66" ry="11" fill="#1E2B2A" opacity="0.12" />
+    <svg class="pet-svg pet-cat${sleepClass}" viewBox="0 0 260 240" width="${size}" height="${Math.round(size * 240 / 260)}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Sombra suave de apoyo -->
+      <ellipse cx="136" cy="218" rx="68" ry="9" fill="#1E2B2A" opacity="0.11" />
 
-      <!-- Cola curva alta y estilizada -->
+      <!-- Cola larga en S elegante (con punta crema) -->
       <g class="pet-tail">
         <path
-          d="M152 192 C188 188 205 156 196 122 C190 100 205 84 214 92"
+          d="M174 198 C206 196 226 168 220 132 C216 106 230 88 238 96"
           stroke="#1E2B2A"
-          stroke-width="20"
+          stroke-width="17"
           stroke-linecap="round"
         />
         <path
-          d="M152 192 C188 188 205 156 196 122 C190 100 205 84 214 92"
-          stroke="#A9B4C2"
-          stroke-width="14"
+          d="M174 198 C206 196 226 168 220 132 C216 106 230 88 238 96"
+          stroke="#36444B"
+          stroke-width="12.6"
           stroke-linecap="round"
         />
         <path
-          d="M196 122 C192 107 199 95 207 91"
-          stroke="#7E8B9B"
-          stroke-width="5"
-          stroke-dasharray="4 7"
+          d="M226 101 C231 92 236 93 238 96"
+          stroke="#FFF6E9"
+          stroke-width="11"
           stroke-linecap="round"
         />
       </g>
 
-      <!-- Cuerpo esbelto sentado -->
+      <!-- Cuerpo esbelto tuxedo sentado en 3/4 mirando hacia la izquierda -->
       <g class="pet-body">
+        <!-- Lomo arqueado y torso principal en carbón-pizarra cálido -->
         <path
-          d="M82 198 C80 160 92 128 120 128 C148 128 160 160 158 198 C157 207 146 212 120 212 C94 212 83 207 82 198 Z"
-          fill="#A9B4C2"
+          d="M98 132 C108 114 146 113 168 130 C190 147 195 182 184 203 C178 213 154 214 128 213 C104 212 94 202 96 184 C98 164 92 146 98 132 Z"
+          fill="#36444B"
           stroke="#1E2B2A"
-          stroke-width="3"
+          stroke-width="2.2"
           stroke-linejoin="round"
         />
-        <!-- Pecho crema -->
+
+        <!-- Sombra cel-shading en el anca trasera derecha -->
         <path
-          d="M101 144 C108 135 132 135 139 144 C143 166 135 189 120 193 C105 189 97 166 101 144 Z"
+          d="M145 162 C166 156 184 168 182 193 C180 206 166 212 150 212 C138 209 136 184 145 162 Z"
+          fill="#263137"
+        />
+        <path
+          d="M148 166 C166 162 178 172 178 192"
+          stroke="#1E2B2A"
+          stroke-width="2"
+          stroke-linecap="round"
+          opacity="0.55"
+        />
+
+        <!-- Pechera tuxedo crema -->
+        <path
+          d="M97 132 C107 128 127 132 132 152 C136 170 128 190 116 194 C104 190 95 168 97 132 Z"
           fill="#FFF6E9"
         />
-        <!-- Patitas juntas -->
-        <g class="pet-paw-l">
-          <ellipse cx="103" cy="206" rx="14" ry="9.5" fill="#FFF6E9" stroke="#1E2B2A" stroke-width="3" />
-          <path d="M99 203 V210 M106 202 V210" stroke="#1E2B2A" stroke-width="2" stroke-linecap="round" />
-        </g>
-        <g class="pet-paw-r pet-wave-paw">
-          <ellipse cx="137" cy="206" rx="14" ry="9.5" fill="#FFF6E9" stroke="#1E2B2A" stroke-width="3" />
-          <path d="M134 202 V210 M141 203 V210" stroke="#1E2B2A" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Pata delantera lejana (izquierda, saluda en CTA) -->
+        <g class="pet-wave-paw">
+          <path
+            d="M98 164 L93 204 C92 210 96 214 103 214 L115 214 C118 214 119 208 115 204 L109 164"
+            fill="#2B373D"
+            stroke="#1E2B2A"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <!-- Calcetín crema -->
+          <path
+            d="M93 202 H112 C117 203 118 210 114 214 H95 C90 214 89 207 93 202 Z"
+            fill="#FFF6E9"
+            stroke="#1E2B2A"
+            stroke-width="2.1"
+            stroke-linejoin="round"
+          />
         </g>
 
-        <!-- Collar tangerine + placa butter -->
+        <!-- Pata delantera cercana -->
+        <g class="pet-front-leg">
+          <path
+            d="M115 162 L117 204 C117 210 122 214 129 214 L140 214 C144 214 145 208 140 204 L132 200 L131 162"
+            fill="#36444B"
+            stroke="#1E2B2A"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <!-- Calcetín crema -->
+          <path
+            d="M116 202 H136 C142 203 144 210 139 214 H118 C113 214 112 207 116 202 Z"
+            fill="#FFF6E9"
+            stroke="#1E2B2A"
+            stroke-width="2.1"
+            stroke-linejoin="round"
+          />
+          <path d="M123 208 V213 M129 208 V213" stroke="#1E2B2A" stroke-width="1.6" stroke-linecap="round" />
+        </g>
+
+        <!-- Collar delgado tangerine + placa colgante butter -->
         <path
-          d="M91 130 Q120 143 149 130 L147 142 Q120 154 93 142 Z"
+          d="M96 118 Q126 131 158 120 L156 129 Q126 140 97 127 Z"
           fill="#FF7A45"
           stroke="#1E2B2A"
-          stroke-width="3"
+          stroke-width="2.1"
           stroke-linejoin="round"
         />
         <g class="pet-tag">
-          <circle cx="120" cy="162" r="18" fill="#FFD36E" stroke="#1E2B2A" stroke-width="2.8" />
+          <line x1="118" y1="133" x2="118" y2="139" stroke="#1E2B2A" stroke-width="2" />
+          <rect x="93" y="138" width="50" height="20" rx="10" fill="#FFD36E" stroke="#1E2B2A" stroke-width="2.1" />
           <text
             class="pet-tag-text"
-            x="120"
-            y="165.2"
+            x="118"
+            y="151"
             text-anchor="middle"
             font-family="'Bricolage Grotesque', sans-serif"
             font-weight="800"
@@ -282,89 +398,90 @@ export function createCatSVG({ tag = '?', sleeping = false, size = 240 } = {}) {
         </g>
       </g>
 
-      <!-- Cabeza de Mora -->
+      <!-- Cabeza felina elegante en 3/4 mirando hacia la izquierda -->
       <g class="pet-head">
-        <!-- Orejas triangulares con interior blush -->
+        <!-- Oreja lejana (izquierda) -->
         <g class="pet-ear-l">
-          <path d="M77 74 L69 30 Q71 23 79 27 L109 49 Z" fill="#A9B4C2" stroke="#1E2B2A" stroke-width="3" stroke-linejoin="round" />
-          <path d="M81 62 L76 38 L99 52 Z" fill="#FFC9C0" />
-        </g>
-        <g class="pet-ear-r">
-          <path d="M163 74 L171 30 Q169 23 161 27 L131 49 Z" fill="#A9B4C2" stroke="#1E2B2A" stroke-width="3" stroke-linejoin="round" />
-          <path d="M159 62 L164 38 L141 52 Z" fill="#FFC9C0" />
+          <path d="M94 61 L82 25 Q85 20 93 24 L117 46 Z" fill="#263137" stroke="#1E2B2A" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M95 55 L89 34 L109 47 Z" fill="#EBA69B" />
         </g>
 
-        <!-- Cabeza redondeada -->
+        <!-- Oreja cercana (derecha, ligeramente más abierta en 3/4) -->
+        <g class="pet-ear-r">
+          <path d="M140 46 L167 23 Q174 21 175 29 L167 69 Z" fill="#36444B" stroke="#1E2B2A" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M147 48 L166 33 L161 61 Z" fill="#EBA69B" />
+        </g>
+
+        <!-- Silueta cabeza felina refinada -->
         <path
-          d="M70 88 C70 55 91 42 120 42 C149 42 170 55 170 88 C170 116 149 132 120 132 C91 132 70 116 70 88 Z"
-          fill="#A9B4C2"
+          d="M84 82 C84 52 104 42 130 42 C156 42 172 58 170 86 C168 110 148 124 122 124 C98 124 84 106 84 82 Z"
+          fill="#36444B"
           stroke="#1E2B2A"
-          stroke-width="3"
+          stroke-width="2.2"
           stroke-linejoin="round"
         />
 
-        <!-- 3 rayas tabby en la frente -->
-        <path d="M120 44 V60 M108 46 L111 58 M132 46 L129 58" stroke="#7E8B9B" stroke-width="4.2" stroke-linecap="round" />
-        <path d="M73 84 L82 86 M73 94 L82 95 M167 84 L158 86 M167 94 L158 95" stroke="#7E8B9B" stroke-width="3.2" stroke-linecap="round" />
+        <!-- Mancha blanca tuxedo en hocico y mentón -->
+        <path
+          d="M86 92 C92 84 106 84 114 92 C121 98 130 96 134 104 C135 114 122 124 108 122 C94 120 84 108 86 92 Z"
+          fill="#FFF6E9"
+        />
 
-        <!-- Almohadillas del hocico -->
-        <circle cx="111" cy="107" r="11" fill="#FFF6E9" />
-        <circle cx="129" cy="107" r="11" fill="#FFF6E9" />
+        <!-- Naricita triangular terracota y boquita serena -->
+        <path d="M96 92 L106 92 L100 98 Z" fill="#EBA69B" stroke="#1E2B2A" stroke-width="1.8" stroke-linejoin="round" />
+        <path
+          d="M100 98 V103 M93 104 Q97 108 100 103 Q105 108 111 104"
+          stroke="#1E2B2A"
+          stroke-width="2.1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
 
-        <!-- Mejillas blush -->
-        <ellipse cx="84" cy="102" rx="7.5" ry="4.5" fill="#FFC9C0" opacity="0.75" />
-        <ellipse cx="156" cy="102" rx="7.5" ry="4.5" fill="#FFC9C0" opacity="0.75" />
+        <!-- Bigotes largos finos y asimétricos -->
+        <path d="M64 92 Q76 94 88 96 M61 101 Q74 101 87 102 M66 111 Q77 108 88 107" stroke="#1E2B2A" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M126 97 Q146 93 170 92 M127 103 Q148 102 174 103 M125 108 Q145 110 166 113" stroke="#1E2B2A" stroke-width="1.8" stroke-linecap="round" />
 
-        <!-- Nariz rosa y boquita :3 -->
-        <path d="M114 96 L126 96 L120 103 Z" fill="#FFC9C0" stroke="#1E2B2A" stroke-width="2.4" stroke-linejoin="round" />
-        <path d="M120 103 V107 M110 108 Q115 114 120 107 Q125 114 130 108" stroke="#1E2B2A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-
-        <!-- Bigotes -->
-        <path d="M56 93 L84 97 M53 103 L83 103 M58 113 L85 109" stroke="#1E2B2A" stroke-width="2.4" stroke-linecap="round" />
-        <path d="M184 93 L156 97 M187 103 L157 103 M182 113 L155 109" stroke="#1E2B2A" stroke-width="2.4" stroke-linecap="round" />
-
-        <!-- Cejas sutiles -->
+        <!-- Cejas finas -->
         <g class="pet-brows">
-          <path d="M88 67 Q96 63 104 66" stroke="#1E2B2A" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M136 66 Q144 63 152 67" stroke="#1E2B2A" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M90 66 Q96 63 102 65" stroke="#1E2B2A" stroke-width="2" stroke-linecap="round" />
+          <path d="M120 65 Q127 62 135 66" stroke="#1E2B2A" stroke-width="2" stroke-linecap="round" />
         </g>
 
-        <!-- Ojos que siguen el cursor -->
-        <g class="pet-eye" data-cx="96" data-cy="84">
-          <circle cx="96" cy="84" r="11" fill="#FFFDF8" stroke="#1E2B2A" stroke-width="2.8" />
+        <!-- Ojos felinos almendrados con iris ámbar -->
+        <g class="pet-eye" data-cx="96" data-cy="78">
+          <path d="M88 78 Q96 70 104 78 Q96 86 88 78 Z" fill="#F2C55C" stroke="#1E2B2A" stroke-width="2" stroke-linejoin="round" />
           <g class="pet-pupil">
-            <circle cx="96" cy="84" r="5.8" fill="#1E2B2A" />
-            <circle cx="98.3" cy="81.6" r="2.1" fill="#FFFDF8" />
+            <ellipse cx="95.5" cy="78" rx="2.6" ry="4.6" fill="#1E2B2A" />
+            <circle cx="97" cy="76.2" r="1.1" fill="#FFFDF8" />
           </g>
-          <ellipse class="pet-lid" cx="96" cy="84" rx="12" ry="12" fill="#A9B4C2" />
-          <path class="pet-sleep-arc" d="M87 85 Q96 92 105 85" stroke="#1E2B2A" stroke-width="2.8" stroke-linecap="round" />
+          <ellipse class="pet-lid" cx="96" cy="78" rx="9" ry="7.5" fill="#36444B" />
+          <path class="pet-sleep-arc" d="M89 79 Q96 84 103 79" stroke="#FFF6E9" stroke-width="2.1" stroke-linecap="round" />
         </g>
 
-        <g class="pet-eye" data-cx="144" data-cy="84">
-          <circle cx="144" cy="84" r="11" fill="#FFFDF8" stroke="#1E2B2A" stroke-width="2.8" />
+        <g class="pet-eye" data-cx="127" data-cy="79">
+          <path d="M118 79 Q127 70 136 79 Q127 87 118 79 Z" fill="#F2C55C" stroke="#1E2B2A" stroke-width="2" stroke-linejoin="round" />
           <g class="pet-pupil">
-            <circle cx="144" cy="84" r="5.8" fill="#1E2B2A" />
-            <circle cx="146.3" cy="81.6" r="2.1" fill="#FFFDF8" />
+            <ellipse cx="126.5" cy="79" rx="2.8" ry="4.9" fill="#1E2B2A" />
+            <circle cx="128" cy="77" r="1.2" fill="#FFFDF8" />
           </g>
-          <ellipse class="pet-lid" cx="144" cy="84" rx="12" ry="12" fill="#A9B4C2" />
-          <path class="pet-sleep-arc" d="M135 85 Q144 92 153 85" stroke="#1E2B2A" stroke-width="2.8" stroke-linecap="round" />
+          <ellipse class="pet-lid" cx="127" cy="79" rx="10" ry="8" fill="#36444B" />
+          <path class="pet-sleep-arc" d="M119 80 Q127 85 135 80" stroke="#FFF6E9" stroke-width="2.1" stroke-linecap="round" />
         </g>
 
-        <!-- Gafas modo senior -->
+        <!-- Gafas editoriales finas modo senior -->
         <g class="pet-glasses">
-          <circle cx="96" cy="84" r="15" fill="#CDB8FF" fill-opacity="0.26" stroke="#0F6E64" stroke-width="3" />
-          <circle cx="144" cy="84" r="15" fill="#CDB8FF" fill-opacity="0.26" stroke="#0F6E64" stroke-width="3" />
-          <path d="M111 84 Q120 80 129 84" stroke="#0F6E64" stroke-width="3" stroke-linecap="round" />
-          <path d="M81 82 L71 78 M159 82 L169 78" stroke="#0F6E64" stroke-width="2.8" stroke-linecap="round" />
-          <path d="M88 77 L93 74 M136 77 L141 74" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+          <circle cx="96" cy="78" r="10.5" fill="#CDB8FF" fill-opacity="0.22" stroke="#FFD36E" stroke-width="2.3" />
+          <circle cx="127" cy="79" r="11.2" fill="#CDB8FF" fill-opacity="0.22" stroke="#FFD36E" stroke-width="2.3" />
+          <path d="M106.5 78 Q111 75.5 115.8 78.5" stroke="#FFD36E" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M138.2 77 L154 71" stroke="#FFD36E" stroke-width="2.1" stroke-linecap="round" />
         </g>
       </g>
 
       <!-- Zzz modo dormido -->
       <g class="pet-zzz" fill="#FFD36E" font-family="'Bricolage Grotesque', sans-serif" font-weight="800">
-        <text class="zzz-1" x="174" y="54" font-size="14">z</text>
-        <text class="zzz-2" x="188" y="39" font-size="18">Z</text>
-        <text class="zzz-3" x="204" y="25" font-size="22">Z</text>
+        <text class="zzz-1" x="186" y="54" font-size="14">z</text>
+        <text class="zzz-2" x="200" y="39" font-size="18">Z</text>
+        <text class="zzz-3" x="216" y="25" font-size="22">Z</text>
       </g>
     </svg>
   `;
@@ -466,7 +583,7 @@ export function createBoneSVG(size = 36) {
         d="M14 11 C11 7 5 9 6 14 C3 17 5 24 11 23 C14 23 16 21 17 19 H47 C48 21 50 23 53 23 C59 24 61 17 58 14 C59 9 53 7 50 11 C48 12 47 13 47 13 H17 C17 13 16 12 14 11 Z"
         fill="#FFFDF8"
         stroke="#1E2B2A"
-        stroke-width="2.8"
+        stroke-width="2.4"
         stroke-linejoin="round"
       />
     </svg>
@@ -480,7 +597,7 @@ export function createHeartSVG(size = 26, fill = '#FF7A45') {
         d="M16 27 C16 27 5 20.2 5 12.6 C5 8.8 7.9 6 11.4 6 C13.7 6 15.2 7.4 16 9 C16.8 7.4 18.3 6 20.6 6 C24.1 6 27 8.8 27 12.6 C27 20.2 16 27 16 27 Z"
         fill="${fill}"
         stroke="#1E2B2A"
-        stroke-width="2.5"
+        stroke-width="2.2"
         stroke-linejoin="round"
       />
     </svg>
@@ -490,9 +607,9 @@ export function createHeartSVG(size = 26, fill = '#FF7A45') {
 export function createYarnSVG(size = 34) {
   return `
     <svg viewBox="0 0 48 48" width="${size}" height="${size}" fill="none" aria-hidden="true">
-      <circle cx="22" cy="24" r="15" fill="#CDB8FF" stroke="#1E2B2A" stroke-width="2.8" />
-      <path d="M12 16 Q22 22 33 17 M9 25 Q22 30 36 25 M13 33 Q24 35 32 32" stroke="#1E2B2A" stroke-width="2.2" stroke-linecap="round" />
-      <path d="M35 31 C40 33 43 39 38 42" stroke="#1E2B2A" stroke-width="2.6" stroke-linecap="round" />
+      <circle cx="22" cy="24" r="15" fill="#CDB8FF" stroke="#1E2B2A" stroke-width="2.4" />
+      <path d="M12 16 Q22 22 33 17 M9 25 Q22 30 36 25 M13 33 Q24 35 32 32" stroke="#1E2B2A" stroke-width="2" stroke-linecap="round" />
+      <path d="M35 31 C40 33 43 39 38 42" stroke="#1E2B2A" stroke-width="2.2" stroke-linecap="round" />
     </svg>
   `;
 }
@@ -502,7 +619,7 @@ export function mountPetPlaceholders(root = document) {
     const kind = el.dataset.pet;
     const tag = el.dataset.tag || '?';
     const sleeping = el.dataset.sleeping === 'true';
-    const size = parseInt(el.dataset.size || '240', 10);
+    const size = parseInt(el.dataset.size || '250', 10);
     if (kind === 'dog') {
       el.innerHTML = createDogSVG({ tag, sleeping, size });
     } else if (kind === 'cat') {

@@ -786,7 +786,7 @@ button {
 
 .pet-slot svg {
   display: block;
-  width: clamp(165px, 22vw, 240px);
+  width: clamp(178px, 23vw, 254px);
   height: auto;
 }
 
@@ -947,8 +947,8 @@ button {
 }
 
 .pet-dog .pet-tail {
-  transform-origin: 12% 86%;
-  animation: dogWag 0.52s ease-in-out infinite alternate;
+  transform-origin: 92% 85%;
+  animation: dogWag 0.56s ease-in-out infinite alternate;
 }
 
 .pet-cat .pet-tail {
@@ -957,12 +957,12 @@ button {
 }
 
 .pet-svg .pet-ear-l {
-  transform-origin: 85% 15%;
+  transform-origin: 75% 18%;
   animation: earTwitchL 5.8s ease-in-out infinite;
 }
 
 .pet-svg .pet-ear-r {
-  transform-origin: 15% 15%;
+  transform-origin: 25% 80%;
   animation: earTwitchR 6.4s ease-in-out infinite;
 }
 
@@ -1001,8 +1001,17 @@ button {
   transform: translateY(0) scale(1);
 }
 
+.pet-svg .pet-senior-muzzle {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.pet-svg.is-senior .pet-senior-muzzle {
+  opacity: 0.42;
+}
+
 .pet-svg.is-senior .pet-brows path {
-  stroke: #8f9ba8;
+  stroke: #a6b2be;
 }
 
 .pet-svg.is-puppy {

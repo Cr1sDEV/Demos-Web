@@ -7,7 +7,7 @@ import {
   createHeartSVG,
   createYarnSVG,
   mountPetPlaceholders,
-} from './pets.js?v=20261218-1';
+} from './pets.js?v=20261218-2';
 
 const PHONE_E164 = '+56942963241';
 const WA_NUMBER = '56942963241';
@@ -367,8 +367,8 @@ function initPetInteractions() {
       const dx = clientX - cx;
       const dy = clientY - cy;
       const angle = Math.atan2(dy, dx);
-      const maxOffset = 3.6;
-      const dist = Math.min(maxOffset, Math.hypot(dx, dy) / 36);
+      const maxOffset = 2.2;
+      const dist = Math.min(maxOffset, Math.hypot(dx, dy) / 56);
       const ox = Math.cos(angle) * dist;
       const oy = Math.sin(angle) * dist;
       pupil.style.transform = `translate(${ox.toFixed(2)}px, ${oy.toFixed(2)}px)`;
@@ -628,9 +628,10 @@ function initAppointmentBuilder() {
   function fitTagFont(tagEl, text) {
     if (!tagEl) return;
     tagEl.textContent = text;
-    if (text.length <= 4) tagEl.setAttribute('font-size', '11');
-    else if (text.length <= 7) tagEl.setAttribute('font-size', '8.5');
-    else tagEl.setAttribute('font-size', '7');
+    if (text.length <= 5) tagEl.setAttribute('font-size', '9.8');
+    else if (text.length <= 7) tagEl.setAttribute('font-size', '8.2');
+    else if (text.length <= 9) tagEl.setAttribute('font-size', '7.1');
+    else tagEl.setAttribute('font-size', '6.4');
   }
 
   function renderPet() {
