@@ -51,6 +51,19 @@ export const DEMOS = [
       "Clínica veterinaria en Av. O'Higgins 407: escena editorial en luz natural, horario en vivo según hora de Chile, prestaciones desplegables, armador de solicitud para WhatsApp, calendario de vacunas y calculadora de edad humana.",
     highlights: 'Horario en vivo · Armador de WhatsApp · Vacunas y edad humana',
   },
+  {
+    id: 'almendra-san-javier',
+    title: 'Almendra · San Javier y Linares',
+    city: 'San Javier y Linares, Maule',
+    category: 'Comercio',
+    status: 'Disponible',
+    path: './almendra-san-javier/?v=20261218-1',
+    image: './almendra-san-javier/assets/portada-almendra.webp',
+    alt: 'Portada oficial de Almendra en San Javier y Linares',
+    summary:
+      'Outlet y bazar con dos sucursales en el Maule: vitrina 3D interactiva con modelos Meshy (camión mixer RC, tren spray y olla a presión), catálogo con fotos y precios reales, tarifas Cursos y horarios en vivo.',
+    highlights: 'Vitrina 3D Meshy · Catálogo real · Horarios en vivo',
+  },
 ];
 
 let currentCategory = 'all';

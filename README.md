@@ -9,6 +9,7 @@ Catálogo público de sitios de muestra para comercios y empresas de la Región 
 - **Detalles y Delicias (Curicó):** https://cr1sdev.github.io/Demos-Web/detalles-y-delicias/
 - **Espacio Alma Curicó:** https://cr1sdev.github.io/Demos-Web/espacio-alma-curico/
 - **Clínica Veterinaria Tolwaka (Curicó):** https://cr1sdev.github.io/Demos-Web/veterinaria-tolwaka/
+- **Almendra (San Javier y Linares):** https://cr1sdev.github.io/Demos-Web/almendra-san-javier/
 - **Portafolio principal:** https://cr1sdev.github.io/
 
 ---
@@ -51,13 +52,20 @@ Demos-Web/
 │   ├── hero-gl.js              # Orbe líquido WebGL con Three.js y shader GLSL
 │   ├── app.js                  # Fichas de protocolo, selector de zonas láser, GSAP y WhatsApp
 │   └── assets/                 # Fotografía editorial optimizada (.webp) y portada del hub
-└── veterinaria-tolwaka/
+├── veterinaria-tolwaka/
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js                  # Estado abierto/cerrado en vivo, armador de WhatsApp, vacunas y calculadora
+│   └── assets/
+│       ├── hero-scene.webp     # Fotografía editorial del Hero
+│       └── hub-cover.webp      # Portada para el catálogo de muestras
+└── almendra-san-javier/
     ├── index.html
     ├── styles.css
-    ├── app.js                  # Estado abierto/cerrado en vivo, armador de WhatsApp, vacunas y calculadora
-    └── assets/
-        ├── hero-scene.webp     # Fotografía editorial del Hero
-        └── hub-cover.webp      # Portada para el catálogo de muestras
+    ├── scene3d.js              # Vitrina 3D Meshy (camión mixer, tren spray y olla a presión)
+    ├── app.js                  # Catálogo con fotos reales, filtros Cursos, lista y horarios en vivo
+    ├── models/                 # Modelos .glb PBR optimizados (Meshy)
+    └── assets/                 # Fotos reales recortadas del catálogo (.webp) y portada
 ```
 
 ---
