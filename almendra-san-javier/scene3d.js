@@ -108,16 +108,16 @@ function initWebGL() {
   keyLight.shadow.radius = 4;
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xf3eef6, 0.85);
+  const rimLight = new THREE.DirectionalLight(0xf7f2ea, 0.95);
   rimLight.position.set(-3.4, 2.8, -3.2);
   scene.add(rimLight);
 
-  const fillLight = new THREE.HemisphereLight(0xffffff, 0xede6df, 1.25);
+  const fillLight = new THREE.HemisphereLight(0xffffff, 0xeae3d8, 1.3);
   scene.add(fillLight);
 
   const floor = new THREE.Mesh(
-    new THREE.CircleGeometry(3.4, 48),
-    new THREE.ShadowMaterial({ opacity: 0.14 })
+    new THREE.CircleGeometry(3.8, 48),
+    new THREE.ShadowMaterial({ opacity: 0.16 })
   );
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -0.002;

@@ -1,4 +1,4 @@
-import { selectFeatured3D, FEATURED_3D } from './scene3d.js?v=20261218-1';
+import { selectFeatured3D, FEATURED_3D } from './scene3d.js?v=20261218-2';
 
 const PRODUCTS = [
   {
@@ -458,18 +458,17 @@ function renderCatalog() {
       <img src="${p.image}" alt="${p.name}" width="640" height="480" loading="lazy" />
       <header>
         <span class="product-cat">${p.categoryLabel}</span>
-        <h3>${p.name}</h3>
+        <h3><button type="button" class="card-trigger" data-view-product="${p.id}">${p.name}</button></h3>
       </header>
-      <div class="product-prices">
-        <div>
-          <span class="price-main tabular-num">${formatCLP(p.price)}</span>
-          ${p.oldPrice ? `<span class="price-old tabular-num">${formatCLP(p.oldPrice)}</span>` : ''}
-        </div>
-        ${p.coursePrice ? `<span class="price-course tabular-num">Cursos ${formatCLP(p.coursePrice)}</span>` : ''}
-      </div>
       <footer>
-        <button type="button" class="btn btn-secondary" data-view-product="${p.id}">Ver detalle</button>
-        <button type="button" class="btn btn-primary" data-add-product="${p.id}">Agregar</button>
+        <div class="product-prices">
+          <div class="price-row">
+            <span class="price-main tabular-num">${formatCLP(p.price)}</span>
+            ${p.oldPrice ? `<span class="price-old tabular-num">${formatCLP(p.oldPrice)}</span>` : ''}
+          </div>
+          ${p.coursePrice ? `<span class="price-course tabular-num">Cursos ${formatCLP(p.coursePrice)}</span>` : ''}
+        </div>
+        <button type="button" class="btn-add-tile" data-add-product="${p.id}" aria-label="Agregar ${p.name} a mi lista">+ Lista</button>
       </footer>
     `;
     grid.appendChild(card);
@@ -486,10 +485,12 @@ function renderCatalog() {
     btn.addEventListener('click', () => {
       addToList(btn.dataset.addProduct);
       const prev = btn.textContent;
-      btn.textContent = 'Listo';
+      btn.textContent = 'Agregado';
+      btn.classList.add('is-added');
       window.setTimeout(() => {
         btn.textContent = prev;
-      }, 900);
+        btn.classList.remove('is-added');
+      }, 1000);
     });
   });
 }

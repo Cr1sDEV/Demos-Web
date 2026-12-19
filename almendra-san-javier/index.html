@@ -8,7 +8,7 @@
     name="description"
     content="Almendra en Miraflores 1380 (San Javier) e Independencia 699-B (Linares). Juguetes, librería, hogar y precios especiales para cursos. Explora los productos destacados en 3D y revisa el catálogo actualizado."
   />
-  <meta name="theme-color" content="#FAF8F6" />
+  <meta name="theme-color" content="#F5F1EB" />
 
   <meta property="og:title" content="Almendra · Outlet y bazar en San Javier y Linares" />
   <meta
@@ -22,7 +22,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23862B75'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%23FFFFFF'%3EA%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23181614'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%23F5F1EB'%3EA%3C/text%3E%3C/svg%3E"
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,7 +31,7 @@
     href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Instrument+Serif&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=20261218-1" />
+  <link rel="stylesheet" href="./styles.css?v=20261218-2" />
 
   <script type="importmap">
     {
@@ -70,8 +70,8 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#destacados" class="brand" aria-label="Almendra, volver al inicio">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span class="brand-name">Almendra</span>
+        <span class="brand-wordmark">Almendra</span>
+        <span class="brand-city">San Javier · Linares</span>
       </a>
 
       <nav class="site-nav" aria-label="Navegación principal">
@@ -152,29 +152,28 @@
     <section class="hero" id="destacados">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-meta">
-            <span>San Javier y Linares</span>
-            <span class="meta-sep" aria-hidden="true">/</span>
-            <span>37.000 seguidores en Facebook</span>
-          </p>
+          <p class="hero-meta">Outlet y bazar · San Javier y Linares</p>
 
-          <h1 class="hero-title">Productos destacados en&nbsp;3D</h1>
+          <h1 class="hero-title">Productos destacados</h1>
 
           <p class="hero-subtitle">
-            Novedades de outlet en juguetes, librería y hogar con precios claros. Gira cada pieza en 3D y arma tu lista antes de visitar nuestras tiendas.
+            Juguetes, librería y hogar a precio de tienda. Gira cada destacado en 3D y arma tu lista antes de visitarnos.
           </p>
 
           <!-- Selector de los 3 productos destacados 3D -->
           <div class="featured-picker" role="tablist" aria-label="Seleccionar producto destacado en 3D" id="featured-picker">
             <button type="button" class="featured-tab is-active" role="tab" aria-selected="true" data-model="camion">
+              <span class="featured-tab-num tabular-num">01</span>
               <span class="featured-tab-name">Camión Mixer RC</span>
               <span class="featured-tab-price tabular-num">$13.990</span>
             </button>
             <button type="button" class="featured-tab" role="tab" aria-selected="false" data-model="tren">
+              <span class="featured-tab-num tabular-num">02</span>
               <span class="featured-tab-name">Tren Spray con luces</span>
               <span class="featured-tab-price tabular-num">$7.990</span>
             </button>
             <button type="button" class="featured-tab" role="tab" aria-selected="false" data-model="olla">
+              <span class="featured-tab-num tabular-num">03</span>
               <span class="featured-tab-name">Olla a presión 7 litros</span>
               <span class="featured-tab-price tabular-num">$21.990</span>
             </button>
@@ -182,22 +181,21 @@
 
           <div class="hero-ctas">
             <button type="button" class="btn btn-primary btn-lg" id="hero-add-featured">
-              Agregar destacado a mi lista
+              Agregar a mi lista
             </button>
-            <a href="#catalogo" class="btn btn-secondary btn-lg">
-              Ver todo el catálogo
+            <a href="#catalogo" class="btn btn-ghost btn-lg">
+              Explorar catálogo
             </a>
           </div>
         </div>
 
         <!-- Vitrina 3D interactiva (Three.js + Meshy GLB) -->
         <div class="stage-3d-wrap" id="stage-3d-wrap">
-          <div class="stage-3d-top">
-            <span class="stage-3d-label" id="stage-model-title">Camión Mixer RC · 2.4 GHz</span>
-            <span class="stage-3d-price tabular-num" id="stage-model-price">$13.990</span>
-          </div>
-
           <div class="stage-3d-viewport">
+            <span class="stage-hint" aria-hidden="true">Arrastra para girar 360°</span>
+            <button type="button" class="btn btn-secondary btn-sm stage-reset-btn" id="reset-3d-view">
+              Centrar vista
+            </button>
             <canvas id="almendra-3d-canvas" aria-label="Vista 3D interactiva del producto destacado"></canvas>
             <img
               id="stage-fallback-img"
@@ -211,13 +209,14 @@
             <span class="stage-status" id="stage-load-status" aria-live="polite">Cargando modelo 3D</span>
           </div>
 
-          <div class="stage-3d-bottom">
-            <p class="stage-desc" id="stage-model-desc">
-              Camión mezclador con control remoto 2.4 GHz. Arrastra para rotar el modelo 3D.
-            </p>
-            <button type="button" class="btn btn-secondary btn-sm" id="reset-3d-view">
-              Centrar vista
-            </button>
+          <div class="stage-3d-caption">
+            <div class="stage-caption-copy">
+              <p class="stage-3d-label" id="stage-model-title">Camión Mixer RC · 2.4 GHz</p>
+              <p class="stage-desc" id="stage-model-desc">
+                Camión mezclador con control remoto 2.4 GHz. Arrastra para rotar el modelo 3D.
+              </p>
+            </div>
+            <span class="stage-3d-price tabular-num" id="stage-model-price">$13.990</span>
           </div>
         </div>
       </div>
@@ -228,8 +227,8 @@
       <div class="container">
         <div class="catalog-head">
           <div class="section-head">
-            <p class="section-label">Catálogo con fotos reales</p>
-            <h2 class="section-title">Precios publicados en tienda</h2>
+            <p class="section-label">Catálogo en tienda</p>
+            <h2 class="section-title">Fotos reales y precios publicados</h2>
             <p class="section-lead">
               Filtra por categoría, busca un producto o revisa los artículos con descuento para cursos.
             </p>
@@ -310,7 +309,7 @@
           <div class="brand-panel-body">
             <p class="brand-panel-title">Almendra · Desde 2014 en el Maule</p>
             <p class="brand-panel-meta">
-              100 % recomendado en Facebook · Envíos o retiro directo en San Javier y Linares según disponibilidad.
+              Desde 2014 en el Maule · 37.000 seguidores y 100 % recomendado en Facebook. Envíos o retiro directo en San Javier y Linares según disponibilidad.
             </p>
           </div>
         </div>
@@ -520,7 +519,7 @@
     </a>
   </div>
 
-  <script type="module" src="./scene3d.js?v=20261218-1"></script>
-  <script type="module" src="./app.js?v=20261218-1"></script>
+  <script type="module" src="./scene3d.js?v=20261218-2"></script>
+  <script type="module" src="./app.js?v=20261218-2"></script>
 </body>
 </html>
