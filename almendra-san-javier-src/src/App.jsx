@@ -14,6 +14,29 @@ import CountUp from './components/reactbits/CountUp.jsx';
 import Magnet from './components/reactbits/Magnet.jsx';
 import ClickSpark from './components/reactbits/ClickSpark.jsx';
 import SpotlightCard from './components/reactbits/SpotlightCard.jsx';
+import RotatingText from './components/reactbits/RotatingText.jsx';
+import ShinyText from './components/reactbits/ShinyText.jsx';
+import GlareHover from './components/reactbits/GlareHover.jsx';
+import StarBorder from './components/reactbits/StarBorder.jsx';
+import LogoLoop from './components/reactbits/LogoLoop.jsx';
+
+const HERO_MARQUEE_ITEMS = [
+  'San Javier · Miraflores 1380',
+  'Linares · Independencia 699-B',
+  'Precios especiales Cursos',
+  'Juguetes y novedades',
+  'Hogar e iluminación',
+  'Librería y papelería',
+  'Desde 2014 en el Maule',
+  '37.000 seguidores en Facebook',
+];
+
+const HERO_ROTATING_PHRASES = [
+  'jugar en 3D',
+  'renovar tu hogar',
+  'armar tu curso',
+  'ahorrar hoy',
+];
 
 const CATEGORIES = [
   { key: 'all', label: 'Todos' },
@@ -238,10 +261,23 @@ export default function App() {
     return `mailto:leandravega@hotmail.com?subject=${subject}&body=${body}`;
   }, [buildListSummaryText]);
 
+  const scrollToSection = useCallback((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 68;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }, []);
+
   const jumpToCourses = () => {
     setActiveCategory('cursos');
-    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection('catalogo');
   };
+
+  const activeFeatured = FEATURED_3D[activeFeaturedKey] || FEATURED_3D.camion;
+  const activeFeaturedProduct = useMemo(
+    () => PRODUCTS.find((p) => p.id === activeFeatured.id) || PRODUCTS[0],
+    [activeFeatured.id]
+  );
 
   return (
     <>
@@ -414,78 +450,133 @@ export default function App() {
       </div>
 
       <main id="contenido-principal">
-        {/* 1. HERO: PRODUCTOS DESTACADOS EN 3D (MESHY + REACT BITS) */}
+        {/* 1. APARTADO DE INICIO: MASTHEAD + VITRINA 3D + DOCK + CINTA */}
         <section className="hero" id="destacados">
-          <div className="container hero-grid">
-            <div className="hero-copy">
-              <p className="hero-kicker">Outlet y bazar · San Javier y Linares</p>
+          <div className="container">
+            <div className="hero-masthead">
+              <div className="hero-top-row">
+                <span className="hero-eyebrow-pill">
+                  <ShinyText
+                    text="Outlet y bazar · San Javier y Linares"
+                    speed={4}
+                  />
+                </span>
+                <span className="hero-social-proof tabular-num">
+                  Desde 2014 · 37.000 seguidores en Facebook
+                </span>
+              </div>
 
-              <SplitText
-                text="Productos destacados"
-                className="hero-title"
-                delay={55}
-                duration={0.38}
-                splitBy="words"
-                as="h1"
-              />
+              <h1 className="hero-title">
+                <SplitText
+                  text="Productos destacados"
+                  className="hero-title-line"
+                  delay={48}
+                  duration={0.36}
+                  splitBy="words"
+                  as="span"
+                />
+                <span className="hero-title-row">
+                  <span>para</span>
+                  <RotatingText
+                    texts={HERO_ROTATING_PHRASES}
+                    interval={2800}
+                    className="hero-rotating-pill"
+                  />
+                </span>
+              </h1>
 
               <BlurText
-                text="Juguetes, librería y hogar a precio de tienda. Gira cada destacado en 3D y arma tu lista antes de visitarnos."
+                text="Gira las novedades en 3D, compara precios reales de tienda y arma tu lista antes de pasar."
                 className="hero-subtitle"
-                delay={28}
-                duration={0.34}
+                delay={24}
+                duration={0.32}
                 as="p"
               />
-
-              <div
-                className="featured-picker"
-                role="tablist"
-                aria-label="Seleccionar producto destacado en 3D"
-                id="featured-picker"
-              >
-                {FEATURED_KEYS.map((key) => {
-                  const f = FEATURED_3D[key];
-                  const active = activeFeaturedKey === key;
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      className={`featured-tab${active ? ' is-active' : ''}`}
-                      role="tab"
-                      aria-selected={active}
-                      data-model={key}
-                      onClick={() => setActiveFeaturedKey(key)}
-                    >
-                      <span className="featured-tab-num tabular-num">{f.num}</span>
-                      <span className="featured-tab-name">{f.shortName}</span>
-                      <span className="featured-tab-price tabular-num">{f.price}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="hero-ctas">
-                <Magnet padding={36} magnetStrength={5}>
-                  <ClickSpark sparkColor="#1D4ED8" sparkRadius={26} sparkCount={8}>
-                    <button
-                      type="button"
-                      className="btn btn-primary btn-lg"
-                      id="hero-add-featured"
-                      onClick={handleHeroAdd}
-                    >
-                      {heroAdded ? 'Agregado a tu lista' : 'Agregar a mi lista'}
-                    </button>
-                  </ClickSpark>
-                </Magnet>
-
-                <a href="#catalogo" className="btn btn-ghost btn-lg">
-                  Explorar catálogo
-                </a>
-              </div>
             </div>
 
-            <Stage3D activeKey={activeFeaturedKey} />
+            <div className="hero-showcase">
+              <Stage3D activeKey={activeFeaturedKey} />
+
+              <aside className="hero-dock" aria-label="Selector de productos destacados 3D">
+                <div className="hero-dock-head">
+                  <span className="hero-dock-title">Elige un destacado</span>
+                  <span className="hero-dock-count tabular-num">01–03</span>
+                </div>
+
+                <div
+                  className="featured-picker"
+                  role="tablist"
+                  aria-label="Seleccionar producto destacado en 3D"
+                  id="featured-picker"
+                >
+                  {FEATURED_KEYS.map((key) => {
+                    const f = FEATURED_3D[key];
+                    const active = activeFeaturedKey === key;
+                    return (
+                      <GlareHover key={key} className="featured-glare-wrap">
+                        <button
+                          type="button"
+                          className={`featured-tab${active ? ' is-active' : ''}`}
+                          role="tab"
+                          aria-selected={active}
+                          data-model={key}
+                          onClick={() => setActiveFeaturedKey(key)}
+                        >
+                          <span className="featured-tab-num tabular-num">{f.num}</span>
+                          <span className="featured-tab-copy">
+                            <span className="featured-tab-name">{f.shortName}</span>
+                            <span className="featured-tab-spec">{f.spec}</span>
+                          </span>
+                          <span className="featured-tab-price tabular-num">{f.price}</span>
+                        </button>
+                      </GlareHover>
+                    );
+                  })}
+                </div>
+
+                <p className="hero-dock-desc" id="stage-model-desc">
+                  {activeFeatured.desc}
+                </p>
+
+                <div className="hero-dock-actions">
+                  <Magnet padding={28} magnetStrength={6} className="hero-magnet-full">
+                    <ClickSpark sparkColor="#1D4ED8" sparkRadius={28} sparkCount={8} className="hero-spark-full">
+                      <StarBorder speed="4.5s" className="hero-star-full">
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-lg btn-full"
+                          id="hero-add-featured"
+                          onClick={handleHeroAdd}
+                        >
+                          {heroAdded ? 'Agregado a tu lista' : 'Agregar a mi lista'}
+                        </button>
+                      </StarBorder>
+                    </ClickSpark>
+                  </Magnet>
+
+                  <div className="hero-secondary-ctas">
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      id="hero-view-detail"
+                      onClick={(e) => openProductDialog(activeFeaturedProduct, e.currentTarget)}
+                    >
+                      Ver ficha
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => scrollToSection('catalogo')}
+                    >
+                      Explorar catálogo
+                    </button>
+                  </div>
+                </div>
+              </aside>
+            </div>
           </div>
+
+          <LogoLoop items={HERO_MARQUEE_ITEMS} speed="34s" className="hero-ribbon" />
         </section>
 
         {/* 2. CATÁLOGO CON IMÁGENES REALES */}
@@ -1061,17 +1152,18 @@ export default function App() {
       <div className="mobile-bottom-bar" role="region" aria-label="Acciones rápidas">
         <button
           type="button"
-          className="btn btn-secondary"
+          className="btn btn-primary"
           id="mobile-open-list"
           onClick={(e) => openListDialog(e.currentTarget)}
         >
-          Mi lista (<span className="tabular-num">{totalItems}</span>)
+          <span>Mi lista</span>
+          <span className="list-count list-count--inv tabular-num">{totalItems}</span>
         </button>
         <a
           href="https://www.facebook.com/AlmendraSanJavier/"
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn-primary"
+          className="btn btn-secondary"
         >
           Ir a Facebook
         </a>

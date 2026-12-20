@@ -18,21 +18,28 @@ export default function Stage3D({ activeKey }) {
   const cacheRef = useRef(new Map());
   const loaderRef = useRef(null);
   const activeKeyRef = useRef(activeKey);
+  const autoSpinRef = useRef(true);
 
   const [has3d, setHas3d] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [autoSpin, setAutoSpin] = useState(true);
   const [statusText, setStatusText] = useState('Cargando modelo 3D…');
   const [statusHidden, setStatusHidden] = useState(false);
 
+  const [isTouchHint, setIsTouchHint] = useState(false);
+
   const item = FEATURED_3D[activeKey] || FEATURED_3D.camion;
   activeKeyRef.current = activeKey;
+  autoSpinRef.current = autoSpin;
 
   const resetCamera = useCallback(() => {
     const cam = cameraRef.current;
     const ctrl = controlsRef.current;
     if (!cam || !ctrl) return;
-    cam.position.set(0, 1.45, 4.15);
-    ctrl.target.set(0, 0.65, 0);
+    const isNarrow = cam.aspect < 1.38;
+    const dist = isNarrow ? 5.2 : 4.25;
+    cam.position.set(0, isNarrow ? 1.6 : 1.38, dist);
+    ctrl.target.set(0, 0.58, 0);
     ctrl.update();
   }, []);
 
@@ -81,6 +88,12 @@ export default function Stage3D({ activeKey }) {
     }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setAutoSpin(false);
+      autoSpinRef.current = false;
+    }
+    setIsTouchHint(window.matchMedia('(pointer: coarse)').matches);
+
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -96,8 +109,8 @@ export default function Stage3D({ activeKey }) {
     scene.environment = envTarget.texture;
     pmrem.dispose();
 
-    const camera = new THREE.PerspectiveCamera(34, 4 / 3, 0.1, 40);
-    camera.position.set(0, 1.45, 4.15);
+    const camera = new THREE.PerspectiveCamera(34, 16 / 10, 0.1, 40);
+    camera.position.set(0, 1.38, 4.25);
     cameraRef.current = camera;
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
@@ -107,7 +120,7 @@ export default function Stage3D({ activeKey }) {
     keyLight.shadow.radius = 4;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xeef4ff, 0.9);
+    const rimLight = new THREE.DirectionalLight(0xeef4ff, 0.95);
     rimLight.position.set(-3.4, 2.8, -3.2);
     scene.add(rimLight);
 
@@ -126,21 +139,27 @@ export default function Stage3D({ activeKey }) {
     controls.enablePan = false;
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
-    controls.minDistance = 2.4;
-    controls.maxDistance = 6.2;
+    controls.minDistance = 2.6;
+    controls.maxDistance = 7.2;
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
-    controls.target.set(0, 0.65, 0);
+    controls.target.set(0, 0.58, 0);
     controls.update();
     controlsRef.current = controls;
 
     loaderRef.current = new GLTFLoader();
 
     const resize = () => {
-      const w = viewport.clientWidth || 480;
-      const h = viewport.clientHeight || 360;
+      const w = viewport.clientWidth || 640;
+      const h = viewport.clientHeight || 410;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      const isNarrow = camera.aspect < 1.38;
+      if (isNarrow && camera.position.length() < 4.9) {
+        camera.position.set(0, 1.6, 5.2);
+        controls.target.set(0, 0.58, 0);
+        controls.update();
+      }
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -152,8 +171,8 @@ export default function Stage3D({ activeKey }) {
     const render = () => {
       rafId = 0;
       if (!isRendered || document.hidden) return;
-      if (activeRootRef.current && !reducedMotion) {
-        activeRootRef.current.rotation.y += 0.003;
+      if (activeRootRef.current && autoSpinRef.current && !reducedMotion) {
+        activeRootRef.current.rotation.y += 0.0032;
       }
       controls.update();
       renderer.render(scene, camera);
@@ -174,7 +193,7 @@ export default function Stage3D({ activeKey }) {
       }
     };
 
-    // Modern Web Guidance: pause WebGL when offscreen via contentvisibilityautostatechange + IO fallback
+    // Modern Web Guidance: pause WebGL offscreen via contentvisibilityautostatechange + IO fallback
     let io = null;
     const onCvChange = (e) => {
       if (e.skipped) pauseLoop();
@@ -220,7 +239,7 @@ export default function Stage3D({ activeKey }) {
     };
   }, []);
 
-  // Load or swap GLB when activeKey changes
+  // Load or swap GLB immediately clearing previous mesh to prevent overlap
   useEffect(() => {
     const loader = loaderRef.current;
     const scene = sceneRef.current;
@@ -232,7 +251,6 @@ export default function Stage3D({ activeKey }) {
       return undefined;
     }
 
-    // Clear previous 3D mesh immediately so it never overlaps while the next GLB loads
     if (activeRootRef.current) {
       scene.remove(activeRootRef.current);
       activeRootRef.current = null;
@@ -300,22 +318,37 @@ export default function Stage3D({ activeKey }) {
           dotSize={2.2}
           dotColor="#D4D4CE"
           activeColor="#1D4ED8"
-          proximity={110}
+          proximity={115}
           className="stage-dot-grid"
         />
 
-        <span className="stage-hint" aria-hidden="true">
-          Arrastra para girar 360°
-        </span>
+        <span className="stage-studio-glow" aria-hidden="true" />
 
-        <button
-          type="button"
-          className="btn btn-secondary btn-sm stage-reset-btn"
-          id="reset-3d-view"
-          onClick={resetCamera}
-        >
-          Centrar vista
-        </button>
+        <div className="stage-hud-top">
+          <div className="stage-hud-meta">
+            <span className="stage-index-pill tabular-num">{item.num} / 03</span>
+            <span className="stage-hud-label">Modelo 3D real</span>
+          </div>
+          <div className="stage-hud-controls">
+            <button
+              type="button"
+              className="btn-hud"
+              id="toggle-3d-spin"
+              aria-pressed={!autoSpin}
+              onClick={() => setAutoSpin((prev) => !prev)}
+            >
+              {autoSpin ? 'Pausar giro' : 'Reanudar giro'}
+            </button>
+            <button
+              type="button"
+              className="btn-hud"
+              id="reset-3d-view"
+              onClick={resetCamera}
+            >
+              Centrar vista
+            </button>
+          </div>
+        </div>
 
         <canvas
           ref={canvasRef}
@@ -336,34 +369,33 @@ export default function Stage3D({ activeKey }) {
           />
         )}
 
-        <span
-          className={`stage-status${statusHidden ? ' is-hidden' : ''}`}
-          id="stage-load-status"
-          aria-live="polite"
-        >
-          {statusText}
-        </span>
-      </div>
+        <div className="stage-hud-bottom">
+          <span
+            className={`stage-status${statusHidden ? '' : ' is-loading'}`}
+            id="stage-load-status"
+            aria-live="polite"
+          >
+            {statusHidden
+              ? isTouchHint
+                ? 'Arrastra 360° · Pellizca para acercar'
+                : 'Arrastra 360° · Rueda para acercar'
+              : statusText}
+          </span>
 
-      <div className="stage-3d-caption">
-        <div className="stage-caption-copy">
-          <p className="stage-3d-label" id="stage-model-title">
-            {item.title}
-          </p>
-          <p className="stage-desc" id="stage-model-desc">
-            {item.desc}
-          </p>
+          <div className="stage-price-pill" id="stage-model-price">
+            <span className="stage-price-name" id="stage-model-title">{item.shortName}</span>
+            <span className="stage-price-value">
+              <CountUp
+                to={item.priceNum}
+                from={item.priceNum}
+                duration={0.42}
+                prefix="$"
+                separator="."
+                startWhenVisible={false}
+              />
+            </span>
+          </div>
         </div>
-        <span className="stage-3d-price" id="stage-model-price">
-          <CountUp
-            to={item.priceNum}
-            from={item.priceNum}
-            duration={0.42}
-            prefix="$"
-            separator="."
-            startWhenVisible={false}
-          />
-        </span>
       </div>
     </div>
   );
