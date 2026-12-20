@@ -1,5 +1,18 @@
 export const DEMOS = [
   {
+    id: 'fuego-rosa',
+    title: 'Fuego Rosa',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Comercio',
+    status: 'Disponible',
+    path: './fuego-rosa/',
+    image: './fuego-rosa/assets/portada.webp',
+    alt: 'Labial, gloss y rubor de Flamenco sobre una cinta rosa',
+    summary:
+      'Gira y amplía cuatro diseños de uñas press on, prueba tonos de maquillaje en 3D y arma una lista para llevar a la tienda de Arturo Prat 2305. Precios de referencia.',
+    highlights: '24 productos · Favoritos · Lista descargable',
+  },
+  {
     id: 'panaderia-barcelona',
     title: 'Panadería Barcelona',
     city: 'San Javier de Loncomilla, Maule',

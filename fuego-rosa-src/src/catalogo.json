@@ -1,0 +1,289 @@
+[
+  {
+    "id": 197,
+    "name": "Rubor en polvo Peach Blush",
+    "brand": "Flamenco",
+    "category": 0,
+    "price": 1590,
+    "description": "Rubor compacto de acabado suave. Aplica una capa ligera sobre las mejillas y suma color de a poco.",
+    "tones": [
+      "01",
+      "02",
+      "03"
+    ],
+    "source": "https://flamencobeauty.cl/products/peach-blush-rubor"
+  },
+  {
+    "id": 402,
+    "name": "Crema facial con colágeno",
+    "brand": "Flamenco",
+    "category": 1,
+    "price": 3890,
+    "description": "Crema hidratante para el rostro con colágeno.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/crema-facial-colageno"
+  },
+  {
+    "id": 215,
+    "name": "Labial Moist Shine",
+    "brand": "Flamenco",
+    "category": 0,
+    "price": 1390,
+    "description": "Labial en barra de color intenso y acabado brillante.",
+    "tones": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06"
+    ],
+    "source": "https://flamencobeauty.cl/products/labial-en-barra-moist-shine-lipstick"
+  },
+  {
+    "id": 280,
+    "name": "Brillo labial Shimmer",
+    "brand": "Flamenco",
+    "category": 0,
+    "price": 2090,
+    "description": "Gloss con destellos y un dije en el envase. Úsalo solo o sobre tu labial.",
+    "tones": [
+      "01",
+      "02",
+      "03"
+    ],
+    "source": "https://flamencobeauty.cl/products/brillo-labial-shimmer"
+  },
+  {
+    "id": 9,
+    "name": "Uñas press on Rosa Perla",
+    "brand": "Flamenco",
+    "category": 2,
+    "price": 2790,
+    "description": "Uñas almendradas de tono rosa frambuesa con un acabado perlado.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/unas-press-on-rosy-pearl-glaze-almond"
+  },
+  {
+    "id": 109,
+    "name": "Sérum con niacinamida",
+    "brand": "Flamenco",
+    "category": 1,
+    "price": 3690,
+    "description": "Sérum facial con 5 % de niacinamida y 1 % de zinc en frasco con gotario.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/serum-niacinamida-5-zinc-1"
+  },
+  {
+    "id": 125,
+    "name": "Encrespador rosa pastel",
+    "brand": "Flamenco",
+    "category": 3,
+    "price": 2090,
+    "description": "Encrespador de pestañas con mangos de color rosa pastel.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/encres-pador-de-pestanas-rosa-pastel"
+  },
+  {
+    "id": 198,
+    "name": "Rubor en crema Mousse Blush",
+    "brand": "Flamenco",
+    "category": 0,
+    "price": 1590,
+    "description": "Rubor de textura ligera que puedes difuminar con la yema de los dedos.",
+    "tones": [
+      "01",
+      "02",
+      "03"
+    ],
+    "source": "https://flamencobeauty.cl/products/mousse-blush-rubor-en-crema"
+  },
+  {
+    "id": 71,
+    "name": "Brillo labial Heat",
+    "brand": "Flamenco",
+    "category": 0,
+    "price": 1790,
+    "description": "Gloss ligero con micropartículas de brillo.",
+    "tones": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06"
+    ],
+    "source": "https://flamencobeauty.cl/products/brillo-labial-heat"
+  },
+  {
+    "id": 400,
+    "name": "Crema con vitamina C",
+    "brand": "Flamenco",
+    "category": 1,
+    "price": 4490,
+    "description": "Crema hidratante de la línea facial de vitamina C.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/crema-hidratante-vitamina-c"
+  },
+  {
+    "id": 0,
+    "name": "Uñas press on Burdeos",
+    "brand": "Flamenco",
+    "category": 2,
+    "price": 2790,
+    "description": "Uñas almendradas de base nude con detalles en burdeos y puntos.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/unas-press-on-nude-burgundy-polka-dot-art"
+  },
+  {
+    "id": 41,
+    "name": "Paleta de 12 sombras",
+    "brand": "Febble",
+    "category": 0,
+    "price": 6490,
+    "description": "Doce sombras de ojos en un estuche inspirado en una cartera de fiesta.",
+    "tones": [
+      "01",
+      "02"
+    ],
+    "source": "https://flamencobeauty.cl/products/febble-paleta-sombras-12-tonos-clutch"
+  },
+  {
+    "id": 67,
+    "name": "Sombra Twinkle",
+    "brand": "Flamenco",
+    "category": 0,
+    "price": 1790,
+    "description": "Sombra de ojos con glitter para iluminar el párpado.",
+    "tones": [
+      "01",
+      "02",
+      "03"
+    ],
+    "source": "https://flamencobeauty.cl/products/twinkle-sombra-ojos-glitter-flamenco"
+  },
+  {
+    "id": 401,
+    "name": "Crema con ácido hialurónico",
+    "brand": "Flamenco",
+    "category": 1,
+    "price": 3690,
+    "description": "Crema facial hidratante de la línea de ácido hialurónico.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/crema-facial-acido-hialuronico"
+  },
+  {
+    "id": 132,
+    "name": "Pinza de precisión rosa",
+    "brand": "Flamenco",
+    "category": 3,
+    "price": 990,
+    "description": "Pinza con punta oblicua para perfilar las cejas.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/pinza-oblicua-de-precision-rosa"
+  },
+  {
+    "id": 72,
+    "name": "Rubor en barra",
+    "brand": "Flamenco",
+    "category": 0,
+    "price": 1590,
+    "description": "Rubor cremoso en barra para llevar en el cosmetiquero.",
+    "tones": [
+      "01",
+      "02",
+      "03"
+    ],
+    "source": "https://flamencobeauty.cl/products/rubor-en-barra-cremoso"
+  },
+  {
+    "id": 10,
+    "name": "Uñas press on Carmesí",
+    "brand": "Flamenco",
+    "category": 2,
+    "price": 2790,
+    "description": "Uñas almendradas en rojo carmesí con efecto ojo de gato.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/unas-press-on-crimson-velvet-cat-eye-almond"
+  },
+  {
+    "id": 403,
+    "name": "Crema facial de arroz",
+    "brand": "Flamenco",
+    "category": 1,
+    "price": 3690,
+    "description": "Crema para el rostro formulada con extracto de arroz.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/crema-facial-arroz"
+  },
+  {
+    "id": 27,
+    "name": "Dúo Mini Contour",
+    "brand": "Flamenco",
+    "category": 0,
+    "price": 1690,
+    "description": "Dos tonos en crema en un mismo estuche para marcar el contorno del rostro.",
+    "tones": [
+      "01",
+      "02"
+    ],
+    "source": "https://flamencobeauty.cl/products/duo-contorno-facial-crema-mini-contour-corazon"
+  },
+  {
+    "id": 123,
+    "name": "Desmaquillante Rose",
+    "brand": "Febble",
+    "category": 1,
+    "price": 1890,
+    "description": "Agua desmaquillante para retirar el maquillaje del rostro.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/desmaquillante-facial-rose"
+  },
+  {
+    "id": 107,
+    "name": "Molde para hielo facial",
+    "brand": "Flamenco",
+    "category": 3,
+    "price": 3290,
+    "description": "Molde reutilizable para preparar hielo con forma redondeada.",
+    "tones": [
+      "Morado",
+      "Naranjo"
+    ],
+    "source": "https://flamencobeauty.cl/products/molde-para-hielo-facial-copia"
+  },
+  {
+    "id": 205,
+    "name": "Tinta labial Candy & Glow",
+    "brand": "Flamenco",
+    "category": 0,
+    "price": 1790,
+    "description": "Tinta de labios de color intenso con aplicador.",
+    "tones": [
+      "01",
+      "02",
+      "03"
+    ],
+    "source": "https://flamencobeauty.cl/products/tinta-labial-candy-glow-lip-ink"
+  },
+  {
+    "id": 111,
+    "name": "Crema facial de soya",
+    "brand": "Flamenco",
+    "category": 1,
+    "price": 4690,
+    "description": "Crema para el rostro con extracto de soya.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/crema-facial-extracto-soya"
+  },
+  {
+    "id": 4,
+    "name": "Uñas press on Lazo",
+    "brand": "Flamenco",
+    "category": 2,
+    "price": 2790,
+    "description": "Manicura francesa en rosa con un pequeño lazo en relieve.",
+    "tones": [],
+    "source": "https://flamencobeauty.cl/products/unas-press-on-velvet-cat-eye-pink-french-3d-ribbon-art"
+  }
+]
