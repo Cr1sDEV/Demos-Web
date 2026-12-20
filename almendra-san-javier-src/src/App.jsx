@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   BRANCHES,
   FEATURED_3D,
@@ -46,7 +47,9 @@ function attachLightDismissFallback(dialog) {
 }
 
 export default function App() {
+  const prefersReduced = useReducedMotion();
   const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [slideDir, setSlideDir] = useState(1);
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeBranch, setActiveBranch] = useState('san-javier');
@@ -182,7 +185,14 @@ export default function App() {
   };
 
   const cycleFeatured = (dir) => {
+    setSlideDir(dir >= 0 ? 1 : -1);
     setFeaturedIndex((prev) => (prev + dir + FEATURED_KEYS.length) % FEATURED_KEYS.length);
+  };
+
+  const selectFeatured = (idx) => {
+    if (idx === featuredIndex) return;
+    setSlideDir(idx > featuredIndex ? 1 : -1);
+    setFeaturedIndex(idx);
   };
 
   const addToList = useCallback((productId) => {
@@ -284,12 +294,13 @@ export default function App() {
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} id="site-header">
         <div className="container header-inner">
           <a href="#destacados" className="brand" aria-label="Almendra, volver al inicio">
-            <span className="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="28" height="28">
-                <circle cx="16" cy="16" r="15" fill="#2781EC" />
-                <circle cx="16" cy="16" r="5.5" fill="#FFEA8F" />
-              </svg>
-            </span>
+            <img
+              src="./assets/logo-almendra.webp"
+              alt=""
+              width="38"
+              height="38"
+              className="brand-logo"
+            />
             <span className="brand-wordmark">Almendra</span>
           </a>
 
@@ -396,7 +407,16 @@ export default function App() {
         />
         <div className="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menú principal">
           <div className="mobile-drawer-top">
-            <span className="drawer-brand">Almendra</span>
+            <span className="drawer-brand-row">
+              <img
+                src="./assets/logo-almendra.webp"
+                alt=""
+                width="32"
+                height="32"
+                className="brand-logo brand-logo--sm"
+              />
+              <span className="drawer-brand">Almendra</span>
+            </span>
             <button
               ref={menuCloseRef}
               type="button"
@@ -530,25 +550,53 @@ export default function App() {
                 </button>
               </div>
 
-              <div className="hero-active-meta">
-                <button
-                  type="button"
-                  className="hero-active-title"
-                  id="hero-view-detail"
-                  onClick={(e) => openProductDialog(activeFeaturedProduct, e.currentTarget)}
-                >
-                  {activeFeatured.shortName}
-                </button>
-                <div className="hero-active-sub tabular-num">
-                  <span className="hero-active-price">{activeFeatured.price}</span>
-                  <span>Arrastra para girar 360°</span>
+              <div className="hero-active-wrap">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={activeFeaturedKey}
+                    className="hero-active-meta"
+                    initial={prefersReduced ? false : { opacity: 0, x: slideDir * 18 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -slideDir * 18 }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <button
+                      type="button"
+                      className="hero-active-title"
+                      id="hero-view-detail"
+                      onClick={(e) => openProductDialog(activeFeaturedProduct, e.currentTarget)}
+                    >
+                      {activeFeatured.shortName}
+                    </button>
+                    <div className="hero-active-sub tabular-num">
+                      <span className="hero-active-price">{activeFeatured.price}</span>
+                      <span>Arrastra para girar 360°</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+
+                <div className="hero-dots" role="tablist" aria-label="Elegir producto destacado">
+                  {FEATURED_KEYS.map((key, idx) => {
+                    const active = idx === featuredIndex;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        aria-label={`Ver ${FEATURED_3D[key].shortName}`}
+                        className={`hero-dot${active ? ' is-active' : ''}`}
+                        onClick={() => selectFeatured(idx)}
+                      />
+                    );
+                  })}
                 </div>
               </div>
             </div>
           </div>
 
           {/* Objeto 3D real libre sobre el piso de madera (transparente, sin tarjeta ni bordes) */}
-          <Stage3D activeKey={activeFeaturedKey} />
+          <Stage3D activeKey={activeFeaturedKey} direction={slideDir} />
         </section>
 
         {/* 2. HISTORIA Y HECHOS REALES (RITMO ESSENTIO SOBRE BLANCO) */}
@@ -778,58 +826,70 @@ export default function App() {
                   No encontramos productos con ese filtro. Prueba otra categoría o borra la búsqueda.
                 </div>
               ) : (
-                filteredProducts.map((p) => {
+                filteredProducts.map((p, idx) => {
                   const isAdded = Boolean(addedIds[p.id]);
                   return (
-                    <SpotlightCard key={p.id} className="product-card" tilt={false}>
-                      <img
-                        src={p.image}
-                        alt={p.name}
-                        width="640"
-                        height="480"
-                        loading="lazy"
-                      />
-                      <header>
-                        <span className="product-cat">{p.categoryLabel}</span>
-                        <h3>
-                          <button
-                            type="button"
-                            className="card-trigger"
-                            data-view-product={p.id}
-                            onClick={(e) => openProductDialog(p, e.currentTarget)}
-                          >
-                            {p.name}
-                          </button>
-                        </h3>
-                      </header>
-                      <footer>
-                        <div className="product-prices">
-                          <div className="price-row">
-                            <span className="price-main tabular-num">{formatCLP(p.price)}</span>
-                            {p.oldPrice && (
-                              <span className="price-old tabular-num">{formatCLP(p.oldPrice)}</span>
+                    <motion.div
+                      key={`${activeCategory}-${p.id}`}
+                      className="catalog-card-anim"
+                      initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.28,
+                        delay: prefersReduced ? 0 : Math.min(idx * 0.024, 0.18),
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      <SpotlightCard className="product-card" tilt={false}>
+                        <img
+                          src={p.image}
+                          alt={p.name}
+                          width="640"
+                          height="480"
+                          loading="lazy"
+                        />
+                        <header>
+                          <span className="product-cat">{p.categoryLabel}</span>
+                          <h3>
+                            <button
+                              type="button"
+                              className="card-trigger"
+                              data-view-product={p.id}
+                              onClick={(e) => openProductDialog(p, e.currentTarget)}
+                            >
+                              {p.name}
+                            </button>
+                          </h3>
+                        </header>
+                        <footer>
+                          <div className="product-prices">
+                            <div className="price-row">
+                              <span className="price-main tabular-num">{formatCLP(p.price)}</span>
+                              {p.oldPrice && (
+                                <span className="price-old tabular-num">{formatCLP(p.oldPrice)}</span>
+                              )}
+                            </div>
+                            {p.coursePrice && (
+                              <span className="offer-pill tabular-num">
+                                Cursos {formatCLP(p.coursePrice)}
+                              </span>
                             )}
                           </div>
-                          {p.coursePrice && (
-                            <span className="offer-pill tabular-num">
-                              Cursos {formatCLP(p.coursePrice)}
-                            </span>
-                          )}
-                        </div>
 
-                        <ClickSpark sparkColor="#2781EC" sparkRadius={22} sparkCount={8}>
-                          <button
-                            type="button"
-                            className={`btn-add-tile${isAdded ? ' is-added' : ''}`}
-                            data-add-product={p.id}
-                            aria-label={`Agregar ${p.name} a mi lista`}
-                            onClick={() => handleTileAdd(p.id)}
-                          >
-                            {isAdded ? 'Agregado' : '+ Lista'}
-                          </button>
-                        </ClickSpark>
-                      </footer>
-                    </SpotlightCard>
+                          <ClickSpark sparkColor="#2781EC" sparkRadius={22} sparkCount={8}>
+                            <button
+                              type="button"
+                              className={`btn-add-tile${isAdded ? ' is-added' : ''}`}
+                              data-add-product={p.id}
+                              aria-label={`Agregar ${p.name} a mi lista`}
+                              onClick={() => handleTileAdd(p.id)}
+                            >
+                              {isAdded ? 'Agregado' : '+ Lista'}
+                            </button>
+                          </ClickSpark>
+                        </footer>
+                      </SpotlightCard>
+                    </motion.div>
                   );
                 })
               )}
@@ -1010,10 +1070,14 @@ export default function App() {
           <div className="footer-grid">
             <div>
               <div className="footer-brand-row">
-                <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-                  <circle cx="16" cy="16" r="15" fill="#2781EC" />
-                  <circle cx="16" cy="16" r="5.5" fill="#FFEA8F" />
-                </svg>
+                <img
+                  src="./assets/logo-almendra.webp"
+                  alt=""
+                  width="36"
+                  height="36"
+                  loading="lazy"
+                  className="brand-logo"
+                />
                 <span className="footer-brand">Almendra</span>
               </div>
               <p className="footer-disclaimer">

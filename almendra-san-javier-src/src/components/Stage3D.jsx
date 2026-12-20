@@ -3,13 +3,27 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { FEATURED_3D } from '../data/almendraData.js';
+import { FEATURED_3D, FEATURED_KEYS } from '../data/almendraData.js';
+
+const AUTO_SPIN_SPEED = 0.44; // rad/s (~14s per full rotation, frame-rate independent)
+const EXIT_DURATION = 240; // ms
+const ENTER_DURATION = 520; // ms
+const DRAG_RESUME_DELAY = 1400; // ms
+
+function easeInCubic(t) {
+  return t * t * t;
+}
+
+function easeOutCubic(t) {
+  return 1 - Math.pow(1 - t, 3);
+}
 
 /**
  * Frameless 3D scene resting directly on the full-bleed hero floor photograph.
- * No card border, no banner chrome, no overlapping stale meshes during swaps.
+ * Auto-rotates continuously on load, pauses smoothly while dragging, preloads
+ * sibling GLBs in idle time, and choreographs exit/enter transitions on switch.
  */
-export default function Stage3D({ activeKey, onStatusChange }) {
+export default function Stage3D({ activeKey, direction = 1, onStatusChange }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const sceneRef = useRef(null);
@@ -17,8 +31,12 @@ export default function Stage3D({ activeKey, onStatusChange }) {
   const controlsRef = useRef(null);
   const activeRootRef = useRef(null);
   const cacheRef = useRef(new Map());
+  const inFlightRef = useRef(new Map());
   const loaderRef = useRef(null);
   const activeKeyRef = useRef(activeKey);
+  const directionRef = useRef(direction);
+  const animRef = useRef(null);
+  const preloadedRef = useRef(false);
 
   const [has3d, setHas3d] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -26,6 +44,7 @@ export default function Stage3D({ activeKey, onStatusChange }) {
 
   const item = FEATURED_3D[activeKey] || FEATURED_3D.camion;
   activeKeyRef.current = activeKey;
+  directionRef.current = direction || 1;
 
   const notify = useCallback(
     (state) => {
@@ -49,21 +68,158 @@ export default function Stage3D({ activeKey, onStatusChange }) {
     ctrl.update();
   }, []);
 
-  const mountModel = useCallback(
-    (holder) => {
+  const buildNormalizedHolder = useCallback((gltfScene, cfg) => {
+    const holder = new THREE.Group();
+    gltfScene.traverse((obj) => {
+      if (obj.isMesh) {
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+      }
+    });
+    holder.add(gltfScene);
+
+    const box = new THREE.Box3().setFromObject(holder);
+    const size = box.getSize(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z) || 1;
+    const scale = cfg.maxSize / maxDim;
+    gltfScene.scale.setScalar(scale);
+
+    const scaledBox = new THREE.Box3().setFromObject(holder);
+    const center = scaledBox.getCenter(new THREE.Vector3());
+    gltfScene.position.set(-center.x, -scaledBox.min.y, -center.z);
+    holder.userData.baseRotY = cfg.rotY || 0;
+    holder.rotation.y = holder.userData.baseRotY;
+    return holder;
+  }, []);
+
+  const loadModelCached = useCallback(
+    (key) => {
+      if (cacheRef.current.has(key)) {
+        return Promise.resolve(cacheRef.current.get(key));
+      }
+      if (inFlightRef.current.has(key)) {
+        return inFlightRef.current.get(key);
+      }
+      const loader = loaderRef.current;
+      const cfg = FEATURED_3D[key];
+      if (!loader || !cfg) return Promise.reject(new Error('Loader unavailable'));
+
+      const promise = new Promise((resolve, reject) => {
+        loader.load(
+          cfg.glb,
+          (gltf) => {
+            const holder = buildNormalizedHolder(gltf.scene, cfg);
+            cacheRef.current.set(key, holder);
+            inFlightRef.current.delete(key);
+            resolve(holder);
+          },
+          undefined,
+          (err) => {
+            inFlightRef.current.delete(key);
+            reject(err);
+          }
+        );
+      });
+      inFlightRef.current.set(key, promise);
+      return promise;
+    },
+    [buildNormalizedHolder]
+  );
+
+  const schedulePreloadOthers = useCallback(() => {
+    if (preloadedRef.current) return;
+    preloadedRef.current = true;
+    const others = FEATURED_KEYS.filter((k) => k !== activeKeyRef.current);
+    const run = async () => {
+      for (const key of others) {
+        if (!loaderRef.current) break;
+        try {
+          await loadModelCached(key);
+        } catch {
+          // Ignore background preload error; active click retries normally
+        }
+      }
+    };
+    window.setTimeout(() => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(run, { timeout: 2500 });
+      } else {
+        run();
+      }
+    }, 900);
+  }, [loadModelCached]);
+
+  const startTransitionTo = useCallback(
+    (nextHolder, dir) => {
       const scene = sceneRef.current;
       if (!scene) return;
-      if (activeRootRef.current) scene.remove(activeRootRef.current);
-      activeRootRef.current = holder;
-      scene.add(holder);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prev = activeRootRef.current;
+      const prevAnim = animRef.current;
+
+      // Clean up any leftover exiting mesh from a rapid prior swap
+      if (prevAnim?.exiting && prevAnim.exiting !== prev && prevAnim.exiting !== nextHolder) {
+        scene.remove(prevAnim.exiting);
+      }
+
+      if (prev === nextHolder) {
+        nextHolder.position.set(0, 0, 0);
+        nextHolder.scale.setScalar(1);
+        setHas3d(true);
+        setLoading(false);
+        notify('ready');
+        return;
+      }
+
+      const now = performance.now();
+
+      if (reducedMotion) {
+        if (prev) scene.remove(prev);
+        nextHolder.position.set(0, 0, 0);
+        nextHolder.scale.setScalar(1);
+        nextHolder.rotation.y = nextHolder.userData.baseRotY || 0;
+        scene.add(nextHolder);
+        activeRootRef.current = nextHolder;
+        animRef.current = null;
+        setHas3d(true);
+        setLoading(false);
+        notify('ready');
+        applyCameraFraming();
+        schedulePreloadOthers();
+        return;
+      }
+
+      const safeDir = dir >= 0 ? 1 : -1;
+      const baseRot = nextHolder.userData.baseRotY || 0;
+
+      // Initial state for entering model
+      nextHolder.position.set(safeDir * 2.4, 0.22, 0);
+      nextHolder.scale.setScalar(0.78);
+      nextHolder.rotation.y = baseRot - safeDir * 0.75;
+      scene.add(nextHolder);
+
+      activeRootRef.current = nextHolder;
+      animRef.current = {
+        dir: safeDir,
+        exiting: prev || null,
+        exitStart: now,
+        exitStartX: prev ? prev.position.x : 0,
+        exitStartRotY: prev ? prev.rotation.y : 0,
+        entering: nextHolder,
+        enterStart: now,
+        enterBaseRotY: baseRot,
+      };
+
       setHas3d(true);
       setLoading(false);
       notify('ready');
       applyCameraFraming();
+      schedulePreloadOthers();
     },
-    [applyCameraFraming, notify]
+    [applyCameraFraming, notify, schedulePreloadOthers]
   );
 
+  // Initialize Three.js renderer once
   useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
@@ -111,7 +267,6 @@ export default function Stage3D({ activeKey, onStatusChange }) {
     const camera = new THREE.PerspectiveCamera(34, 4 / 3, 0.1, 40);
     cameraRef.current = camera;
 
-    // Warm window lighting matching the sunlit hardwood room backdrop
     const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.85);
     keyLight.position.set(3.4, 5.2, 3.6);
     keyLight.castShadow = true;
@@ -126,7 +281,6 @@ export default function Stage3D({ activeKey, onStatusChange }) {
     const fillLight = new THREE.HemisphereLight(0xfffaf0, 0xb88b5a, 1.25);
     scene.add(fillLight);
 
-    // Transparent floor receiving natural shadow onto the oak planks below
     const floorGeo = new THREE.CircleGeometry(4.4, 48);
     const floorMat = new THREE.ShadowMaterial({ opacity: 0.3 });
     const floor = new THREE.Mesh(floorGeo, floorMat);
@@ -144,6 +298,27 @@ export default function Stage3D({ activeKey, onStatusChange }) {
     controls.maxPolarAngle = Math.PI / 2 - 0.05;
     controlsRef.current = controls;
 
+    let isDragging = false;
+    let resumeTimer = 0;
+
+    const onControlStart = () => {
+      isDragging = true;
+      if (resumeTimer) {
+        window.clearTimeout(resumeTimer);
+        resumeTimer = 0;
+      }
+    };
+    const onControlEnd = () => {
+      if (resumeTimer) window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        isDragging = false;
+        resumeTimer = 0;
+      }, DRAG_RESUME_DELAY);
+    };
+
+    controls.addEventListener('start', onControlStart);
+    controls.addEventListener('end', onControlEnd);
+
     loaderRef.current = new GLTFLoader();
 
     const resize = () => {
@@ -160,13 +335,53 @@ export default function Stage3D({ activeKey, onStatusChange }) {
 
     let rafId = 0;
     let isRendered = true;
+    let lastTime = performance.now();
 
-    const render = () => {
+    const render = (now) => {
       rafId = 0;
       if (!isRendered || document.hidden) return;
-      if (activeRootRef.current && !reducedMotion) {
-        activeRootRef.current.rotation.y += 0.003;
+      const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
+      lastTime = now;
+
+      const anim = animRef.current;
+      if (anim) {
+        // Exit previous model
+        if (anim.exiting) {
+          const et = Math.min(1, (now - anim.exitStart) / EXIT_DURATION);
+          const ek = easeInCubic(et);
+          anim.exiting.position.x = anim.exitStartX - anim.dir * 2.2 * ek;
+          anim.exiting.rotation.y = anim.exitStartRotY + anim.dir * 0.65 * ek;
+          const es = 1 - 0.28 * ek;
+          anim.exiting.scale.setScalar(es);
+          if (et >= 1) {
+            scene.remove(anim.exiting);
+            anim.exiting = null;
+          }
+        }
+
+        // Enter new model
+        if (anim.entering) {
+          const nt = Math.min(1, (now - anim.enterStart) / ENTER_DURATION);
+          const nk = easeOutCubic(nt);
+          anim.entering.position.x = anim.dir * 2.4 * (1 - nk);
+          anim.entering.position.y = 0.22 * (1 - nk);
+          anim.entering.scale.setScalar(0.78 + 0.22 * nk);
+          anim.entering.rotation.y = anim.enterBaseRotY - anim.dir * 0.75 * (1 - nk);
+          if (nt >= 1) {
+            anim.entering.position.set(0, 0, 0);
+            anim.entering.scale.setScalar(1);
+            anim.entering.rotation.y = anim.enterBaseRotY;
+            anim.entering = null;
+          }
+        }
+
+        if (!anim.exiting && !anim.entering) {
+          animRef.current = null;
+        }
+      } else if (activeRootRef.current && !isDragging && !reducedMotion) {
+        activeRootRef.current.rotation.y += AUTO_SPIN_SPEED * dt;
       }
+
       controls.update();
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(render);
@@ -181,6 +396,7 @@ export default function Stage3D({ activeKey, onStatusChange }) {
     };
     const resumeLoop = () => {
       isRendered = true;
+      lastTime = performance.now();
       if (!document.hidden && !rafId) {
         rafId = requestAnimationFrame(render);
       }
@@ -215,6 +431,9 @@ export default function Stage3D({ activeKey, onStatusChange }) {
 
     return () => {
       pauseLoop();
+      if (resumeTimer) window.clearTimeout(resumeTimer);
+      controls.removeEventListener('start', onControlStart);
+      controls.removeEventListener('end', onControlEnd);
       ro.disconnect();
       if (io) io.disconnect();
       wrap.removeEventListener('contentvisibilityautostatechange', onCvChange);
@@ -229,76 +448,57 @@ export default function Stage3D({ activeKey, onStatusChange }) {
       controlsRef.current = null;
       loaderRef.current = null;
       cacheRef.current.clear();
+      inFlightRef.current.clear();
+      animRef.current = null;
+      activeRootRef.current = null;
     };
   }, [applyCameraFraming, notify]);
 
-  // Swap GLB immediately clearing previous mesh to prevent overlap
+  // Swap GLB cleanly with choreographed transition
   useEffect(() => {
-    const loader = loaderRef.current;
     const scene = sceneRef.current;
-    const targetItem = FEATURED_3D[activeKey] || FEATURED_3D.camion;
-    if (!loader || !scene) return undefined;
+    if (!scene || !loaderRef.current) return undefined;
+
+    let cancelled = false;
 
     if (cacheRef.current.has(activeKey)) {
-      mountModel(cacheRef.current.get(activeKey));
+      startTransitionTo(cacheRef.current.get(activeKey), directionRef.current);
       return undefined;
     }
 
+    // Remove previous model while uncached GLB downloads so nothing overlaps
     if (activeRootRef.current) {
       scene.remove(activeRootRef.current);
       activeRootRef.current = null;
     }
+    if (animRef.current?.exiting) {
+      scene.remove(animRef.current.exiting);
+    }
+    animRef.current = null;
+
     setHas3d(false);
     setLoading(true);
     notify('loading');
 
-    let cancelled = false;
-    loader.load(
-      targetItem.glb,
-      (gltf) => {
-        if (cancelled) return;
-        const holder = new THREE.Group();
-        const root = gltf.scene;
-        root.traverse((obj) => {
-          if (obj.isMesh) {
-            obj.castShadow = true;
-            obj.receiveShadow = true;
-          }
-        });
-        holder.add(root);
-
-        const box = new THREE.Box3().setFromObject(holder);
-        const size = box.getSize(new THREE.Vector3());
-        const maxDim = Math.max(size.x, size.y, size.z) || 1;
-        const scale = targetItem.maxSize / maxDim;
-        root.scale.setScalar(scale);
-
-        const scaledBox = new THREE.Box3().setFromObject(holder);
-        const center = scaledBox.getCenter(new THREE.Vector3());
-        root.position.set(-center.x, -scaledBox.min.y, -center.z);
-        holder.rotation.y = targetItem.rotY || 0;
-
-        cacheRef.current.set(activeKey, holder);
-        if (activeKeyRef.current === activeKey) {
-          mountModel(holder);
+    loadModelCached(activeKey)
+      .then((holder) => {
+        if (!cancelled && activeKeyRef.current === activeKey) {
+          startTransitionTo(holder, directionRef.current);
         }
-      },
-      undefined,
-      () => {
-        if (cancelled) return;
-        if (activeKeyRef.current === activeKey) {
+      })
+      .catch(() => {
+        if (!cancelled && activeKeyRef.current === activeKey) {
           setHas3d(false);
           setLoading(false);
           setWebglFailed(true);
           notify('fallback');
         }
-      }
-    );
+      });
 
     return () => {
       cancelled = true;
     };
-  }, [activeKey, mountModel, notify]);
+  }, [activeKey, loadModelCached, notify, startTransitionTo]);
 
   return (
     <div

@@ -70,7 +70,7 @@ export const DEMOS = [
     city: 'San Javier y Linares, Maule',
     category: 'Comercio',
     status: 'Disponible',
-    path: './almendra-san-javier/?v=20261220-3',
+    path: './almendra-san-javier/?v=20261220-4',
     image: './almendra-san-javier/assets/portada-almendra.webp',
     alt: 'Portada oficial de Almendra en San Javier y Linares',
     summary:

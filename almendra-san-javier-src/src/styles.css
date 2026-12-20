@@ -331,9 +331,25 @@ button {
   color: #FFFFFF;
 }
 
-.brand-mark {
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-pill);
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
+.brand-logo--sm {
+  width: 32px;
+  height: 32px;
+  border-color: var(--border-strong);
+}
+
+.drawer-brand-row {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
 }
 
 .brand-wordmark {
@@ -665,10 +681,47 @@ button {
   border-color: #FFFFFF;
 }
 
+.hero-active-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
 .hero-active-meta {
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+.hero-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-dot {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  width: 28px;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.42);
+  transform-origin: center;
+  transform: scaleX(0.65);
+  transition: transform var(--dur-default) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.hero-dot:hover,
+.hero-dot:focus-visible {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.hero-dot.is-active {
+  transform: scaleX(1);
+  background: var(--butter);
 }
 
 .hero-active-title {
@@ -1173,9 +1226,15 @@ button.bento-card--blue:focus-visible {
   opacity: 1;
 }
 
+.catalog-card-anim {
+  display: flex;
+  height: 100%;
+}
+
 .product-card {
   container-type: inline-size;
   background: #FFFFFF;
+  width: 100%;
   display: grid;
   grid-template-rows: auto auto 1fr;
   gap: 12px;
