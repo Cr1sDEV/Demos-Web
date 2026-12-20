@@ -77,7 +77,7 @@ Demos-Web/
 
 La portada presenta los seis modelos en secuencia. Cada producto gira durante seis segundos y sigue visible mientras se prepara el siguiente. La presentación se suspende si la portada sale de la pantalla, si la pestaña queda oculta o si hay una ficha abierta. Con movimiento reducido se inicia en pausa.
 
-Usa las miniaturas o las flechas para cambiar de producto. Arrastra para girar y usa dos dedos o los botones de zoom para acercar. La interacción directa pausa la presentación. Pulsa el botón de reproducción para reanudarla. Con el lienzo enfocado, usa la rueda o las teclas + y − para ajustar el zoom, las flechas para girar y 0 para restablecer la vista. **Ampliar 3D** abre la ficha con la bolsa.
+Usa las miniaturas o las flechas para cambiar de producto. Arrastra para girar y usa dos dedos o los botones de zoom para acercar. La cámara ajusta el encuadre a cada pieza. Tras soltarla o cambiar el zoom, la presentación espera 1,4 segundos y recupera suavemente el encuadre, el giro y el cambio de producto. Si pulsas Pausa, solo se reanuda al pulsar Reproducir. Con el lienzo enfocado, usa la rueda o las teclas + y − para ajustar el zoom, las flechas para girar y 0 para restablecer la vista. **Ampliar 3D** abre la ficha con la bolsa.
 
 El proyecto React de `panaderia-barcelona-src/` carga Three.js de forma asíncrona al montar la portada. `src/studio.js` importa cuatro GLB de `panaderia-freire/models/` y `src/pastry.js` construye el pan amasado y el kuchen con texturas de `panaderia-freire/assets/textures/`. Son representaciones ilustrativas. Al compilar, Vite copia los modelos y las texturas al directorio público de Barcelona. Si WebGL no está disponible, la ficha conserva la fotografía y la bolsa.
 

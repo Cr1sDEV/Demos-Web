@@ -40,6 +40,7 @@ export function Viewer({
           setZoom,
           () => setSpin(false),
           inline,
+          onInteract,
         )
         setScene(studio)
       })
@@ -112,14 +113,6 @@ export function Viewer({
           key={retry}
           ref={canvas}
           tabIndex={ready ? 0 : -1}
-          onPointerDown={onInteract}
-          onWheel={
-            inline
-              ? (e) => {
-                  if (document.activeElement === e.currentTarget) onInteract()
-                }
-              : undefined
-          }
           aria-label={
             product.name +
             ' en 3D. Usa las flechas para girar, más y menos para el zoom y cero para volver al inicio.'
@@ -167,7 +160,7 @@ export function Viewer({
         </button>
       </div>
       <div className="studioBar">
-        <div className="studioTools" onClickCapture={onInteract}>
+        <div className="studioTools" onClickCapture={() => onInteract?.()}>
           <button
             aria-label="Alejar"
             title="Alejar"

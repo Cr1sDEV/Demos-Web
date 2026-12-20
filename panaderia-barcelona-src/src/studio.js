@@ -6,6 +6,7 @@ import hallulla from '../../panaderia-freire/models/hallulla.glb?url'
 import empanada from '../../panaderia-freire/models/empanada.glb?url'
 import torta from '../../panaderia-freire/models/torta.glb?url'
 import { bread, kuchen } from './pastry'
+import grainUrl from '../../panaderia-freire/assets/textures/marraqueta-albedo.webp'
 
 const assets = {
   'marraqueta-pan': [marraqueta, 0, -0.58],
@@ -19,23 +20,42 @@ async function getObject(id) {
   const [url, x, y] = assets[id]
   const { scene } = await new GLTFLoader().loadAsync(url)
   scene.rotation.set(x, y, 0, 'YXZ')
-  if (id !== 'torta-pasteleria')
-    scene.traverse((node) => {
-      if (!node.isMesh) return
-      const mat = node.material
-      mat.color.multiplyScalar(id === 'hallulla-pan' ? 0.78 : 0.97)
-      // Apply fine toasted pores in world space to avoid UV seams when zooming.
-      mat.onBeforeCompile = (shader) => {
-        shader.vertexShader =
-          'varying vec3 crustPos;\n' +
-          shader.vertexShader.replace(
-            '#include <begin_vertex>',
-            `#include <begin_vertex>
-        crustPos=(modelMatrix*vec4(position,1.)).xyz;`,
-          )
-        shader.fragmentShader =
-          `
+  return scene
+}
+
+const textureStrength = {
+  'marraqueta-pan': 0.86,
+  'hallulla-pan': 0.51,
+  'pan-amasado': 0.86,
+  'empanada-pino': 0.59,
+  'kuchen-frambuesa': 0.57,
+  'torta-pasteleria': 0.28,
+}
+
+function toastedSurface(mat, id, grainMap) {
+  mat.metalness = 0
+  mat.color.multiplyScalar(id === 'hallulla-pan' ? 0.85 : 1)
+  if (mat.map) mat.map.anisotropy = grainMap.anisotropy
+  // Apply fine toasted pores in world space to avoid UV seams when zooming.
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.bakedGrain = { value: grainMap }
+    shader.uniforms.grainStrength = { value: textureStrength[id] }
+    shader.vertexShader =
+      'varying vec3 crustPos;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        vec4 localCrust=vec4(position,1.);
+        #ifdef USE_INSTANCING
+          localCrust=instanceMatrix*localCrust;
+        #endif
+        crustPos=(modelMatrix*localCrust).xyz;`,
+      )
+    shader.fragmentShader =
+      `
         varying vec3 crustPos;
+        uniform sampler2D bakedGrain;
+        uniform float grainStrength;
         float speckle(vec3 p){
           p=fract(p*vec3(.1031,.1030,.0973));
           p+=dot(p,p.yxz+33.33);
@@ -48,17 +68,22 @@ async function getObject(id) {
                      mix(mix(speckle(a+z),speckle(a+z+x),w.x),mix(speckle(a+z+y),speckle(a+z+x+y),w.x),w.y),w.z);
         }
       ` +
-          shader.fragmentShader.replace(
-            '#include <map_fragment>',
-            `#include <map_fragment>
+      shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `#include <map_fragment>
         float crumb=surfaceNoise(crustPos*112.)-.5;
         float toast=surfaceNoise(crustPos*17.)-.5;
-        diffuseColor.rgb*=1.+crumb*.37+toast*vec3(.13,.24,.38);
+        vec3 weight=pow(abs(normalize(cross(dFdx(crustPos),dFdy(crustPos)))),vec3(4.));
+        weight/=max(.0001,weight.x+weight.y+weight.z);
+        vec3 q=crustPos*.88;
+        vec3 crust=texture2D(bakedGrain,q.yz).rgb*weight.x+
+                   texture2D(bakedGrain,q.xz).rgb*weight.y+
+                   texture2D(bakedGrain,q.xy).rgb*weight.z;
+        vec3 pores=(crust-vec3(.80,.57,.38))*vec3(1.3,1.8,1.9);
+        diffuseColor.rgb*=max(vec3(.22),1.+grainStrength*(pores+crumb*.17+toast*vec3(.15,.28,.45)));
       `,
-          )
-      }
-    })
-  return scene
+      )
+  }
 }
 
 function release(root) {
@@ -82,16 +107,9 @@ function release(root) {
 
 function contactShadow() {
   const surface = document.createElement('canvas')
-  surface.width = surface.height = 128
-  const ctx = surface.getContext('2d')
-  const shade = ctx.createRadialGradient(64, 64, 0, 64, 64, 64)
-  shade.addColorStop(0, '#48160099')
-  shade.addColorStop(0.55, '#48160055')
-  shade.addColorStop(1, '#48160000')
-  ctx.fillStyle = shade
-  ctx.fillRect(0, 0, 128, 128)
+  surface.width = surface.height = 256
   const shadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.6, 2.6),
+    new THREE.PlaneGeometry(3.6, 3.6),
     new THREE.MeshBasicMaterial({
       map: new THREE.CanvasTexture(surface),
       transparent: true,
@@ -102,7 +120,82 @@ function contactShadow() {
   return shadow
 }
 
-export function createStudio(canvas, report, onZoom, onPause, inline = false) {
+// Bake a soft footprint once per item. The lower part of each mesh casts
+// a tight shadow and the full silhouette contributes a wider penumbra.
+function projectShadow(model, shadow) {
+  const surface = shadow.material.map.image
+  const ctx = surface.getContext('2d')
+  ctx.clearRect(0, 0, 256, 256)
+  const mask = document.createElement('canvas')
+  mask.width = mask.height = 256
+  const brush = mask.getContext('2d')
+  const point = new THREE.Vector3()
+  model.updateMatrixWorld(true)
+  for (const contact of [false, true]) {
+    brush.clearRect(0, 0, 256, 256)
+    model.traverse((mesh) => {
+      if (!mesh.isMesh || mesh.isInstancedMesh) return
+      const positions = mesh.geometry.attributes.position
+      const step = Math.max(1, Math.floor(positions.count / 6500))
+      for (let i = 0; i < positions.count; i += step) {
+        point.fromBufferAttribute(positions, i).applyMatrix4(mesh.matrixWorld)
+        const h = point.y - shadow.position.y
+        if (contact && h > 0.15) continue
+        const offset = contact ? 0 : h * 0.22
+        brush.fillRect(
+          124 + 71 * (point.x + offset),
+          124 + 71 * (point.z - offset * 0.6),
+          8,
+          8,
+        )
+      }
+    })
+    ctx.filter = contact ? 'blur(4px)' : 'blur(13px)'
+    ctx.globalAlpha = contact ? 0.7 : 0.46
+    ctx.drawImage(mask, 0, 0)
+  }
+  shadow.material.map.needsUpdate = true
+}
+
+// Measure the silhouette over a turn, including perspective foreshortening.
+// One fixed fit per model keeps the scale steady while it rotates.
+function envelope(root, angle, distance) {
+  root.updateMatrixWorld(true)
+  const point = new THREE.Vector3()
+  const sin = Math.sin(angle),
+    cos = Math.cos(angle)
+  let halfWidth = 0,
+    low = Infinity,
+    high = -Infinity
+  root.traverse((mesh) => {
+    if (!mesh.isMesh || mesh.isInstancedMesh) return
+    const vertices = mesh.geometry.attributes.position
+    const stride = Math.max(1, Math.floor(vertices.count / 4500))
+    for (let i = 0; i < vertices.count; i += stride) {
+      const { x, y, z } = point
+        .fromBufferAttribute(vertices, i)
+        .applyMatrix4(mesh.matrixWorld)
+      const r = Math.hypot(x, z)
+      const depth = distance - y * sin
+      halfWidth = Math.max(
+        halfWidth,
+        r / Math.sqrt(depth * depth - r * r * cos * cos),
+      )
+      high = Math.max(high, (y * cos + r * sin) / (depth + r * cos))
+      low = Math.min(low, (y * cos - r * sin) / (depth - r * cos))
+    }
+  })
+  return { halfWidth, low, high }
+}
+
+export function createStudio(
+  canvas,
+  report,
+  onZoom,
+  onPause,
+  inline = false,
+  onInteract,
+) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
@@ -127,8 +220,8 @@ export function createStudio(canvas, report, onZoom, onPause, inline = false) {
   if (inline)
     canvas.addEventListener('wheel', wheel, { capture: true, passive: true })
   controls.zoomSpeed = 0.8
-  const light = new THREE.DirectionalLight(0xfff2de, 2.03)
-  light.position.set(-3, 5, 4)
+  const light = new THREE.DirectionalLight(0xffeed8, 2.55)
+  light.position.set(-4.5, 5, 2.4)
   light.castShadow = true
   light.shadow.mapSize.set(1024, 1024)
   Object.assign(light.shadow.camera, {
@@ -141,17 +234,22 @@ export function createStudio(canvas, report, onZoom, onPause, inline = false) {
   })
   light.shadow.camera.updateProjectionMatrix()
   light.shadow.normalBias = 0.006
-  const rim = new THREE.DirectionalLight(0xffedd3, 1.21)
+  const rim = new THREE.DirectionalLight(0xffe1b9, 1.75)
   rim.position.set(2, 3, -4)
+  const grainMap = new THREE.TextureLoader().load(grainUrl, () => invalidate())
+  grainMap.wrapS = grainMap.wrapT = THREE.RepeatWrapping
+  grainMap.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
   const shadow = contactShadow()
   shadow.visible = false
   scene.add(
     light,
     rim,
-    new THREE.HemisphereLight(0xfffaff, 0xffdbb6, 1.23),
+    new THREE.HemisphereLight(0xf1f3ff, 0xffcfac, 1.04),
     shadow,
   )
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let profile,
+    restoring = false
   let model,
     frame,
     previous = 0,
@@ -165,6 +263,20 @@ export function createStudio(canvas, report, onZoom, onPause, inline = false) {
     frame = 0
     const dt = Math.min((time - previous) / 1000, 0.05)
     previous = time
+    if (restoring) {
+      const orbit = new THREE.Spherical().setFromVector3(camera.position)
+      const targetPhi = Math.PI / 2 - angle
+      orbit.radius = THREE.MathUtils.damp(orbit.radius, baseDistance, 6, dt)
+      orbit.phi = THREE.MathUtils.damp(orbit.phi, targetPhi, 6, dt)
+      restoring =
+        Math.abs(orbit.radius - baseDistance) > 0.002 ||
+        Math.abs(orbit.phi - targetPhi) > 0.001
+      if (!restoring) {
+        orbit.radius = baseDistance
+        orbit.phi = targetPhi
+      }
+      camera.position.setFromSpherical(orbit)
+    }
     const moving = controls.update(dt)
     const percent = Math.round((100 * baseDistance) / controls.getDistance())
     if (percent !== zoom) {
@@ -185,11 +297,16 @@ export function createStudio(canvas, report, onZoom, onPause, inline = false) {
     if (!disposed && !frame) frame = requestAnimationFrame(render)
   }
   function pause() {
+    restoring = false
     controls.autoRotate = false
     onPause()
   }
   controls.addEventListener('change', invalidate)
-  controls.addEventListener('start', pause)
+  controls.addEventListener('start', () => {
+    pause()
+    onInteract?.(true)
+  })
+  controls.addEventListener('end', () => onInteract?.(false))
   function reset() {
     pause()
     controls.enableDamping = false
@@ -207,10 +324,27 @@ export function createStudio(canvas, report, onZoom, onPause, inline = false) {
     if (!width || !height) return
     renderer.setSize(width, height, false)
     camera.aspect = width / height
+    if (inline && profile) {
+      const { low, high, halfWidth } = profile
+      const safeWidth =
+        width - (matchMedia('(max-width: 820px)').matches ? width * 0.065 : 100)
+      const pixels = Math.min(
+        (height * 0.89) / (high - low),
+        safeWidth / (2 * halfWidth),
+      )
+      camera.fov =
+        2 * THREE.MathUtils.radToDeg(Math.atan(height / (2 * pixels)))
+      camera.setViewOffset(
+        width,
+        height,
+        0,
+        (-(high + low) * pixels) / 2,
+        width,
+        height,
+      )
+    }
     camera.updateProjectionMatrix()
-    baseDistance = inline
-      ? Math.max(3.8, 4.85 / camera.aspect)
-      : Math.max(4.05, 4.65 / camera.aspect)
+    baseDistance = inline ? 6.5 : Math.max(4.05, 4.65 / camera.aspect)
     controls.minDistance = baseDistance * 0.4
     controls.maxDistance = baseDistance * 1.5
     camera.position.setLength((baseDistance * 100) / zoom)
@@ -263,6 +397,7 @@ export function createStudio(canvas, report, onZoom, onPause, inline = false) {
         root.position.sub(center)
         root.traverse((n) => {
           if (n.isMesh) {
+            toastedSurface(n.material, id, grainMap)
             n.castShadow = true
             n.receiveShadow = true
           }
@@ -276,7 +411,7 @@ export function createStudio(canvas, report, onZoom, onPause, inline = false) {
         model.add(root)
         model.scale.setScalar(factor)
         shadow.position.y = (-size.y * factor) / 2 - 0.018
-        shadow.scale.set((size.x * factor) / 2, (size.z * factor) / 2, 1)
+        projectShadow(model, shadow)
         shadow.visible = true
         scene.add(model)
         renderer.shadowMap.needsUpdate = true
@@ -286,6 +421,10 @@ export function createStudio(canvas, report, onZoom, onPause, inline = false) {
             : id === 'kuchen-frambuesa'
               ? 0.44
               : 0.58
+        if (inline) {
+          profile = envelope(model, angle, baseDistance)
+          resize()
+        }
         reset()
         renderer.render(scene, camera)
         if (!reduced.matches)
@@ -306,6 +445,7 @@ export function createStudio(canvas, report, onZoom, onPause, inline = false) {
     },
     reset,
     spin(enabled) {
+      restoring = enabled && inline && !reduced.matches
       controls.autoRotate = enabled
       invalidate()
     },
@@ -339,6 +479,7 @@ export function createStudio(canvas, report, onZoom, onPause, inline = false) {
       canvas.removeEventListener('webglcontextlost', lost)
       canvas.removeEventListener('wheel', wheel, true)
       controls.dispose()
+      grainMap.dispose()
       release(scene)
       light.shadow.dispose()
       renderer.dispose()

@@ -149,7 +149,16 @@ function Hero({ show, explore, blocked }) {
   )
   const [available, setAvailable] = useState(false)
   const product = products[current]
-  const running = playing && visible && !blocked
+  // Explicit pause and reduced motion always take priority over idle resume.
+  const [handling, setHandling] = useState(false)
+  const resumeTimer = useRef()
+  function interact(held = false) {
+    clearTimeout(resumeTimer.current)
+    setHandling(true)
+    if (!held) resumeTimer.current = setTimeout(() => setHandling(false), 1400)
+  }
+  useEffect(() => () => clearTimeout(resumeTimer.current), [])
+  const running = playing && visible && !blocked && !handling
   const ready = available && target === current
 
   useEffect(() => {
@@ -186,7 +195,6 @@ function Hero({ show, explore, blocked }) {
 
   function select(i) {
     setTarget(i)
-    setPlaying(false)
   }
   function advance(step) {
     select((target + step + products.length) % products.length)
@@ -230,7 +238,7 @@ function Hero({ show, explore, blocked }) {
             advance={advance}
             inline
             running={running && ready}
-            onInteract={() => setPlaying(false)}
+            onInteract={interact}
             onDisplay={displayed}
           />
           <button

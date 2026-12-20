@@ -29,7 +29,7 @@ export async function bread() {
   const { position, uv } = geometry.attributes
   const color = new THREE.Color()
   const colors = []
-  const golden = new THREE.Color('#de9e65')
+  const golden = new THREE.Color('#d6a370')
   const holes = []
   for (const cx of [-0.32, 0.32])
     for (const cz of [-0.25, 0.25]) {
@@ -45,16 +45,19 @@ export async function bread() {
     if (y > 0)
       for (const [a, b] of holes) {
         const r = (x - a) ** 2 + (z - b) ** 2
-        if (r < 0.02) dent += Math.exp(-r * 1150) + 0.22 * Math.exp(-r * 170)
+        if (r < 0.02) dent += Math.exp(-r * 1150) + 0.12 * Math.exp(-r * 210)
       }
-    const radius = 1 + 0.015 * noise + 0.024 * sin(6 * x) * cos(7 * z)
+    const radius = 1 + 0.009 * noise + 0.024 * sin(6 * x) * cos(7 * z)
     const height =
       y > 0
-        ? 0.52 * y + 0.012 * noise * y - 0.086 * dent
+        ? 0.52 * y +
+          0.018 * noise * y +
+          0.004 * grain(x * 2.7, z * 3.1) -
+          0.065 * dent
         : Math.max(-0.24, y * 0.4) + 0.004 * noise
     position.setXYZ(i, x * radius, height, z * radius * 0.95)
-    uv.setXY(i, x * 0.82 + y * 0.185, z * 0.82 + y * 0.09)
-    const toasted = THREE.MathUtils.smoothstep(y + 0.22 * noise, 0.06, 0.88)
+    uv.setXY(i, x * 0.82 + y * 0.185, z * 0.82 + y * 0.31)
+    const toasted = THREE.MathUtils.smoothstep(y + 0.32 * noise, 0.06, 0.88)
     color.set('#ffeddc').lerp(golden, toasted)
     if (y < -0.42) color.set('#b7784a')
     color.multiplyScalar((1 - 0.64 * Math.min(1, dent)) * (0.97 + 0.17 * noise))
@@ -80,15 +83,28 @@ function layer(material, inner, outer, base, top, tint) {
     const x = cos(a) * radius - 1,
       z = sin(a) * radius
     const n = grain(x, z)
+    const fleck = grain(4 * x + h * 0.5, 5 * z - h * 0.6)
+    const wave = grain(x * 2.1, z * 2.1)
+    // Raspberry juice bleeds unevenly into the cream along the cut face.
+    const stain =
+      top === 0.352
+        ? Math.max(0, h - 0.6) * (0.75 + 0.34 * wave + 0.11 * fleck)
+        : 0
+    const seam = top === 0.352 ? h : top === 0.445 ? 1 - h : 0
     const y =
-      base + h * (top - base) + n * 0.018 + 0.006 * grain(x * 3.2, z * 4.1)
+      base +
+      h * (top - base) +
+      0.018 * n +
+      0.007 * wave +
+      0.003 * fleck +
+      0.021 * wave * seam
     position.setXYZ(i, x, y, z)
     uv.setXY(i, x * 1.6 + y * 0.83, z * 1.6 + y * 1.35)
-    const brightness = 0.9 + 0.16 * n + 0.08 * h
+    const brightness = 0.89 + 0.09 * n + 0.08 * h + 0.06 * fleck
     colors.push(
       color.r * brightness,
-      color.g * brightness,
-      color.b * brightness,
+      color.g * brightness * (1 - stain * 1.4),
+      color.b * brightness * (1 - stain),
     )
   }
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
@@ -106,8 +122,8 @@ export async function kuchen() {
   })
   group.add(
     layer(pastry, 0.005, 2, 0, 0.145, '#efbe86'),
-    layer(cream, 0.008, 1.91, 0.14, 0.352, '#ffedca'),
-    layer(cream, 0.012, 1.91, 0.35, 0.445, '#db6872'),
+    layer(cream, 0.008, 1.91, 0.134, 0.352, '#ffedca'),
+    layer(cream, 0.012, 1.91, 0.338, 0.445, '#c1535a'),
     layer(pastry, 1.89, 2, 0.135, 0.592, '#da9654'),
   )
   let seed = 71
@@ -121,10 +137,20 @@ export async function kuchen() {
     new THREE.MeshStandardMaterial({ roughness: 0.42 }),
     1500,
   )
+  const crumble = new THREE.IcosahedronGeometry(1, 1)
+  const points = crumble.attributes.position
+  for (let i = 0; i < points.count; i++) {
+    const x = points.getX(i),
+      y = points.getY(i),
+      z = points.getZ(i)
+    const scale = 1 + 0.24 * sin(x * 8 + z * 3) * cos(y * 7 - x * 3)
+    points.setXYZ(i, x * scale, y * scale, z * scale)
+  }
+  crumble.computeVertexNormals()
   const crumbs = new THREE.InstancedMesh(
-    new THREE.IcosahedronGeometry(1, 1),
+    crumble,
     new THREE.MeshStandardMaterial({ roughness: 1 }),
-    1500,
+    2300,
   )
   fruit.count = crumbs.count = 0
   function piece(batch, x, y, z, size, color) {
@@ -144,7 +170,7 @@ export async function kuchen() {
   }
   const berries = []
   for (let row = 0; row < 6; row++) {
-    const radius = 0.26 + row * 0.287 + rand() * 0.045
+    const radius = 0.26 + row * 0.287 + rand() * 0.058
     const count = row + 1
     for (let j = 0; j < count; j++) {
       const a =
@@ -163,16 +189,16 @@ export async function kuchen() {
           piece(
             fruit,
             x + 0.107 * cos(lat) * cos(angle),
-            0.436 + 0.105 * sin(lat),
+            0.448 + 0.108 * sin(lat),
             z + 0.107 * cos(lat) * sin(angle),
             0.034 + rand() * 0.015,
-            '#b41236',
+            '#ad1131',
           )
         }
       }
     }
   }
-  for (let i = 0; i < 1430; i++) {
+  for (let i = 0; i < 2200; i++) {
     const r = 0.05 + Math.sqrt(rand()) * 1.84,
       a = (rand() - 0.5) * 0.94
     const x = cos(a) * r - 1,
@@ -181,14 +207,14 @@ export async function kuchen() {
       ([bx, bz]) => (bx - x) ** 2 + (bz - z) ** 2 < 0.013,
     )
     if (nearBerry && rand() < 0.93) continue
-    const size = 0.008 + 0.057 * rand() ** 2
+    const size = 0.008 + 0.047 * rand() ** 3
     piece(
       crumbs,
       x,
-      0.45 + size * 0.6 + rand() * 0.03,
+      0.452 + size * 0.62 + rand() * 0.022 + 0.017 * grain(x, z),
       z,
       size,
-      rand() < 0.3 ? '#dfa05b' : '#ffda99',
+      rand() < 0.3 ? '#ce883f' : '#ffda99',
     )
   }
   group.add(fruit, crumbs)
