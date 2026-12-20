@@ -5,10 +5,10 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { FEATURED_3D, FEATURED_KEYS } from '../data/almendraData.js';
 
-const AUTO_SPIN_SPEED = 0.44; // rad/s (~14s per full rotation, frame-rate independent)
+const AUTO_SPIN_SPEED = 0.55; // rad/s (~11.4s per full rotation, frame-rate independent)
 const EXIT_DURATION = 240; // ms
 const ENTER_DURATION = 520; // ms
-const DRAG_RESUME_DELAY = 1400; // ms
+const DRAG_RESUME_DELAY = 900; // ms
 
 function easeInCubic(t) {
   return t * t * t;
@@ -153,7 +153,6 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange }) {
     (nextHolder, dir) => {
       const scene = sceneRef.current;
       if (!scene) return;
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const prev = activeRootRef.current;
       const prevAnim = animRef.current;
 
@@ -172,23 +171,6 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange }) {
       }
 
       const now = performance.now();
-
-      if (reducedMotion) {
-        if (prev) scene.remove(prev);
-        nextHolder.position.set(0, 0, 0);
-        nextHolder.scale.setScalar(1);
-        nextHolder.rotation.y = nextHolder.userData.baseRotY || 0;
-        scene.add(nextHolder);
-        activeRootRef.current = nextHolder;
-        animRef.current = null;
-        setHas3d(true);
-        setLoading(false);
-        notify('ready');
-        applyCameraFraming();
-        schedulePreloadOthers();
-        return;
-      }
-
       const safeDir = dir >= 0 ? 1 : -1;
       const baseRot = nextHolder.userData.baseRotY || 0;
 
@@ -246,8 +228,6 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange }) {
       notify('fallback');
       return undefined;
     }
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -378,7 +358,7 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange }) {
         if (!anim.exiting && !anim.entering) {
           animRef.current = null;
         }
-      } else if (activeRootRef.current && !isDragging && !reducedMotion) {
+      } else if (activeRootRef.current && !isDragging) {
         activeRootRef.current.rotation.y += AUTO_SPIN_SPEED * dt;
       }
 
