@@ -1,5 +1,18 @@
 export const DEMOS = [
   {
+    id: 'farmacia-gaete',
+    title: 'Farmacia Gaete',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Comercio',
+    status: 'Disponible',
+    path: './farmacia-gaete/',
+    image: './farmacia-gaete/assets/portada.webp',
+    alt: 'Maqueta ilustrativa de Farmacia Gaete con toldo verde y bicicleta amarilla',
+    summary:
+      'Explora la maqueta 3D de la farmacia, prepara una lista de consulta y llama antes de ir a Arturo Prat 2464. Los productos son de ejemplo y los horarios son referenciales.',
+    highlights: 'Maqueta interactiva · Lista descargable · Cómo llegar',
+  },
+  {
     id: 'fuego-rosa',
     title: 'Fuego Rosa',
     city: 'San Javier de Loncomilla, Maule',

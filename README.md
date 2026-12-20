@@ -5,6 +5,7 @@ Catálogo público de sitios de muestra para comercios y empresas de la Región 
 ## Enlaces en vivo (GitHub Pages)
 
 - **Portada:** https://cr1sdev.github.io/Demos-Web/
+- **Farmacia Gaete (San Javier):** https://cr1sdev.github.io/Demos-Web/farmacia-gaete/
 - **Fuego Rosa (San Javier):** https://cr1sdev.github.io/Demos-Web/fuego-rosa/
 - **Panadería Barcelona (San Javier):** https://cr1sdev.github.io/Demos-Web/panaderia-barcelona/
 - **Panadería Freire (Curicó):** https://cr1sdev.github.io/Demos-Web/panaderia-freire/
@@ -24,6 +25,8 @@ Demos-Web/
 ├── styles.css
 ├── app.js
 ├── .nojekyll
+├── farmacia-gaete/            # Demo pública con maqueta 3D y lista de consulta
+├── farmacia-gaete-src/        # React, Vite y Three.js. Ejecutar npm ci y npm run build aquí
 ├── fuego-rosa/                # Demo pública de maquillaje y uñas press on en 3D
 ├── fuego-rosa-src/            # React, Vite y Three.js. Ejecutar npm ci y npm run build aquí
 ├── panaderia-barcelona/       # Demo pública de Panadería Barcelona
