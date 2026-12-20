@@ -65,7 +65,8 @@ button {
   transition:
     color 0.18s,
     background-color 0.18s,
-    border-color 0.18s;
+    border-color 0.18s,
+    transform 0.18s var(--curve);
 }
 :focus-visible {
   outline: 3px solid #0985dc;
@@ -269,7 +270,18 @@ nav [aria-current]:after {
 }
 .cover {
   object-position: 53% 50%;
-  animation: appear 0.42s var(--curve);
+  opacity: 0;
+  transform: scale(1.045);
+  transition:
+    opacity 0.56s ease,
+    transform 0.85s var(--curve);
+}
+.cover.active {
+  opacity: 1;
+  transform: scale(1);
+}
+.hero .cover:first-child.active {
+  animation: develop 0.9s var(--curve);
 }
 .hero:before {
   content: '';
@@ -513,7 +525,7 @@ dialog h2 {
   width: min(94%, 500px);
   max-height: 92dvh;
   border-radius: 20px;
-  animation: appear 0.2s var(--curve);
+  animation: lift 0.26s var(--curve);
 }
 .detailPhoto {
   width: 100%;
@@ -851,5 +863,253 @@ textarea {
   *::before {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* La portada conserva el texto y funde las fotos sin desmontarlas. */
+.featuredChoice,
+.thumbs,
+.photoControls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.thumbs {
+  gap: 8px;
+}
+.thumbs button {
+  border-radius: 12px;
+  padding: 3px;
+  border: 2px solid transparent;
+  background: #1c0d0775;
+}
+.thumbs img {
+  border-radius: 7px;
+}
+.thumbs button[aria-pressed='true'] {
+  border-color: var(--gold);
+}
+.thumbs button:hover {
+  transform: translateY(-3px);
+}
+.photoFrame {
+  position: relative;
+  overflow: hidden;
+}
+.photoControls {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  color: var(--paper);
+  background: #211109de;
+  border-radius: 32px;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.photoControls .circle {
+  border: 0;
+}
+.photoControls button:hover {
+  background: #ffffff30;
+}
+.close {
+  z-index: 1;
+}
+.gallery,
+.hero {
+  touch-action: pan-y pinch-zoom;
+}
+.gallery .detail {
+  min-height: 286px;
+}
+@media (max-width: 830px) {
+  .thumbs {
+    display: none;
+  }
+  .gallery .detail {
+    min-height: 304px;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .detailPhoto {
+    height: 160px;
+  }
+  .gallery .detail {
+    min-height: unset;
+  }
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes develop {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes number {
+  from {
+    opacity: 0.35;
+    transform: translateY(4px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes slideOut {
+  to {
+    transform: translateX(100%);
+  }
+}
+.toBag {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro > * {
+    animation: lift 0.52s var(--curve) backwards;
+  }
+  .intro h1 {
+    animation-delay: 55ms;
+  }
+  .intro p {
+    animation-delay: 110ms;
+  }
+  .intro .gold {
+    animation-delay: 160ms;
+  }
+  .controls {
+    animation: appear 0.38s 0.2s backwards;
+  }
+  .feature span,
+  .detail,
+  .mobile + nav.open,
+  .empty {
+    animation: lift 0.28s var(--curve);
+  }
+  .detailPhoto {
+    animation: appear 0.32s var(--curve);
+  }
+  .bag b,
+  .stepper output,
+  .total b,
+  .stepper,
+  .add {
+    animation: number 0.22s var(--curve);
+  }
+  .btn:active,
+  .circle:active,
+  .filters button:active,
+  .add:active,
+  .stepper button:active {
+    transform: scale(0.96);
+  }
+  .shopHead,
+  .grid article,
+  .visit > * {
+    transition:
+      opacity 0.46s var(--curve),
+      transform 0.46s var(--curve);
+  }
+  .waiting:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .sheet::backdrop,
+  .drawer::backdrop {
+    animation: appear 0.22s var(--curve);
+  }
+  nav [aria-current]:after {
+    animation: appear 0.22s var(--curve);
+  }
+
+  /* Las tarjetas conservan su identidad al cambiar de categoría. */
+  [data-motion='filter'] article {
+    view-transition-name: var(--card);
+  }
+  [data-motion='filter'] .filters button {
+    transition: none;
+  }
+  [data-motion='filter'] .filters [aria-pressed='true'] {
+    view-transition-name: selected;
+  }
+  [data-motion='filter'] header {
+    view-transition-name: header;
+  }
+  ::view-transition-group(header) {
+    z-index: 3;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.32s;
+    animation-timing-function: var(--curve);
+  }
+  [data-motion='filter']::view-transition-new(*):only-child {
+    animation: lift 0.29s var(--curve) both;
+  }
+  [data-motion='filter']::view-transition-old(*):only-child {
+    animation: leave 0.18s var(--curve) both;
+  }
+
+  /* La foto pasa de la vitrina a la ficha. */
+  [data-motion='zoom'] :is([data-origin], .detailPhoto) {
+    view-transition-name: chosen;
+  }
+  [data-motion='zoom'] :is(.sheet, .detailPhoto, .detail),
+  [data-motion='zoom'] .sheet::backdrop,
+  [data-motion='pack'] .drawer {
+    animation: none;
+  }
+  ::view-transition-group(chosen) {
+    z-index: 2;
+    animation-duration: 0.38s;
+  }
+  ::view-transition-image-pair(chosen) {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  ::view-transition-old(chosen),
+  ::view-transition-new(chosen) {
+    height: 100%;
+    object-fit: cover;
+  }
+  :is([data-motion='dismiss'], [data-motion='pack']) .sheet {
+    view-transition-name: sheet;
+  }
+  :is([data-motion='dismiss'], [data-motion='pack']) .drawer {
+    view-transition-name: drawer;
+  }
+  ::view-transition-old(sheet) {
+    animation: leave 0.18s var(--curve) forwards;
+  }
+  ::view-transition-old(drawer) {
+    animation: slideOut 0.24s var(--curve) forwards;
+  }
+  ::view-transition-new(drawer) {
+    animation: enter 0.32s var(--curve) both;
+  }
+  ::view-transition {
+    pointer-events: none;
   }
 }
