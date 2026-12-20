@@ -14,7 +14,14 @@ import {
 import { products, photo } from './catalog'
 import './showroom.css'
 
-function Viewer({ product, advance }) {
+export function Viewer({
+  product,
+  advance,
+  inline = false,
+  running,
+  onInteract,
+  onDisplay,
+}) {
   const [scene, setScene] = useState(null)
   const [status, setStatus] = useState('loading')
   const [zoom, setZoom] = useState(100)
@@ -27,8 +34,12 @@ function Viewer({ product, advance }) {
     import('./studio')
       .then(({ createStudio }) => {
         if (cancelled) return
-        studio = createStudio(canvas.current, setStatus, setZoom, () =>
-          setSpin(false),
+        studio = createStudio(
+          canvas.current,
+          setStatus,
+          setZoom,
+          () => setSpin(false),
+          inline,
         )
         setScene(studio)
       })
@@ -39,11 +50,24 @@ function Viewer({ product, advance }) {
       cancelled = true
       studio?.dispose()
     }
-  }, [retry])
+  }, [retry, inline])
   useEffect(() => {
-    scene?.load(product.id)
+    if (!scene) return
+    let cancelled = false
+    scene.load(product.id).then(() => {
+      if (!cancelled) onDisplay?.(product)
+    })
+    return () => {
+      cancelled = true
+    }
   }, [scene, product])
   const ready = status === 'ready'
+  useEffect(() => {
+    if (!scene && status === 'error') onDisplay?.(product)
+  }, [status, scene, product])
+  useEffect(() => {
+    if (inline && scene && ready) scene.spin(running)
+  }, [scene, running, ready, inline])
   function keydown(e) {
     if (!ready || e.ctrlKey || e.metaKey || e.altKey) return
     switch (e.key) {
@@ -74,17 +98,28 @@ function Viewer({ product, advance }) {
         return
     }
     e.preventDefault()
+    onInteract?.()
   }
   return (
     <div className="studio" data-status={status}>
-      <div className="studioLabel">
-        <Box /> Vitrina 3D
-      </div>
+      {!inline && (
+        <div className="studioLabel">
+          <Box /> Vitrina 3D
+        </div>
+      )}
       <div className="studioStage">
         <canvas
           key={retry}
           ref={canvas}
           tabIndex={ready ? 0 : -1}
+          onPointerDown={onInteract}
+          onWheel={
+            inline
+              ? (e) => {
+                  if (document.activeElement === e.currentTarget) onInteract()
+                }
+              : undefined
+          }
           aria-label={
             product.name +
             ' en 3D. Usa las flechas para girar, más y menos para el zoom y cero para volver al inicio.'
@@ -92,7 +127,7 @@ function Viewer({ product, advance }) {
           onKeyDown={keydown}
           onDoubleClick={() => scene?.reset()}
         />
-        {!ready ? (
+        {!ready && status !== 'swapping' ? (
           <div className="studioStatus" role="status">
             {status === 'error' ? (
               <>
@@ -118,21 +153,21 @@ function Viewer({ product, advance }) {
         ) : null}
         <button
           className="circle previousModel"
-          aria-label="Modelo anterior"
+          aria-label={inline ? 'Destacado anterior' : 'Modelo anterior'}
           onClick={() => advance(-1)}
         >
           <ChevronLeft />
         </button>
         <button
           className="circle nextModel"
-          aria-label="Modelo siguiente"
+          aria-label={inline ? 'Siguiente destacado' : 'Modelo siguiente'}
           onClick={() => advance(1)}
         >
           <ChevronRight />
         </button>
       </div>
       <div className="studioBar">
-        <div className="studioTools">
+        <div className="studioTools" onClickCapture={onInteract}>
           <button
             aria-label="Alejar"
             title="Alejar"
@@ -158,21 +193,26 @@ function Viewer({ product, advance }) {
           >
             <RotateCcw />
           </button>
-          <button
-            aria-pressed={spin}
-            aria-label="Giro automático"
-            title={spin ? 'Pausar giro' : 'Giro automático'}
-            disabled={!ready}
-            onClick={() => {
-              scene.spin(!spin)
-              setSpin(!spin)
-            }}
-          >
-            {spin ? <Pause /> : <Play />}
-          </button>
+          {!inline && (
+            <button
+              aria-pressed={spin}
+              aria-label="Giro automático"
+              title={spin ? 'Pausar giro' : 'Giro automático'}
+              disabled={!ready}
+              onClick={() => {
+                scene.spin(!spin)
+                setSpin(!spin)
+              }}
+            >
+              {spin ? <Pause /> : <Play />}
+            </button>
+          )}
         </div>
         <span>
-          <Move /> Arrastra para girar. Usa dos dedos o la rueda para acercar.
+          <Move />{' '}
+          {inline
+            ? 'Arrastra para girar'
+            : 'Arrastra para girar. Usa dos dedos o la rueda para acercar.'}
         </span>
       </div>
     </div>

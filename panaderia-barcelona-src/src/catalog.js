@@ -54,7 +54,6 @@ export const products = [
   },
 ]
 export const categories = ['Todo', ...new Set(products.map((p) => p.category))]
-export const featured = [products[0], products[3], products[4]]
 const photos = import.meta.glob(
   '../../panaderia-freire/assets/{marraqueta-pan,hallulla-pan,pan-amasado,empanada-pino,kuchen-frambuesa,torta-pasteleria}.webp',
   { eager: true, import: 'default' },

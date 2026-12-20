@@ -15,11 +15,13 @@ import {
   Trash2,
   Menu,
   Store,
+  Play,
+  Pause,
   Box,
+  Maximize2,
 } from 'lucide-react'
 import {
   products,
-  featured,
   categories,
   photo,
   money,
@@ -30,7 +32,8 @@ import {
 } from './catalog'
 import { transition, useGalleryControls, useReveals, flyToBag } from './motion'
 import './style.css'
-import Showroom from './Showroom'
+import Showroom, { Viewer } from './Showroom'
+import './hero.css'
 
 function Brand({ onClick }) {
   return (
@@ -134,32 +137,73 @@ function Header({ count, openBag }) {
     </header>
   )
 }
-function Hero({ show, explore }) {
-  const [index, setIndex] = useState(0)
-  const product = featured[index]
-  const controls = useGalleryControls(advance)
-  function advance(step) {
-    setIndex((i) => (i + step + featured.length) % featured.length)
+const slideDuration = 6000
+
+function Hero({ show, explore, blocked }) {
+  const section = useRef(null)
+  const [target, setTarget] = useState(0)
+  const [current, setCurrent] = useState(0)
+  const [visible, setVisible] = useState(false)
+  const [playing, setPlaying] = useState(
+    () => !matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+  const [available, setAvailable] = useState(false)
+  const product = products[current]
+  const running = playing && visible && !blocked
+  const ready = available && target === current
+
+  useEffect(() => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let onscreen = false
+    const update = () => setVisible(onscreen && !document.hidden)
+    const stop = () => {
+      if (reduced.matches) setPlaying(false)
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onscreen = entry.intersectionRatio >= 0.2
+        update()
+      },
+      { threshold: [0, 0.2] },
+    )
+    observer.observe(section.current)
+    document.addEventListener('visibilitychange', update)
+    reduced.addEventListener('change', stop)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', update)
+      reduced.removeEventListener('change', stop)
+    }
+  }, [])
+  useEffect(() => {
+    if (!running || !ready) return
+    const timer = setTimeout(
+      () => setTarget((current + 1) % products.length),
+      slideDuration,
+    )
+    return () => clearTimeout(timer)
+  }, [running, ready, current])
+
+  function select(i) {
+    setTarget(i)
+    setPlaying(false)
   }
+  function advance(step) {
+    select((target + step + products.length) % products.length)
+  }
+  function displayed(item) {
+    setCurrent(products.indexOf(item))
+    setAvailable(true)
+  }
+  const controls = useGalleryControls(advance)
   return (
     <section
-      className={'hero slide' + index}
-      aria-label="Productos destacados"
-      {...controls}
+      ref={section}
+      className="hero"
+      aria-label="Productos destacados en 3D"
     >
-      {featured.map((item, i) => (
-        <img
-          key={item.id}
-          className={i === index ? 'cover active' : 'cover'}
-          src={i === 0 ? './assets/portada.webp' : photo(item)}
-          fetchPriority={i === 0 ? 'high' : 'low'}
-          alt=""
-          width="1860"
-          height="846"
-        />
-      ))}
       <div className="wrap heroInner">
-        <div className="intro">
+        <div className="intro" {...controls}>
           <a className="place" href="#visitanos">
             <MapPin />
             San Javier de Loncomilla
@@ -175,56 +219,68 @@ function Hero({ show, explore }) {
               Ver vitrina <ArrowDown />
             </a>
             <button className="btn openStudio" onClick={() => explore(product)}>
-              <Box />
-              Vitrina 3D
+              <Maximize2 />
+              Ampliar 3D
             </button>
           </div>
         </div>
-        <div className="controls">
-          <div className="arrows">
-            <button
-              className="circle"
-              aria-label="Destacado anterior"
-              onClick={() => advance(-1)}
-            >
-              <ArrowLeft />
-            </button>
-            <button
-              className="circle"
-              aria-label="Siguiente destacado"
-              onClick={() => advance(1)}
-            >
-              <ArrowRight />
-            </button>
-            <span className="pages" aria-hidden="true">
-              0{index + 1}
-              <i>
-                <em style={{ transform: 'translateX(' + index * 100 + '%)' }} />
-              </i>
-              0{featured.length}
-            </span>
-          </div>
-          <div className="featuredChoice">
-            <button
-              className="feature"
-              onClick={() => show(product)}
-              aria-live="polite"
-            >
-              <span key={product.id}>{product.name}</span>
-              <ArrowUpRight />
-            </button>
-            <div className="thumbs" role="group" aria-label="Elegir destacado">
-              {featured.map((item, i) => (
-                <button
-                  key={item.id}
-                  onClick={() => setIndex(i)}
-                  aria-label={'Destacar ' + item.name}
-                  aria-pressed={index === i}
-                >
-                  <img width="56" height="42" alt="" src={photo(item)} />
-                </button>
-              ))}
-            </div>
+        <div className="showcase">
+          <Viewer
+            product={products[target]}
+            advance={advance}
+            inline
+            running={running && ready}
+            onInteract={() => setPlaying(false)}
+            onDisplay={displayed}
+          />
+          <button
+            className="feature"
+            onClick={() => show(product)}
+            aria-live={playing ? 'off' : 'polite'}
+          >
+            <span key={product.id}>{product.name}</span>
+            <ArrowUpRight />
+          </button>
+        </div>
+        <div className="choices" {...controls}>
+          <button
+            className="cycle circle"
+            aria-label={
+              playing ? 'Pausar presentación' : 'Reanudar presentación'
+            }
+            title={playing ? 'Pausar presentación' : 'Reanudar presentación'}
+            onClick={() => setPlaying((p) => !p)}
+          >
+            {playing ? <Pause /> : <Play />}
+            {running && ready ? (
+              <svg
+                className="progress"
+                key={product.id}
+                aria-hidden="true"
+                viewBox="0 0 48 48"
+              >
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="22"
+                  pathLength="1"
+                  style={{ animationDuration: slideDuration + 'ms' }}
+                />
+              </svg>
+            ) : null}
+          </button>
+          <div className="thumbs" role="group" aria-label="Elegir destacado">
+            {products.map((item, i) => (
+              <button
+                key={item.id}
+                onClick={() => select(i)}
+                aria-label={'Destacar ' + item.name}
+                title={item.name}
+                aria-pressed={current === i}
+              >
+                <img width="56" height="44" alt="" src={photo(item)} />
+              </button>
+            ))}
           </div>
         </div>
       </div>
@@ -652,7 +708,7 @@ function App() {
     <>
       <Header count={count} openBag={() => setView('bag')} />
       <main>
-        <Hero show={setView} explore={explore} />
+        <Hero show={setView} explore={explore} blocked={!!view} />
         <Catalog bag={bag} change={change} show={setView} explore={explore} />
         <Visit />
       </main>

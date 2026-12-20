@@ -102,7 +102,7 @@ function contactShadow() {
   return shadow
 }
 
-export function createStudio(canvas, report, onZoom, onPause) {
+export function createStudio(canvas, report, onZoom, onPause, inline = false) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
@@ -119,7 +119,13 @@ export function createStudio(canvas, report, onZoom, onPause) {
   controls.enablePan = false
   controls.enableDamping = true
   controls.dampingFactor = 0.12
-  controls.autoRotateSpeed = 1.35
+  controls.autoRotateSpeed = inline ? 0.84 : 1.35
+  // Let page scrolling pass over the hero until the visitor engages the model.
+  function wheel(event) {
+    if (document.activeElement !== canvas) event.stopImmediatePropagation()
+  }
+  if (inline)
+    canvas.addEventListener('wheel', wheel, { capture: true, passive: true })
   controls.zoomSpeed = 0.8
   const light = new THREE.DirectionalLight(0xfff2de, 2.03)
   light.position.set(-3, 5, 4)
@@ -202,7 +208,9 @@ export function createStudio(canvas, report, onZoom, onPause) {
     renderer.setSize(width, height, false)
     camera.aspect = width / height
     camera.updateProjectionMatrix()
-    baseDistance = Math.max(4.05, 4.65 / camera.aspect)
+    baseDistance = inline
+      ? Math.max(3.8, 4.85 / camera.aspect)
+      : Math.max(4.05, 4.65 / camera.aspect)
     controls.minDistance = baseDistance * 0.4
     controls.maxDistance = baseDistance * 1.5
     camera.position.setLength((baseDistance * 100) / zoom)
@@ -218,16 +226,30 @@ export function createStudio(canvas, report, onZoom, onPause) {
     report('error')
   }
   canvas.addEventListener('webglcontextlost', lost)
+  // Freeze the outgoing frame only during the dissolve, using one WebGL context.
+  function fadeOut() {
+    renderer.render(scene, camera)
+    const frameCopy = document.createElement('canvas')
+    frameCopy.width = canvas.width
+    frameCopy.height = canvas.height
+    frameCopy.className = 'outgoing'
+    frameCopy.setAttribute('aria-hidden', 'true')
+    frameCopy.getContext('2d').drawImage(canvas, 0, 0)
+    canvas.after(frameCopy)
+    const fade = frameCopy.animate(
+      [
+        { opacity: 1, transform: 'none' },
+        { opacity: 0, transform: 'translateX(-6%) scale(.91)' },
+      ],
+      { duration: 530, easing: 'ease-out', fill: 'forwards' },
+    )
+    fade.onfinish = fade.oncancel = () => frameCopy.remove()
+  }
   return {
     async load(id) {
       const token = ++version
       pause()
-      report('loading')
-      if (model) {
-        scene.remove(model)
-        release(model)
-        model = null
-      }
+      report(inline && model ? 'swapping' : 'loading')
       try {
         const root = await getObject(id)
         if (token !== version) {
@@ -245,6 +267,11 @@ export function createStudio(canvas, report, onZoom, onPause) {
             n.receiveShadow = true
           }
         })
+        if (model) {
+          if (inline && !reduced.matches) fadeOut()
+          scene.remove(model)
+          release(model)
+        }
         model = new THREE.Group()
         model.add(root)
         model.scale.setScalar(factor)
@@ -264,10 +291,13 @@ export function createStudio(canvas, report, onZoom, onPause) {
         if (!reduced.matches)
           canvas.animate(
             [
-              { opacity: 0, transform: 'scale(.94)' },
+              {
+                opacity: 0,
+                transform: inline ? 'translateX(6%) scale(.91)' : 'scale(.94)',
+              },
               { opacity: 1, transform: 'none' },
             ],
-            { duration: 350, easing: 'ease-out' },
+            { duration: inline ? 640 : 350, easing: 'ease-out' },
           )
         report('ready')
       } catch {
@@ -307,6 +337,7 @@ export function createStudio(canvas, report, onZoom, onPause) {
       cancelAnimationFrame(frame)
       observer.disconnect()
       canvas.removeEventListener('webglcontextlost', lost)
+      canvas.removeEventListener('wheel', wheel, true)
       controls.dispose()
       release(scene)
       light.shadow.dispose()

@@ -158,9 +158,6 @@ header {
 .bar,
 nav,
 .brand,
-.controls,
-.arrows,
-.pages,
 .shopHead,
 .price,
 .visit,
@@ -171,7 +168,6 @@ footer,
   align-items: center;
 }
 .bar,
-.controls,
 .shopHead,
 .price,
 .visit,
@@ -260,48 +256,6 @@ nav [aria-current]:after {
     )
     center bottom/30px 12px repeat-x;
 }
-.cover,
-.hero:before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-}
-.cover {
-  object-position: 53% 50%;
-  opacity: 0;
-  transform: scale(1.045);
-  transition:
-    opacity 0.56s ease,
-    transform 0.85s var(--curve);
-}
-.cover.active {
-  opacity: 1;
-  transform: scale(1);
-}
-.hero .cover:first-child.active {
-  animation: develop 0.9s var(--curve);
-}
-.hero:before {
-  content: '';
-  z-index: -1;
-  background:
-    linear-gradient(90deg, #170b04f0 0%, #170b04cc 31%, #170b0422 75%),
-    linear-gradient(transparent 60%, #140903a8);
-}
-.slide0:before {
-  background:
-    linear-gradient(90deg, #1a090544 0%, #1a090566 38%, transparent 58%),
-    linear-gradient(transparent 72%, #140903aa);
-}
-.heroInner {
-  min-height: clamp(568px, 45vw, 816px);
-  display: flex;
-  flex-direction: column;
-  padding-block: clamp(44px, 4.5vw, 84px) 44px;
-  gap: 40px;
-}
 .intro {
   margin-block: auto;
 }
@@ -332,34 +286,6 @@ h1 {
   line-height: 1.42;
   margin-bottom: 28px;
   text-wrap: pretty;
-}
-.arrows {
-  gap: 12px;
-}
-.arrows button {
-  border-color: #fff8eb99;
-}
-.arrows button:hover {
-  background: var(--paper);
-  color: var(--ink);
-}
-.pages {
-  gap: 12px;
-  margin-left: 12px;
-  font-size: 0.95rem;
-  font-variant-numeric: tabular-nums;
-}
-.pages i {
-  width: 96px;
-  height: 2px;
-  background: #fff8eb55;
-}
-.pages em {
-  display: block;
-  background: var(--gold);
-  width: 33.333%;
-  height: 100%;
-  transition: transform 0.25s var(--curve);
 }
 .feature {
   gap: 8px;
@@ -655,11 +581,6 @@ textarea {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .slide0:before {
-    background:
-      linear-gradient(90deg, #16070299, #16070280 46%, transparent 83%),
-      linear-gradient(transparent 68%, #140903b8);
-  }
   .filters button {
     padding: 0 16px;
   }
@@ -706,9 +627,6 @@ textarea {
     padding: 8px 5% 24px;
     border-bottom: 1px solid var(--rule);
   }
-  .cover {
-    object-position: 48% 50%;
-  }
   .intro p {
     max-width: 18em;
   }
@@ -739,11 +657,6 @@ textarea {
   .bag span {
     display: none;
   }
-  .heroInner {
-    min-height: clamp(550px, 72svh, 652px);
-    padding-block: 28px 32px;
-    gap: 80px;
-  }
   .intro {
     margin: 0;
   }
@@ -764,38 +677,6 @@ textarea {
     font-size: 1rem;
     padding: 0 20px;
     gap: 16px;
-  }
-  .cover {
-    height: 73%;
-    top: auto;
-    object-position: 73% 50%;
-  }
-  .hero:before,
-  .slide0:before {
-    background:
-      linear-gradient(
-        #211109 27%,
-        #211109b5 42%,
-        #21110900 64%,
-        #21110900 72%,
-        #100702d6
-      ),
-      linear-gradient(90deg, #21110980, transparent);
-  }
-  .controls {
-    margin-top: auto;
-    gap: 12px;
-  }
-  .pages {
-    display: none;
-  }
-  .arrows {
-    gap: 8px;
-  }
-  .feature {
-    font-size: 0.95rem;
-    text-align: right;
-    line-height: 1.1;
   }
   .grid {
     grid-template-columns: 1fr;
@@ -867,30 +748,10 @@ textarea {
 }
 
 /* La portada conserva el texto y funde las fotos sin desmontarlas. */
-.featuredChoice,
-.thumbs,
 .photoControls {
   display: flex;
   align-items: center;
   gap: 16px;
-}
-.thumbs {
-  gap: 8px;
-}
-.thumbs button {
-  border-radius: 12px;
-  padding: 3px;
-  border: 2px solid transparent;
-  background: #1c0d0775;
-}
-.thumbs img {
-  border-radius: 7px;
-}
-.thumbs button[aria-pressed='true'] {
-  border-color: var(--gold);
-}
-.thumbs button:hover {
-  transform: translateY(-3px);
 }
 .photoFrame {
   position: relative;
@@ -924,9 +785,6 @@ textarea {
   min-height: 286px;
 }
 @media (max-width: 830px) {
-  .thumbs {
-    display: none;
-  }
   .gallery .detail {
     min-height: 304px;
   }
@@ -947,14 +805,6 @@ textarea {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes develop {
-  from {
-    transform: scale(1.045);
-  }
-  to {
-    transform: scale(1);
   }
 }
 @keyframes number {
@@ -999,9 +849,6 @@ textarea {
   }
   .intro .heroActions {
     animation-delay: 160ms;
-  }
-  .controls {
-    animation: appear 0.38s 0.2s backwards;
   }
   .feature span,
   .detail,

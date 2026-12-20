@@ -5,12 +5,12 @@ export const DEMOS = [
     city: 'San Javier de Loncomilla, Maule',
     category: 'Gastronomía',
     status: 'Disponible',
-    path: './panaderia-barcelona/',
+    path: './panaderia-barcelona/?v=portada-3d',
     image: './panaderia-barcelona/assets/portada.webp',
     alt: 'Marraquetas doradas sobre lino y madera',
     summary:
       'Gira la marraqueta, mira las capas de la torta y explora otros cuatro productos en 3D. Arma tu lista para la once y calcula el total. Productos y precios de ejemplo.',
-    highlights: 'Vitrina 3D con zoom · Bolsa guardada · Mapa del local',
+    highlights: 'Portada 3D con rotación automática · Bolsa guardada · Mapa del local',
   },
   {
     id: 'panaderia-freire',
