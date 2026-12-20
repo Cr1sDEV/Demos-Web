@@ -23,6 +23,8 @@ import {
   RotateCcw,
   ZoomIn,
   ZoomOut,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react'
 import {
   phone,
@@ -45,6 +47,12 @@ function StaticShop({ setAvailable }) {
   return <img src={store} alt="Fachada ilustrativa de Farmacia Gaete" />
 }
 const Shop = lazy(loadShop)
+const loadProducts = () => import('./ProductStage').catch(() => ({ default: StaticProduct }))
+const ProductStage = lazy(loadProducts)
+function StaticProduct({ onFallback }) {
+  useEffect(() => onFallback(true), [onFallback])
+  return null
+}
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
 const icons = { size: 20, strokeWidth: 1.9 }
 function Logo() {
@@ -188,7 +196,9 @@ function CatalogIntro({ open }) {
           </button>
         ))}
       </div>
-      <p className="muted">Productos de ejemplo. Confirma la disponibilidad con la farmacia.</p>
+      <p className="muted">
+        Explora 16 productos de ejemplo en 3D. Confirma la disponibilidad con la farmacia.
+      </p>
     </section>
   )
 }
@@ -337,7 +347,7 @@ function Modal({ title, close, kind, children }) {
   return (
     <dialog
       ref={ref}
-      aria-labelledby="modal-title"
+      aria-labelledby={'modal-title-' + kind}
       className={'panel ' + kind}
       onCancel={(e) => {
         e.preventDefault()
@@ -349,7 +359,7 @@ function Modal({ title, close, kind, children }) {
     >
       <div className="inner">
         <div className="top">
-          <h2 id="modal-title">{title}</h2>
+          <h2 id={'modal-title-' + kind}>{title}</h2>
           <button className="circle close" aria-label="Cerrar" onClick={close}>
             <X />
           </button>
@@ -388,7 +398,69 @@ function Quantity({ p, qty, change }) {
     </button>
   )
 }
-function Catalog({ items, change, count, filter, setFilter, query, setQuery, open }) {
+function ProductView({ viewer, setViewer, items, change, open }) {
+  const { selection, index } = viewer
+  const p = selection[index]
+  const [fallback, setFallback] = useState(false)
+  const step = (delta) =>
+    setViewer({ selection, index: (index + delta + selection.length) % selection.length })
+  return (
+    <Modal title={p.name} kind="product" close={() => setViewer(null)}>
+      <div className="product-content">
+        <div className="browse">
+          {selection.length > 1 && (
+            <button className="circle" aria-label="Producto anterior" onClick={() => step(-1)}>
+              <ChevronLeft />
+            </button>
+          )}
+          <span aria-live="polite">
+            {categories[p.category]} · {index + 1} de {selection.length}
+          </span>
+          {selection.length > 1 && (
+            <button className="circle" aria-label="Producto siguiente" onClick={() => step(1)}>
+              <ChevronRight />
+            </button>
+          )}
+        </div>
+        {fallback ? (
+          <>
+            <img src={p.image} alt={p.name} className="static-product" />
+            <p className="muted">Vista estática. Este dispositivo no pudo cargar el visor 3D.</p>
+          </>
+        ) : (
+          <Suspense
+            fallback={
+              <div className="product-scene waiting" role="status">
+                Preparando producto en 3D…
+              </div>
+            }
+          >
+            <ProductStage product={p} onFallback={setFallback} />
+          </Suspense>
+        )}
+        <div className="product-actions">
+          <button className="link" onClick={() => setViewer(null)}>
+            <ArrowLeft size={17} />
+            Volver
+          </button>
+          <Quantity p={p} qty={items[p.id]} change={change} />
+          <button
+            className="link"
+            onClick={() => {
+              setViewer(null)
+              open('list')
+            }}
+          >
+            <ClipboardList size={18} />
+            Mi lista
+          </button>
+        </div>
+        <p className="sample-note">Modelo ilustrativo. Consulta disponibilidad en la farmacia.</p>
+      </div>
+    </Modal>
+  )
+}
+function Catalog({ items, change, count, filter, setFilter, query, setQuery, open, setViewer }) {
   const words = normalize(query).split(/\s+/)
   const results = products.filter(
     (p) => (filter === -1 || p.category === filter) && words.every((w) => p.keywords.includes(w)),
@@ -418,10 +490,22 @@ function Catalog({ items, change, count, filter, setFilter, query, setQuery, ope
       </p>
       {results.length ? (
         <div className="goods">
-          {results.map((p) => (
+          {results.map((p, index) => (
             <article key={p.id}>
-              <img width="120" height="120" alt="" src={p.image} />
-              <h3>{p.name}</h3>
+              <button
+                className="product-button"
+                aria-label={'Ver ' + p.name + ' en 3D'}
+                onClick={() => setViewer({ selection: results, index })}
+                onPointerEnter={loadProducts}
+                onFocus={loadProducts}
+              >
+                <img width="120" height="120" alt="" src={p.image} />
+                <span className="product-name">{p.name}</span>
+                <span className="preview-label">
+                  <Box size={16} />
+                  Ver en 3D
+                </span>
+              </button>
               <Quantity p={p} qty={items[p.id]} change={change} />
             </article>
           ))}
@@ -453,7 +537,7 @@ function Catalog({ items, change, count, filter, setFilter, query, setQuery, ope
     </>
   )
 }
-function List({ items, change, open }) {
+function List({ items, change, open, setViewer }) {
   const selected = products.filter((p) => items[p.id])
   const [undo, setUndo] = useState(null)
   const restore = products.find((p) => p.id === undo)
@@ -494,10 +578,22 @@ function List({ items, change, open }) {
           <p className="muted">
             Ten esta lista a mano para llamar o visitar la farmacia. No se envía ni reserva productos.
           </p>
-          {selected.map((p) => (
+          {selected.map((p, index) => (
             <div className="row" key={p.id}>
-              <img width="68" height="68" src={p.image} alt="" />
-              <span>{p.name}</span>
+              <button
+                className="list-preview"
+                aria-label={'Ver ' + p.name + ' en 3D'}
+                onClick={() => setViewer({ selection: selected, index })}
+              >
+                <img width="68" height="68" src={p.image} alt="" />
+                <span>
+                  {p.name}
+                  <small className="preview-label">
+                    <Box size={14} />
+                    Ver en 3D
+                  </small>
+                </span>
+              </button>
               <Quantity
                 p={p}
                 qty={items[p.id]}
@@ -605,14 +701,31 @@ const titles = {
   model: 'Farmacia Gaete en 3D',
 }
 function App() {
-  const [panel, show] = useState('')
+  const [panel, show] = useState(() => (location.hash === '#catalogo-3d' ? 'catalog' : ''))
+  const [viewer, setViewer] = useState(null)
   const [items, setItems] = useState({})
   const [filter, setFilter] = useState(-1)
   const [query, setQuery] = useState('')
   const count = Object.values(items).reduce((a, b) => a + b, 0)
   const change = (id, delta) =>
     setItems((old) => ({ ...old, [id]: Math.max(0, Math.min(99, (old[id] || 0) + delta)) }))
-  const close = () => show('')
+  const close = () => {
+    if (location.hash === '#catalogo-3d')
+      history.replaceState(null, '', location.pathname + location.search + '#productos')
+    show('')
+  }
+  useEffect(() => {
+    function visit() {
+      if (location.hash === '#catalogo-3d') {
+        setViewer(null)
+        setQuery('')
+        setFilter(-1)
+        show('catalog')
+      }
+    }
+    window.addEventListener('hashchange', visit)
+    return () => window.removeEventListener('hashchange', visit)
+  }, [])
   function open(kind, category = -1) {
     if (kind === 'catalog' || kind === 'search') {
       setFilter(category)
@@ -644,12 +757,13 @@ function App() {
         <Modal kind={panel} title={titles[panel]} close={close}>
           {panel === 'menu' && <Nav close={close} />}
           {(panel === 'search' || panel === 'catalog') && (
-            <Catalog {...{ items, change, count, open, query, setQuery, filter, setFilter }} />
+            <Catalog {...{ items, change, count, open, query, setQuery, filter, setFilter, setViewer }} />
           )}
-          {panel === 'list' && <List {...{ items, change, open }} />}
+          {panel === 'list' && <List {...{ items, change, open, setViewer }} />}
           {panel === 'model' && <Model />}
         </Modal>
       )}
+      {viewer && <ProductView {...{ viewer, setViewer, items, change, open }} />}
     </>
   )
 }
