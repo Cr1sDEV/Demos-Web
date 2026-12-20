@@ -53,6 +53,29 @@ function Brand({ onClick }) {
   )
 }
 
+function HeroSign() {
+  return (
+    <h1 aria-label="Panadería Barcelona">
+      <svg viewBox="-4 -4 2333 682" aria-hidden="true">
+        <defs>
+          <linearGradient id="enamel" x2="0" y2="1">
+            <stop stopColor="#fffdf3" />
+            <stop offset="1" stopColor="#ddd8ca" />
+          </linearGradient>
+        </defs>
+        <g transform="scale(1.04 2.55)">
+          <use href="./logo-barcelona.svg#panaderia" y="7" fill="#74604b" />
+          <use href="./logo-barcelona.svg#panaderia" fill="url(#enamel)" />
+        </g>
+        <g transform="translate(0 365) scale(1 2.85)">
+          <use href="./logo-barcelona.svg#barcelona" y="7" fill="#74604b" />
+          <use href="./logo-barcelona.svg#barcelona" fill="url(#enamel)" />
+        </g>
+      </svg>
+    </h1>
+  )
+}
+
 const links = [
   ['inicio', 'Inicio'],
   ['vitrina', 'Nuestra vitrina'],
@@ -221,11 +244,7 @@ function Hero({ show, explore, blocked }) {
             <MapPin />
             San Javier de Loncomilla
           </a>
-          <h1>
-            Panadería
-            <br />
-            Barcelona
-          </h1>
+          <HeroSign />
           <p>Marraquetas crujientes, pan amasado y algo dulce para la once.</p>
           <div className="heroActions">
             <a className="btn gold" href="#vitrina">

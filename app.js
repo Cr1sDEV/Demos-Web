@@ -5,7 +5,7 @@ export const DEMOS = [
     city: 'San Javier de Loncomilla, Maule',
     category: 'Gastronomía',
     status: 'Disponible',
-    path: './panaderia-barcelona/?v=letrero-1',
+    path: './panaderia-barcelona/?v=letrero-2',
     image: './panaderia-barcelona/assets/portada.webp',
     alt: 'Marraquetas doradas sobre lino y madera',
     summary:

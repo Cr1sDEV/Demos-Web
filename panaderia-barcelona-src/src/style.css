@@ -86,7 +86,6 @@ svg {
   width: min(86%, 1376px);
   margin-inline: auto;
 }
-h1,
 h2,
 h3,
 .product strong {
@@ -280,12 +279,6 @@ nav [aria-current]:after {
 footer a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-h1 {
-  font-size: clamp(5.2rem, 7.85vw, 8.4rem);
-  line-height: 0.92;
-  margin: 12px 0 24px -0.04em;
-  letter-spacing: -0.05em;
 }
 .intro p {
   max-width: 21em;
@@ -662,10 +655,6 @@ textarea {
   .intro {
     margin: 0;
   }
-  h1 {
-    font-size: clamp(3.45rem, 14.7vw, 5.2rem);
-    margin-block: 8px 16px;
-  }
   .intro p {
     font-size: 1.05rem;
     max-width: 17em;
@@ -840,11 +829,8 @@ textarea {
   border: 2px solid var(--paper);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .intro > * {
+  .intro > :not(h1) {
     animation: lift 0.52s var(--curve) backwards;
-  }
-  .intro h1 {
-    animation-delay: 55ms;
   }
   .intro p {
     animation-delay: 110ms;

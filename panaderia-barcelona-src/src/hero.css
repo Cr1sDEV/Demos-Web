@@ -17,6 +17,32 @@
   padding-block: 16px 44px;
   row-gap: 28px;
 }
+.intro h1 {
+  width: 95%;
+  margin: 18px 0 32px;
+}
+.intro h1 svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 5px 4px #16080099);
+}
+@keyframes signEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro h1 {
+    animation: signEntrance 900ms var(--curve) 55ms backwards;
+  }
+}
 .showcase {
   position: relative;
   grid-column: 2;
@@ -168,9 +194,6 @@
     grid-template-columns: 46% 54%;
     min-height: 530px;
   }
-  .intro h1 {
-    font-size: 7.8vw;
-  }
   .intro p {
     max-width: 92%;
   }
@@ -202,11 +225,12 @@
   }
   .intro {
     text-align: center;
+    width: 100%;
     margin: 0;
   }
   .intro h1 {
-    font-size: clamp(3.25rem, 11.5vw, 4.2rem);
-    margin: 4px 0 12px;
+    width: min(100%, 440px);
+    margin: 10px auto 22px;
   }
   .intro p {
     display: none;
