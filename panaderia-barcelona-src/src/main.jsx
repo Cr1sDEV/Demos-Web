@@ -15,6 +15,7 @@ import {
   Trash2,
   Menu,
   Store,
+  Box,
 } from 'lucide-react'
 import {
   products,
@@ -29,6 +30,7 @@ import {
 } from './catalog'
 import { transition, useGalleryControls, useReveals, flyToBag } from './motion'
 import './style.css'
+import Showroom from './Showroom'
 
 function Brand({ onClick }) {
   return (
@@ -132,7 +134,7 @@ function Header({ count, openBag }) {
     </header>
   )
 }
-function Hero({ show }) {
+function Hero({ show, explore }) {
   const [index, setIndex] = useState(0)
   const product = featured[index]
   const controls = useGalleryControls(advance)
@@ -168,9 +170,15 @@ function Hero({ show }) {
             Barcelona
           </h1>
           <p>Marraquetas crujientes, pan amasado y algo dulce para la once.</p>
-          <a className="btn gold" href="#vitrina">
-            Ver vitrina <ArrowDown />
-          </a>
+          <div className="heroActions">
+            <a className="btn gold" href="#vitrina">
+              Ver vitrina <ArrowDown />
+            </a>
+            <button className="btn openStudio" onClick={() => explore(product)}>
+              <Box />
+              Vitrina 3D
+            </button>
+          </div>
         </div>
         <div className="controls">
           <div className="arrows">
@@ -245,7 +253,7 @@ function Stepper({ qty, change, product, min = 0, max = limit }) {
     </div>
   )
 }
-function Catalog({ bag, change, show }) {
+function Catalog({ bag, change, show, explore }) {
   const [filter, setFilter] = useState(categories[0])
   const selected = useRef(categories[0])
   const items = products.filter(
@@ -297,6 +305,14 @@ function Catalog({ bag, change, show }) {
                 />
               </span>
               <strong>{p.name}</strong>
+            </button>
+            <button
+              className="tag3d"
+              aria-label={'Ver ' + p.name + ' en 3D'}
+              onClick={() => explore(p)}
+            >
+              <Box />
+              3D
             </button>
             <div className="price">
               <span>
@@ -365,7 +381,7 @@ function Visit() {
   )
 }
 
-function Gallery({ product, bag, advance, add }) {
+function Gallery({ product, advance, explore, children }) {
   const index = products.indexOf(product)
   return (
     <div className="gallery">
@@ -378,6 +394,10 @@ function Gallery({ product, bag, advance, add }) {
           alt=""
           src={photo(product)}
         />
+        <button className="tag3d" onClick={() => explore(product)}>
+          <Box />
+          Ver en 3D
+        </button>
         <div className="photoControls">
           <button
             className="circle"
@@ -398,18 +418,12 @@ function Gallery({ product, bag, advance, add }) {
           </button>
         </div>
       </div>
-      <Detail
-        key={product.id}
-        product={product}
-        qty={bag[product.id] || 0}
-        add={add}
-      />
+      {children}
     </div>
   )
 }
 
-function Detail({ product: p, qty, add }) {
-  const [number, setNumber] = useState(1)
+function Detail({ product: p, qty, add, number, setNumber }) {
   return (
     <div className="detail">
       <h2 aria-live="polite" id="dialogTitle">
@@ -543,7 +557,7 @@ function Bag({ bag, change, close }) {
   )
 }
 
-function Modal({ view, close, advance, children }) {
+function Modal({ view, close, advance, children, studio }) {
   const controls = useGalleryControls(advance)
   const ref = useRef(null)
   useLayoutEffect(() => {
@@ -556,9 +570,9 @@ function Modal({ view, close, advance, children }) {
   }
   return (
     <dialog
-      {...(view === 'bag' ? {} : controls)}
+      {...(view === 'bag' || studio ? {} : controls)}
       ref={ref}
-      className={view === 'bag' ? 'drawer' : 'sheet'}
+      className={view === 'bag' ? 'drawer' : studio ? 'sheet wide' : 'sheet'}
       aria-labelledby="dialogTitle"
       onCancel={(event) => {
         event.preventDefault()
@@ -582,6 +596,19 @@ function App() {
   useReveals()
   const [bag, setBag] = useState(loadBag)
   const [view, setView] = useState(null)
+  const [studio, setStudio] = useState(false)
+  const [number, setNumber] = useState(1)
+  function explore(product) {
+    setView(product)
+    setStudio(true)
+  }
+  function addFromDetail(n) {
+    transition('pack', () => {
+      change(view, n)
+      setStudio(false)
+      setView('bag')
+    })
+  }
   const count = Object.values(bag).reduce((a, b) => a + b, 0)
   useEffect(() => {
     try {
@@ -597,6 +624,7 @@ function App() {
     }))
   }
   function advance(step) {
+    setNumber(1)
     setView(
       (current) =>
         products[
@@ -604,13 +632,28 @@ function App() {
         ],
     )
   }
-  const close = () => setView(null)
+  const close = () => {
+    setStudio(false)
+    setView(null)
+    setNumber(1)
+  }
+  const detail =
+    view && view !== 'bag' ? (
+      <Detail
+        key={view.id}
+        product={view}
+        qty={bag[view.id] || 0}
+        number={number}
+        setNumber={setNumber}
+        add={addFromDetail}
+      />
+    ) : null
   return (
     <>
       <Header count={count} openBag={() => setView('bag')} />
       <main>
-        <Hero show={setView} />
-        <Catalog bag={bag} change={change} show={setView} />
+        <Hero show={setView} explore={explore} />
+        <Catalog bag={bag} change={change} show={setView} explore={explore} />
         <Visit />
       </main>
       <footer className="wrap">
@@ -621,21 +664,27 @@ function App() {
         </p>
       </footer>
       {view ? (
-        <Modal view={view} close={close} advance={advance}>
+        <Modal studio={studio} view={view} close={close} advance={advance}>
           {view === 'bag' ? (
             <Bag bag={bag} change={change} close={close} />
-          ) : (
-            <Gallery
+          ) : studio ? (
+            <Showroom
               product={view}
-              bag={bag}
               advance={advance}
-              add={(n) =>
-                transition('pack', () => {
-                  change(view, n)
-                  setView('bag')
-                })
-              }
-            />
+              select={(p) => {
+                if (p !== view) {
+                  setNumber(1)
+                  setView(p)
+                }
+              }}
+              toPhoto={() => setStudio(false)}
+            >
+              {detail}
+            </Showroom>
+          ) : (
+            <Gallery product={view} advance={advance} explore={explore}>
+              {detail}
+            </Gallery>
           )}
         </Modal>
       ) : null}

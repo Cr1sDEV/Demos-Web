@@ -9,8 +9,8 @@ export const DEMOS = [
     image: './panaderia-barcelona/assets/portada.webp',
     alt: 'Marraquetas doradas sobre lino y madera',
     summary:
-      'Una vitrina para armar la once en San Javier. Elige el pan, agrega algo dulce y copia tu lista con un total estimado. Productos y precios de ejemplo.',
-    highlights: 'Vitrina interactiva · Bolsa guardada · Mapa del local',
+      'Gira la marraqueta, mira las capas de la torta y explora otros cuatro productos en 3D. Arma tu lista para la once y calcula el total. Productos y precios de ejemplo.',
+    highlights: 'Vitrina 3D con zoom · Bolsa guardada · Mapa del local',
   },
   {
     id: 'panaderia-freire',

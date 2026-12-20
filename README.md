@@ -73,6 +73,12 @@ Demos-Web/
 
 ---
 
+## Vitrina 3D de Panadería Barcelona
+
+Abre **Vitrina 3D** en la portada o el botón **3D** de cada producto. Arrastra para girar y usa la rueda o dos dedos para acercar. Con el lienzo enfocado, usa las flechas para girar, + y − para ajustar el zoom y 0 para volver a la vista inicial. La rotación automática se activa y pausa con el botón de reproducción.
+
+El proyecto React de `panaderia-barcelona-src/` carga Three.js bajo demanda. `src/studio.js` importa cuatro GLB de `panaderia-freire/models/` y `src/pastry.js` construye el pan amasado y el kuchen con texturas de `panaderia-freire/assets/textures/`. Son representaciones ilustrativas. Al compilar, Vite copia los modelos y las texturas al directorio público de Barcelona. Si WebGL no está disponible, la ficha conserva la fotografía y la bolsa.
+
 ## Modelos `.glb` de Meshy e integración
 
 La vitrina 3D de Panadería Freire (`panaderia-freire/scene3d.js`) carga de forma asíncrona los 4 modelos `.glb` desde `panaderia-freire/models/` (`marraqueta.glb`, `hallulla.glb`, `empanada.glb`, `torta.glb`) con respaldo procedural automático:

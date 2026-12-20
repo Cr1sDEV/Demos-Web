@@ -7,14 +7,15 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "lucide-react": "^0.550.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "@fontsource-variable/fraunces": "^5.2.0",
-    "@fontsource-variable/dm-sans": "^5.2.0",
-    "lucide-react": "^0.550.0"
+    "three": "^0.180.0"
   },
   "devDependencies": {
-    "vite": "^6.3.5",
-    "@vitejs/plugin-react": "^4.4.1"
+    "@vitejs/plugin-react": "^4.4.1",
+    "vite": "^6.3.5"
   }
 }
