@@ -50,6 +50,8 @@ export default function App() {
   const prefersReduced = useReducedMotion();
   const [featuredIndex, setFeaturedIndex] = useState(0);
   const [slideDir, setSlideDir] = useState(1);
+  const [isDragging3D, setIsDragging3D] = useState(false);
+  const [isHoveringNav, setIsHoveringNav] = useState(false);
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeBranch, setActiveBranch] = useState('san-javier');
@@ -194,6 +196,22 @@ export default function App() {
     setSlideDir(idx > featuredIndex ? 1 : -1);
     setFeaturedIndex(idx);
   };
+
+  // Auto-cycle the 3 featured 3D products every 5.5s (pauses while dragging, hovering nav, or modal open)
+  useEffect(() => {
+    if (isDragging3D || isHoveringNav || drawerOpen) return undefined;
+    const id = window.setTimeout(() => {
+      if (
+        !document.hidden &&
+        !productDialogRef.current?.open &&
+        !listDialogRef.current?.open
+      ) {
+        setSlideDir(1);
+        setFeaturedIndex((prev) => (prev + 1) % FEATURED_KEYS.length);
+      }
+    }, 5500);
+    return () => window.clearTimeout(id);
+  }, [featuredIndex, isDragging3D, isHoveringNav, drawerOpen]);
 
   const addToList = useCallback((productId) => {
     setListMap((prev) => {
@@ -526,7 +544,18 @@ export default function App() {
             </div>
 
             {/* Selector minimalista sin caja ni pancarta */}
-            <div className="hero-product-nav" aria-label="Cambiar producto 3D destacado">
+            <div
+              className="hero-product-nav"
+              aria-label="Cambiar producto 3D destacado"
+              onPointerEnter={() => setIsHoveringNav(true)}
+              onPointerLeave={() => setIsHoveringNav(false)}
+              onFocus={() => setIsHoveringNav(true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  setIsHoveringNav(false);
+                }
+              }}
+            >
               <div className="hero-arrows">
                 <button
                   type="button"
@@ -555,9 +584,9 @@ export default function App() {
                   <motion.div
                     key={activeFeaturedKey}
                     className="hero-active-meta"
-                    initial={prefersReduced ? false : { opacity: 0, x: slideDir * 18 }}
+                    initial={{ opacity: 0, x: slideDir * 18 }}
                     animate={{ opacity: 1, x: 0 }}
-                    exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -slideDir * 18 }}
+                    exit={{ opacity: 0, x: -slideDir * 18 }}
                     transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <button
@@ -596,7 +625,11 @@ export default function App() {
           </div>
 
           {/* Objeto 3D real libre sobre el piso de madera (transparente, sin tarjeta ni bordes) */}
-          <Stage3D activeKey={activeFeaturedKey} direction={slideDir} />
+          <Stage3D
+            activeKey={activeFeaturedKey}
+            direction={slideDir}
+            onDragChange={setIsDragging3D}
+          />
         </section>
 
         {/* 2. HISTORIA Y HECHOS REALES (RITMO ESSENTIO SOBRE BLANCO) */}

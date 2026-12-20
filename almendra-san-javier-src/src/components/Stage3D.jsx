@@ -23,7 +23,7 @@ function easeOutCubic(t) {
  * Auto-rotates continuously on load, pauses smoothly while dragging, preloads
  * sibling GLBs in idle time, and choreographs exit/enter transitions on switch.
  */
-export default function Stage3D({ activeKey, direction = 1, onStatusChange }) {
+export default function Stage3D({ activeKey, direction = 1, onStatusChange, onDragChange }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const sceneRef = useRef(null);
@@ -35,6 +35,7 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange }) {
   const loaderRef = useRef(null);
   const activeKeyRef = useRef(activeKey);
   const directionRef = useRef(direction);
+  const onDragChangeRef = useRef(onDragChange);
   const animRef = useRef(null);
   const preloadedRef = useRef(false);
 
@@ -45,6 +46,7 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange }) {
   const item = FEATURED_3D[activeKey] || FEATURED_3D.camion;
   activeKeyRef.current = activeKey;
   directionRef.current = direction || 1;
+  onDragChangeRef.current = onDragChange;
 
   const notify = useCallback(
     (state) => {
@@ -142,11 +144,11 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange }) {
     };
     window.setTimeout(() => {
       if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(run, { timeout: 2500 });
+        window.requestIdleCallback(run, { timeout: 1500 });
       } else {
         run();
       }
-    }, 900);
+    }, 350);
   }, [loadModelCached]);
 
   const startTransitionTo = useCallback(
@@ -283,6 +285,7 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange }) {
 
     const onControlStart = () => {
       isDragging = true;
+      if (onDragChangeRef.current) onDragChangeRef.current(true);
       if (resumeTimer) {
         window.clearTimeout(resumeTimer);
         resumeTimer = 0;
@@ -292,6 +295,7 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange }) {
       if (resumeTimer) window.clearTimeout(resumeTimer);
       resumeTimer = window.setTimeout(() => {
         isDragging = false;
+        if (onDragChangeRef.current) onDragChangeRef.current(false);
         resumeTimer = 0;
       }, DRAG_RESUME_DELAY);
     };
