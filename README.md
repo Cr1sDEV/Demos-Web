@@ -5,6 +5,7 @@ Catálogo público de sitios de muestra para comercios y empresas de la Región 
 ## Enlaces en vivo (GitHub Pages)
 
 - **Portada:** https://cr1sdev.github.io/Demos-Web/
+- **Panadería Barcelona (San Javier):** https://cr1sdev.github.io/Demos-Web/panaderia-barcelona/
 - **Panadería Freire (Curicó):** https://cr1sdev.github.io/Demos-Web/panaderia-freire/
 - **Detalles y Delicias (Curicó):** https://cr1sdev.github.io/Demos-Web/detalles-y-delicias/
 - **Espacio Alma Curicó:** https://cr1sdev.github.io/Demos-Web/espacio-alma-curico/
@@ -22,6 +23,8 @@ Demos-Web/
 ├── styles.css
 ├── app.js
 ├── .nojekyll
+├── panaderia-barcelona/       # Demo pública de Panadería Barcelona
+├── panaderia-barcelona-src/   # React y Vite. Ejecutar npm ci y npm run build aquí
 ├── panaderia-freire/
 │   ├── index.html
 │   ├── styles.css

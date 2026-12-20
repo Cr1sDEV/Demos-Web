@@ -1,5 +1,18 @@
 export const DEMOS = [
   {
+    id: 'panaderia-barcelona',
+    title: 'Panadería Barcelona',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Gastronomía',
+    status: 'Disponible',
+    path: './panaderia-barcelona/',
+    image: './panaderia-barcelona/assets/portada.webp',
+    alt: 'Marraquetas doradas sobre lino y madera',
+    summary:
+      'Una vitrina para armar la once en San Javier. Elige el pan, agrega algo dulce y copia tu lista con un total estimado. Productos y precios de ejemplo.',
+    highlights: 'Vitrina interactiva · Bolsa guardada · Mapa del local',
+  },
+  {
     id: 'panaderia-freire',
     title: 'Panadería Freire',
     city: 'Curicó, Maule',
