@@ -137,7 +137,6 @@ h3 {
 .textlink,
 .location,
 .navlink,
-.reset,
 .brand,
 .icon,
 .turn,
@@ -891,16 +890,10 @@ fieldset button {
   cursor: grabbing;
 }
 .turn {
-  gap: 16px;
-}
-.reset {
-  gap: 8px;
-  padding: 8px;
-  font-size: 14px;
+  gap: 10px;
 }
 .shades {
-  margin-top: 16px;
-  gap: 16px;
+  gap: 8px;
 }
 .shades button {
   display: grid;
@@ -1322,7 +1315,7 @@ fieldset button {
   }
 }
 
-.nail-view {
+.model-view {
   position: absolute;
   top: 12px;
   left: 12px;
@@ -1338,51 +1331,191 @@ fieldset button {
   font-size: 14px;
   font-weight: 600;
 }
-.nail-view:hover,
-.nail-view:focus-visible {
+.model-view:hover,
+.model-view:focus-visible {
   background: var(--wine);
   color: white;
 }
-.nails .choose {
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.nails .choose button {
-  padding: 6px 13px;
-}
-.nails .canvas {
-  background: #f9edec;
-  border-radius: 16px;
-  margin-block: 14px;
-  height: auto;
-  aspect-ratio: 1.66;
-  max-height: 36dvh;
-}
-.nails .zoom {
-  margin-top: 14px;
-  font-size: 14px;
-  min-height: 40px;
-}
-.collection {
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--wine);
-  margin-bottom: 16px;
-}
 @media (max-width: 560px) {
-  .nails .choose {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .nails .canvas {
-    aspect-ratio: 1.32;
-  }
-  .nail-view {
+  .model-view {
     top: 4px;
     left: 4px;
     font-size: 13px;
     padding: 4px 8px;
     gap: 4px;
     min-height: 32px;
+  }
+}
+
+.model .paneltop {
+  padding: 12px 0;
+}
+.model .inside {
+  padding-bottom: 18px;
+}
+.model .paneltop h2 {
+  font-size: 28px;
+}
+.browse,
+.buy-model,
+.tone-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.browse {
+  margin: 0 auto 14px;
+  min-height: 62px;
+}
+.browse h3 {
+  font-family: Fraunces, serif;
+  font-size: clamp(19px, 4vw, 24px);
+  font-weight: 540;
+  line-height: 1.06;
+  margin: 4px 0 0;
+  text-wrap: balance;
+}
+.browse small {
+  font-size: 13px;
+  color: var(--secondary);
+}
+.browse .icon {
+  background: var(--soft);
+  flex-shrink: 0;
+  color: var(--wine);
+}
+.product-scene,
+.static-product {
+  display: block;
+  background: radial-gradient(ellipse at 48% 40%, #fff8f5 0%, #ffe8eb 62%, #fbd4e0 100%);
+  border-radius: 19px;
+  overflow: hidden;
+}
+.static-product,
+.loading {
+  width: 100%;
+  height: clamp(220px, 38dvh, 420px);
+  object-fit: contain;
+}
+.loading {
+  display: grid;
+  place-items: center;
+}
+.viewer .note {
+  font-size: 13px;
+  margin: 6px 0 12px;
+}
+.viewer .turn {
+  margin-top: 10px;
+  gap: clamp(4px, 2vw, 14px);
+}
+.viewer .turn .icon {
+  width: 40px;
+  height: 40px;
+  color: var(--wine);
+}
+.viewer .turn .icon:hover,
+.browse .icon:hover {
+  background: var(--wine);
+  color: white;
+}
+.tone-selector {
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 4px 0 2px;
+  gap: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tone-selector .shades {
+  gap: 8px;
+  margin: 0;
+}
+.shades button svg {
+  filter: drop-shadow(0 1px 2px #4b142698);
+}
+.buy-model {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.buy-model .primary {
+  min-height: 46px;
+}
+.viewer .disclaimer {
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+.nail-options .choose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nail-options .choose button {
+  padding: 6px 12px;
+  font-size: 14px;
+  min-height: 35px;
+}
+.nail-options .textlink {
+  margin-top: 4px;
+  min-height: 32px;
+}
+@media (max-width: 540px) {
+  .nail-options .choose {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .viewer .turn .icon {
+    width: 38px;
+    height: 38px;
+  }
+  .model .paneltop {
+    padding: 8px 0;
+  }
+  .browse {
+    margin-bottom: 10px;
+  }
+  .buy-model .textlink {
+    font-size: 14px;
+  }
+  .buy-model .primary {
+    font-size: 14px;
+    padding: 0 14px;
+    gap: 7px;
+  }
+  .model .canvas,
+  .static-product,
+  .loading {
+    height: clamp(190px, 35dvh, 340px);
+  }
+  .tone-selector .shades button {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 365px) {
+  .buy-model .primary svg {
+    display: none;
+  }
+  .tone-selector .shades {
+    gap: 5px;
+  }
+  .viewer .note {
+    font-size: 12px;
+  }
+}
+@media (max-height: 740px) {
+  .model .canvas,
+  .static-product,
+  .loading {
+    height: clamp(170px, 30dvh, 245px);
+  }
+  .model .inside {
+    padding-bottom: 10px;
+  }
+  .buy-model {
+    margin-top: 8px;
+    padding-top: 8px;
   }
 }

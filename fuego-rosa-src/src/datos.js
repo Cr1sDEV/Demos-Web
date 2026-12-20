@@ -16,15 +16,3 @@ export const normalized = (text) =>
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-export const models = [
-  { name: 'Labial', id: 215, type: 'lipstick', colors: ['#ba1240', '#d54f57', '#8c2442'] },
-  { name: 'Gloss', id: 71, type: 'gloss', colors: ['#d02559', '#d67c72', '#a83160'] },
-  { name: 'Rubor', id: 197, type: 'blush', colors: ['#fa5377', '#f09275', '#c34259'] },
-  ...[9, 0, 10, 4].map((id) => ({
-    id,
-    type: 'nails',
-    name: byId.get(id).name.replace('Uñas press on ', ''),
-    colors: ['#ffffff'],
-  })),
-]
-export const shadeNames = ['Rosa', 'Coral', 'Cereza']

@@ -8,12 +8,15 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: mode === 'portable' ? 'portable' : '../fuego-rosa',
     emptyOutDir: true,
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (mode !== 'portable' && id.endsWith('/three/build/three.core.js')) return 'three-core'
-        },
-      },
-    },
+    rollupOptions:
+      mode === 'portable'
+        ? {}
+        : {
+            output: {
+              manualChunks(id) {
+                if (id.endsWith('/three/build/three.core.js')) return 'three-core'
+              },
+            },
+          },
   },
 }))

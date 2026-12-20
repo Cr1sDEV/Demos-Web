@@ -22,8 +22,8 @@ export const DEMOS = [
     image: './fuego-rosa/assets/portada.webp',
     alt: 'Labial, gloss y rubor de Flamenco sobre una cinta rosa',
     summary:
-      'Gira y amplía cuatro diseños de uñas press on, prueba tonos de maquillaje en 3D y arma una lista para llevar a la tienda de Arturo Prat 2305. Precios de referencia.',
-    highlights: '24 productos · Favoritos · Lista descargable',
+      'Explora en 3D el maquillaje, las cremas, los accesorios y las uñas press on. Elige tus tonos y lleva la lista a Arturo Prat 2305. Precios de referencia.',
+    highlights: '24 productos en 3D · Favoritos · Lista descargable',
   },
   {
     id: 'panaderia-barcelona',

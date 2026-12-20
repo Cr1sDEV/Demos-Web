@@ -17,24 +17,24 @@ import {
   Trash2,
   Check,
   Download,
-  Rotate3D,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react'
-import {
-  categories,
-  covers,
-  products,
-  byId,
-  maps,
-  normalized,
-  photo,
-  price,
-  models,
-  shadeNames,
-} from './datos'
+import { categories, covers, products, byId, maps, normalized, photo, price } from './datos'
 import heroImage from './portada.webp'
 import './styles.css'
 
 const Model = lazy(() => import('./Model'))
+const featured = [
+  { id: 215, name: 'Labial' },
+  { id: 71, name: 'Gloss' },
+  { id: 197, name: 'Rubor' },
+]
+const productView = (product, tone = product.tones.length ? 1 : 0, sequence = products) => ({
+  product,
+  tone,
+  sequence,
+})
 const paths = ['maquillaje', 'cuidado-facial', 'unas', 'accesorios']
 const links = [
   ['Inicio', 'inicio'],
@@ -182,14 +182,14 @@ function Hero({ preview }) {
           <button
             key={index}
             className="spot"
-            aria-label={'Ver ' + models[index].name + ' en 3D'}
+            aria-label={'Ver ' + featured[index].name + ' en 3D'}
             style={{ left: x + '%', top: y + '%' }}
-            onClick={() => preview(index)}
+            onClick={() => preview(byId.get(featured[index].id))}
           >
             <span>
               <Plus size={18} />
             </span>
-            <b>{models[index].name} en 3D</b>
+            <b>{featured[index].name} en 3D</b>
           </button>
         ))}
       </div>
@@ -206,7 +206,7 @@ function Hero({ preview }) {
           <a className="primary" href="#catalogo">
             Explorar catálogo <ArrowRight size={20} />
           </a>
-          <button className="outline" onClick={() => preview(0)}>
+          <button className="outline" onClick={() => preview(byId.get(featured[0].id))}>
             <Box size={20} /> Ver en 3D
           </button>
         </div>
@@ -252,10 +252,10 @@ function Like({ product, liked, toggle }) {
   )
 }
 
-function ProductCard({ product, show, favs, toggle, preview }) {
+function ProductCard({ product, show, favs, toggle, preview, sequence }) {
   return (
     <article className="item">
-      <button className="card" onClick={() => show(product)}>
+      <button className="card" onClick={() => show(product, undefined, sequence)}>
         <span className="photo">
           <img src={photo(product.id)} alt="" loading="lazy" width="680" height="680" />
           <span className="add">
@@ -266,16 +266,15 @@ function ProductCard({ product, show, favs, toggle, preview }) {
         <span>{product.name}</span>
         <strong>{price(product.price)}</strong>
       </button>
-      {product.category === 2 && (
-        <button
-          className="nail-view"
-          aria-label={'Ver en 3D ' + product.name}
-          onClick={() => preview(models.findIndex((m) => m.id === product.id))}
-        >
-          <Box size={16} />
-          3D
-        </button>
-      )}
+
+      <button
+        className="model-view"
+        aria-label={'Ver en 3D ' + product.name}
+        onClick={() => preview(product, undefined, sequence)}
+      >
+        <Box size={16} />
+        3D
+      </button>
       <Like product={product} liked={favs.includes(product.id)} toggle={toggle} />
     </article>
   )
@@ -314,7 +313,7 @@ function Catalog({ route, ...props }) {
       <p className="note">{list.length} productos · Precios referenciales en pesos chilenos</p>
       <div className="grid">
         {list.map((p) => (
-          <ProductCard key={p.id} product={p} {...props} />
+          <ProductCard key={p.id} product={p} sequence={list} {...props} />
         ))}
       </div>
     </section>
@@ -413,17 +412,15 @@ function Find({ show, query, setQuery }) {
   )
 }
 
-function Detail({ product: p, favs, toggle, add, preview, tone, setTone }) {
-  const model = models.findIndex((m) => m.id === p.id)
+function Detail({ product: p, favs, toggle, add, preview, tone, setTone, sequence }) {
   return (
     <div className="detail">
       <div className="shot">
         <img src={photo(p.id, tone)} alt={p.name + (tone ? ' · ' + p.tones[tone - 1] : '')} key={tone} />
-        {model >= 0 && (
-          <button className="outline" onClick={() => preview(model)}>
-            <Box size={17} /> Vista 3D ilustrativa
-          </button>
-        )}
+
+        <button className="outline" onClick={() => preview(p, tone, sequence)}>
+          <Box size={17} /> Ver en 3D
+        </button>
       </div>
       <div className="info">
         <small>{p.brand}</small>
@@ -510,102 +507,100 @@ function Panel({ panel, close, back, children }) {
   )
 }
 
-function Visualizer({ start, show }) {
-  const [selected, select] = useState(start)
-  const [supported, setSupported] = useState(true)
-  const [shade, paint] = useState(0)
-  const [view, adjust] = useState({ x: 0, y: 0 })
-  const item = models[selected]
-  const nails = item.type === 'nails'
+function Visualizer({ data, change, show, add }) {
+  const { product: p, tone, sequence } = data
+  const [fallback, onFallback] = useState(false)
   const [single, focus] = useState(false)
+  const index = sequence.indexOf(p)
+  const label = p.id === 107 ? 'Color' : 'Tono'
+  function select(product) {
+    focus(false)
+    change(productView(product, undefined, sequence))
+  }
+  function step(delta) {
+    select(sequence[(index + sequence.length + delta) % sequence.length])
+  }
   return (
-    <div className={nails ? 'viewer nails' : 'viewer'}>
-      {nails && <p className="collection">Uñas press on · Flamenco</p>}
-      <div className="choose">
-        {models.map(
-          (model, i) =>
-            (model.type === 'nails') === nails && (
-              <button
-                key={model.id}
-                aria-pressed={selected === i}
-                onClick={() => {
-                  select(i)
-                  paint(0)
-                  adjust({ x: 0, y: 0 })
-                }}
-              >
-                {model.name}
-              </button>
-            ),
-        )}
+    <div className="viewer">
+      <div className="browse">
+        <button className="icon" aria-label="Producto anterior" onClick={() => step(-1)}>
+          <ChevronLeft />
+        </button>
+        <div aria-live="polite">
+          <small>
+            {p.brand} · {index + 1} de {sequence.length}
+          </small>
+          <h3>{p.name}</h3>
+        </div>
+        <button className="icon" aria-label="Producto siguiente" onClick={() => step(1)}>
+          <ChevronRight />
+        </button>
       </div>
-      <Suspense fallback={<p role="status">Cargando modelo…</p>}>
-        <Model
-          single={single}
-          item={item}
-          shade={shade}
-          view={view}
-          adjust={adjust}
-          setSupported={setSupported}
-        />
-      </Suspense>
-      {supported && (
+      {fallback ? (
         <>
-          <div className="turn">
-            <button
-              className="icon"
-              aria-label="Girar a la izquierda"
-              onClick={() => adjust((v) => ({ ...v, y: v.y - 0.7 }))}
-            >
-              <ArrowLeft size={19} />
-            </button>
-            <button className="reset" onClick={() => adjust({ x: 0, y: 0 })}>
-              <Rotate3D size={20} />
-              Restablecer vista
-            </button>
-            <button
-              className="icon"
-              aria-label="Girar a la derecha"
-              onClick={() => adjust((v) => ({ ...v, y: v.y + 0.7 }))}
-            >
-              <ArrowRight size={19} />
-            </button>
-          </div>
-          {nails ? (
-            <button
-              className="outline zoom"
-              onClick={() => {
-                focus((value) => !value)
-                adjust({ x: 0, y: 0 })
-              }}
-            >
-              {single ? 'Ver el set completo' : 'Ampliar una uña'}
-            </button>
-          ) : (
-            <div className="shades">
-              {item.colors.map((color, i) => (
-                <button
-                  key={color}
-                  aria-label={shadeNames[i]}
-                  aria-pressed={i === shade}
-                  onClick={() => paint(i)}
-                  style={{ backgroundColor: color }}
-                >
-                  {i === shade && <Check size={18} />}
+          <img className="static-product" src={photo(p.id, tone)} alt={p.name} />
+          <p className="note">Este dispositivo no admite la vista 3D. Te mostramos la foto.</p>
+        </>
+      ) : (
+        <Suspense
+          fallback={
+            <div className="product-scene loading" role="status">
+              Cargando modelo…
+            </div>
+          }
+        >
+          <Model product={p} single={single} tone={tone} onFallback={onFallback} />
+          <p className="note">Arrastra para girar o usa dos dedos para acercar.</p>
+        </Suspense>
+      )}
+      {p.category === 2 && (
+        <div className="nail-options">
+          <div className="choose">
+            {sequence
+              .filter((product) => product.category === 2)
+              .map((product) => (
+                <button key={product.id} aria-pressed={product === p} onClick={() => select(product)}>
+                  {product.name.replace('Uñas press on ', '')}
                 </button>
               ))}
-            </div>
+          </div>
+          {!fallback && (
+            <button className="textlink" onClick={() => focus((v) => !v)}>
+              {single ? 'Ver el set completo' : 'Ampliar una uña'}
+            </button>
           )}
-          <p className="note">
-            {nails
-              ? 'Arrastra para girar. Diseño ilustrativo.'
-              : 'Arrastra para girar. Envase y tonos ilustrativos.'}
-          </p>
-        </>
+        </div>
       )}
-      <button className="primary" onClick={() => show(byId.get(item.id))}>
-        Ver producto del catálogo
-      </button>
+      {p.tones.length > 0 && (
+        <div className="tone-selector">
+          <div className="shades">
+            {p.tones.map((v, i) => (
+              <button
+                key={v}
+                aria-label={label + ' ' + v}
+                title={v}
+                aria-pressed={tone === i + 1}
+                onClick={() => change({ ...data, tone: i + 1 })}
+                style={{ backgroundColor: p.colors[i] }}
+              >
+                {tone === i + 1 && <Check size={17} />}
+              </button>
+            ))}
+          </div>
+          <span>
+            {label} {p.tones[tone - 1]}
+          </span>
+        </div>
+      )}
+      <div className="buy-model">
+        <button className="textlink" onClick={() => show(p, tone, sequence)}>
+          Ver ficha
+        </button>
+        <button className="primary" onClick={() => add(p.id, tone)}>
+          <ShoppingBag size={18} /> Agregar · {price(p.price)}
+        </button>
+      </div>
+      <p className="note disclaimer">Modelo y tonos ilustrativos · Precio referencial</p>
     </div>
   )
 }
@@ -753,9 +748,30 @@ function App() {
     if (key === 'search') setQuery('')
     setPanels([{ key, data }])
   }
-  const push = (key, data) => setPanels((old) => [...old.slice(-2), { key, data }])
-  const show = (p) => push('detail', { product: p, tone: p.tones.length ? 1 : 0 })
-  const preview = (i) => push('model', i)
+
+  function navigate(key, next) {
+    setPanels((old) => {
+      const last = old.at(-1)
+      if (last?.key === key && last.data.product === next.product)
+        return [...old.slice(0, -1), { key, data: next }]
+      if (old.at(-2)?.key === key && old.at(-2).data.product === next.product)
+        return [...old.slice(0, -2), { key, data: next }]
+      return [...old.slice(-2), { key, data: next }]
+    })
+  }
+  const show = (...args) => navigate('detail', productView(...args))
+  const preview = (...args) => navigate('model', productView(...args))
+  function change(next) {
+    setPanels((old) =>
+      old.map((entry, i) =>
+        i === old.length - 1 || entry.data?.product === next.product ? { ...entry, data: next } : entry,
+      ),
+    )
+  }
+  function add(id, tone) {
+    update(id, tone, 1)
+    open('bag')
+  }
   const toggle = (id) => save((list) => (list.includes(id) ? list.filter((i) => i !== id) : [id, ...list]))
   const panel = panels.at(-1)?.key,
     data = panels.at(-1)?.data
@@ -773,7 +789,7 @@ function App() {
     function go() {
       const route = hash()
       setRoute(route)
-      setPanels([])
+      setPanels(route === 'catalogo-3d' ? [{ key: 'model', data: productView(products[0]) }] : [])
       const target = route === 'tienda' ? 'tienda' : route === 'inicio' ? 'inicio' : 'catalogo'
       requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ block: 'start' }))
     }
@@ -830,18 +846,14 @@ function App() {
             <Detail
               product={data.product}
               tone={data.tone}
-              setTone={(tone) =>
-                setPanels((old) => [...old.slice(0, -1), { key: 'detail', data: { ...data, tone } }])
-              }
+              sequence={data.sequence}
+              setTone={(tone) => change({ ...data, tone })}
               {...shared}
               preview={preview}
-              add={(id, tone) => {
-                update(id, tone, 1)
-                open('bag')
-              }}
+              add={add}
             />
           )}
-          {panel === 'model' && <Visualizer start={data} show={show} />}
+          {panel === 'model' && <Visualizer data={data} show={show} change={change} add={add} />}
         </Panel>
       )}
     </>

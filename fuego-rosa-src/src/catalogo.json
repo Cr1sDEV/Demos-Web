@@ -1,6 +1,7 @@
 [
   {
     "id": 197,
+    "colors": ["#ff5787","#b95450","#c13162"],
     "name": "Rubor en polvo Peach Blush",
     "brand": "Flamenco",
     "category": 0,
@@ -25,6 +26,7 @@
   },
   {
     "id": 215,
+    "colors": ["#9c484e","#87122c","#801411","#990020","#d30934","#770020"],
     "name": "Labial Moist Shine",
     "brand": "Flamenco",
     "category": 0,
@@ -42,6 +44,7 @@
   },
   {
     "id": 280,
+    "colors": ["#e4dbe5","#d394e1","#ff7094"],
     "name": "Brillo labial Shimmer",
     "brand": "Flamenco",
     "category": 0,
@@ -86,6 +89,7 @@
   },
   {
     "id": 198,
+    "colors": ["#b66576","#e93142","#a60924"],
     "name": "Rubor en crema Mousse Blush",
     "brand": "Flamenco",
     "category": 0,
@@ -100,6 +104,7 @@
   },
   {
     "id": 71,
+    "colors": ["#b2946c","#d774b7","#df4076","#ed3768","#955aba","#7a3624"],
     "name": "Brillo labial Heat",
     "brand": "Flamenco",
     "category": 0,
@@ -137,6 +142,7 @@
   },
   {
     "id": 41,
+    "colors": ["#ae5047","#d49767"],
     "name": "Paleta de 12 sombras",
     "brand": "Febble",
     "category": 0,
@@ -150,6 +156,7 @@
   },
   {
     "id": 67,
+    "colors": ["#cccfea","#fcae98","#f6b384"],
     "name": "Sombra Twinkle",
     "brand": "Flamenco",
     "category": 0,
@@ -184,6 +191,7 @@
   },
   {
     "id": 72,
+    "colors": ["#dd4547","#b33949","#9f1126"],
     "name": "Rubor en barra",
     "brand": "Flamenco",
     "category": 0,
@@ -218,6 +226,7 @@
   },
   {
     "id": 27,
+    "colors": ["#d98453","#bb825e"],
     "name": "Dúo Mini Contour",
     "brand": "Flamenco",
     "category": 0,
@@ -241,6 +250,7 @@
   },
   {
     "id": 107,
+    "colors": ["#884fc0","#ff5027"],
     "name": "Molde para hielo facial",
     "brand": "Flamenco",
     "category": 3,
@@ -254,6 +264,7 @@
   },
   {
     "id": 205,
+    "colors": ["#91001c","#6d0027","#41091c"],
     "name": "Tinta labial Candy & Glow",
     "brand": "Flamenco",
     "category": 0,
