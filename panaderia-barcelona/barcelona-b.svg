@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <title>Barcelona</title>
+  <rect width="240" height="240" rx="47" fill="#482311"/>
+  <path id="B" fill-rule="evenodd" fill="#ffbe58" transform="translate(30 64) scale(1 1.25)" d="M0 0H151Q180 0 180 22V34Q180 46 161 50Q180 53 180 66V79Q180 100 151 100H0ZM56 18V42H116Q128 42 128 30Q128 18 116 18ZM56 57V81H116Q128 81 128 69Q128 57 116 57Z"/>
+</svg>

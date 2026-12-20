@@ -43,10 +43,12 @@ function Brand({ onClick }) {
       href="#inicio"
       aria-label="Panadería Barcelona, inicio"
     >
-      <img width="50" height="50" src="./espigas.svg" alt="" />
-      <span>
-        <small>Panadería</small>Barcelona
-      </span>
+      <svg className="compact" viewBox="0 0 2325 371" aria-hidden="true">
+        <use href="./logo-barcelona.svg#compacto" />
+      </svg>
+      <svg className="horizontal" viewBox="0 0 5015 109" aria-hidden="true">
+        <use href="./logo-barcelona.svg#horizontal" />
+      </svg>
     </a>
   )
 }

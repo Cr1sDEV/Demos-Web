@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -10 5045 136" role="img" aria-labelledby="nombre descripcion">
+  <title id="nombre">Panadería Barcelona</title>
+  <desc id="descripcion">Recreación del letrero en relieve de calle Tacna, San Javier de Loncomilla.</desc>
+  <defs>
+    <!-- Letras trazadas a partir de la fachada. Altura de mayúsculas de 100 unidades. -->
+    <path id="P" d="M0 100V0H148Q170 0 170 21V43Q170 64 147 64H51V100ZM51 20V43H108Q118 43 118 32Q118 20 108 20Z"/>
+    <path id="A" d="M0 100 54 0H116L170 100H125L113 71H57L45 100ZM71 48H99L85 16Z"/>
+    <path id="N" d="M0 100V0H55L124 57V0H176V100H122L52 42V100Z"/>
+    <path id="D" d="M0 0H144L173 22V78L147 100H0ZM54 19V81H108L119 71V29L108 19Z"/>
+    <path id="E" d="M0 0H170V21H55V39H139V58H55V79H170V100H0Z"/>
+    <path id="R" d="M0 100V0H157L175 19V39Q166 57 139 57H111L116 69H174L192 100H89L72 58H54V100ZM54 19V40H107Q120 40 120 30Q120 19 107 19Z"/>
+    <path id="I" d="M0 0H54V100H0Z"/>
+    <path id="B" d="M0 0H151Q180 0 180 22V34Q180 46 161 50Q180 53 180 66V79Q180 100 151 100H0ZM56 18V42H116Q128 42 128 30Q128 18 116 18ZM56 57V81H116Q128 81 128 69Q128 57 116 57Z"/>
+    <path id="C" d="M27 0H149L174 21V37H120V29L110 20H65L54 29V71L65 80H110L120 71V63H174V79L149 100H27L0 77V23Z"/>
+    <path id="L" d="M0 0H54V78H151V100H0Z"/>
+    <path id="O" d="M27 0H148L175 23V77L148 100H27L0 77V23ZM65 20 54 29V71L65 80H110L121 71V29L110 20Z"/>
+
+    <g id="panaderia" fill-rule="evenodd">
+      <use href="#P"/>
+      <use href="#A" x="275"/>
+      <use href="#N" x="546"/>
+      <use href="#A" x="822"/>
+      <use href="#D" x="1090"/>
+      <use href="#E" x="1362"/>
+      <use href="#R" x="1633"/>
+      <use href="#I" x="1910"/>
+      <use href="#A" x="2064"/>
+    </g>
+    <g id="barcelona" fill-rule="evenodd">
+      <use href="#B"/>
+      <use href="#A" x="280"/>
+      <use href="#R" x="550"/>
+      <use href="#C" x="830"/>
+      <use href="#E" x="1105"/>
+      <use href="#L" x="1372"/>
+      <use href="#O" x="1610"/>
+      <use href="#N" x="1887"/>
+      <use href="#A" x="2155"/>
+    </g>
+    <g id="letrero">
+      <use href="#panaderia"/>
+      <use href="#barcelona" x="2690"/>
+    </g>
+
+    <!-- Composición para el espacio reducido de la cabecera. -->
+    <g id="compacto">
+      <use href="#panaderia" transform="translate(325 0) scale(.75 1.16)" fill="#88411c"/>
+      <use href="#barcelona" transform="translate(0 186) scale(1 1.85)" fill="#bc8654"/>
+      <use href="#barcelona" transform="translate(0 171) scale(1 1.85)" fill="#482311"/>
+    </g>
+    <g id="horizontal">
+      <use href="#letrero" y="9" fill="#bc8654"/>
+      <use href="#letrero" fill="#482311"/>
+    </g>
+
+    <linearGradient id="frente" x2="0" y2="1">
+      <stop stop-color="#fffdf3"/>
+      <stop offset="1" stop-color="#ddd8ca"/>
+    </linearGradient>
+    <filter id="sombra" x="-2%" y="-20%" width="104%" height="160%">
+      <feDropShadow dx="-3" dy="8" stdDeviation="4" flood-color="#3e2a17" flood-opacity=".5"/>
+    </filter>
+  </defs>
+
+  <!-- Versión de fachada con las caras claras y el canto de las letras. -->
+  <g filter="url(#sombra)" stroke-linejoin="round">
+    <use href="#letrero" y="6" fill="#66594a" stroke="#594b3d" stroke-width="2"/>
+    <use href="#letrero" fill="url(#frente)" stroke="#8b8171" stroke-width="1.5"/>
+  </g>
+</svg>

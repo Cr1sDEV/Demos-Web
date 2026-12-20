@@ -75,6 +75,8 @@ Demos-Web/
 
 ## Vitrina 3D de Panadería Barcelona
 
+[El logo en SVG](panaderia-barcelona-src/public/logo-barcelona.svg) es una recreación independiente del [letrero de calle Tacna en mayo de 2024](https://www.google.com/maps/@?api=1&map_action=pano&pano=izpsvwCfiPaYFVEgcbcLJg&heading=106.62&pitch=11.72&fov=75). El archivo conserva las letras claras en relieve de la fachada. La web reutiliza los mismos trazos en tonos tostados para mejorar el contraste sobre el fondo crema. En la cabecera y en pantallas pequeñas el nombre se distribuye en dos líneas.
+
 La portada muestra seis productos en 3D. Mientras uno gira, se prepara el siguiente. Cada seis segundos, el producto sale girando y el siguiente entra por el lado opuesto. El cruce dura 1,25 segundos y las flechas permiten invertir el recorrido. La presentación se suspende si la portada sale de la pantalla, si la pestaña queda oculta o si hay una ficha abierta. Con movimiento reducido se inicia en pausa.
 
 Usa las miniaturas o las flechas para cambiar de producto. Arrastra para girar y usa dos dedos o los botones de zoom para acercar. La cámara ajusta el encuadre a cada pieza. Tras soltarla o cambiar el zoom, la presentación espera 1,4 segundos y recupera suavemente el encuadre, el giro y el cambio de producto. Si pulsas Pausa, solo se reanuda al pulsar Reproducir. Con el lienzo enfocado, usa la rueda o las teclas + y − para ajustar el zoom, las flechas para girar y 0 para restablecer la vista. **Ampliar 3D** abre la ficha con la bolsa.

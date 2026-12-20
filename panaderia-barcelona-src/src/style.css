@@ -89,7 +89,6 @@ svg {
 h1,
 h2,
 h3,
-.brand,
 .product strong {
   font-family: var(--display);
   font-variation-settings:
@@ -179,19 +178,27 @@ footer,
   height: var(--bar);
 }
 .brand {
-  gap: 10px;
-  font-size: 1.85rem;
-  line-height: 1;
-  letter-spacing: -0.055em;
-  font-weight: 720;
-  color: #53250f;
+  min-width: 0;
+  min-height: 44px;
+  width: clamp(208px, 19vw, 268px);
 }
-.brand small {
-  display: block;
-  font-size: 0.86rem;
-  letter-spacing: 0.03em;
-  margin: 0 0 2px 2px;
-  font-weight: 550;
+.brand svg {
+  width: 100%;
+  height: auto;
+}
+.brand .horizontal {
+  display: none;
+}
+@media (min-width: 1024px) {
+  footer .brand {
+    width: min(50%, 680px);
+  }
+  footer .brand .compact {
+    display: none;
+  }
+  footer .brand .horizontal {
+    display: block;
+  }
 }
 nav {
   gap: clamp(28px, 3.4vw, 64px);
@@ -590,15 +597,10 @@ textarea {
     --bar: 72px;
   }
   .brand {
-    font-size: 1.5rem;
-    gap: 6px;
+    width: min(51vw, 218px);
   }
-  .brand img {
-    width: 40px;
-    height: 40px;
-  }
-  .brand small {
-    font-size: 0.76rem;
+  header .brand {
+    margin-right: 16px;
   }
   .mobile {
     display: inline-flex;
