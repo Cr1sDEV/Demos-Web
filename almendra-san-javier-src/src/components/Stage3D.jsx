@@ -7,7 +7,7 @@ import { FEATURED_3D, FEATURED_KEYS } from '../data/almendraData.js';
 
 const AUTO_SPIN_SPEED = 0.55; // rad/s (~11.4s per full rotation, frame-rate independent)
 const EXIT_DURATION = 240; // ms
-const ENTER_DURATION = 520; // ms
+const ENTER_DURATION = 460; // ms
 const DRAG_RESUME_DELAY = 900; // ms
 
 function easeInCubic(t) {
@@ -36,6 +36,7 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange, onDr
   const activeKeyRef = useRef(activeKey);
   const directionRef = useRef(direction);
   const onDragChangeRef = useRef(onDragChange);
+  const turntableRotYRef = useRef(FEATURED_3D.camion.rotY || -0.55);
   const animRef = useRef(null);
   const preloadedRef = useRef(false);
 
@@ -174,12 +175,12 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange, onDr
 
       const now = performance.now();
       const safeDir = dir >= 0 ? 1 : -1;
-      const baseRot = nextHolder.userData.baseRotY || 0;
+      const currentRotY = turntableRotYRef.current;
 
-      // Initial state for entering model
-      nextHolder.position.set(safeDir * 2.4, 0.22, 0);
+      // Entering model inherits the exact turntable angle of the previous model
+      nextHolder.position.set(safeDir * 2.1, 0.14, 0);
       nextHolder.scale.setScalar(0.78);
-      nextHolder.rotation.y = baseRot - safeDir * 0.75;
+      nextHolder.rotation.y = currentRotY;
       scene.add(nextHolder);
 
       activeRootRef.current = nextHolder;
@@ -188,19 +189,16 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange, onDr
         exiting: prev || null,
         exitStart: now,
         exitStartX: prev ? prev.position.x : 0,
-        exitStartRotY: prev ? prev.rotation.y : 0,
         entering: nextHolder,
         enterStart: now,
-        enterBaseRotY: baseRot,
       };
 
       setHas3d(true);
       setLoading(false);
       notify('ready');
-      applyCameraFraming();
       schedulePreloadOthers();
     },
-    [applyCameraFraming, notify, schedulePreloadOthers]
+    [notify, schedulePreloadOthers]
   );
 
   // Initialize Three.js renderer once
@@ -327,34 +325,39 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange, onDr
       const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
       lastTime = now;
 
+      // Continuous turntable angle shared across all models, even mid-transition
+      if (!isDragging) {
+        turntableRotYRef.current += AUTO_SPIN_SPEED * dt;
+      }
+      const rotY = turntableRotYRef.current;
+
       const anim = animRef.current;
       if (anim) {
-        // Exit previous model
+        // Exit previous model while continuing to spin at the shared angle
         if (anim.exiting) {
           const et = Math.min(1, (now - anim.exitStart) / EXIT_DURATION);
           const ek = easeInCubic(et);
-          anim.exiting.position.x = anim.exitStartX - anim.dir * 2.2 * ek;
-          anim.exiting.rotation.y = anim.exitStartRotY + anim.dir * 0.65 * ek;
-          const es = 1 - 0.28 * ek;
-          anim.exiting.scale.setScalar(es);
+          anim.exiting.position.x = anim.exitStartX - anim.dir * 2.1 * ek;
+          anim.exiting.rotation.y = rotY;
+          anim.exiting.scale.setScalar(1 - 0.26 * ek);
           if (et >= 1) {
             scene.remove(anim.exiting);
             anim.exiting = null;
           }
         }
 
-        // Enter new model
+        // Enter new model continuing from the exact same rotation angle
         if (anim.entering) {
           const nt = Math.min(1, (now - anim.enterStart) / ENTER_DURATION);
           const nk = easeOutCubic(nt);
-          anim.entering.position.x = anim.dir * 2.4 * (1 - nk);
-          anim.entering.position.y = 0.22 * (1 - nk);
+          anim.entering.position.x = anim.dir * 2.1 * (1 - nk);
+          anim.entering.position.y = 0.14 * (1 - nk);
           anim.entering.scale.setScalar(0.78 + 0.22 * nk);
-          anim.entering.rotation.y = anim.enterBaseRotY - anim.dir * 0.75 * (1 - nk);
+          anim.entering.rotation.y = rotY;
           if (nt >= 1) {
             anim.entering.position.set(0, 0, 0);
             anim.entering.scale.setScalar(1);
-            anim.entering.rotation.y = anim.enterBaseRotY;
+            anim.entering.rotation.y = rotY;
             anim.entering = null;
           }
         }
@@ -362,8 +365,8 @@ export default function Stage3D({ activeKey, direction = 1, onStatusChange, onDr
         if (!anim.exiting && !anim.entering) {
           animRef.current = null;
         }
-      } else if (activeRootRef.current && !isDragging) {
-        activeRootRef.current.rotation.y += AUTO_SPIN_SPEED * dt;
+      } else if (activeRootRef.current) {
+        activeRootRef.current.rotation.y = rotY;
       }
 
       controls.update();
