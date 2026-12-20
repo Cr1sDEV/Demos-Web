@@ -21,6 +21,7 @@ export function Viewer({
   running,
   onInteract,
   onDisplay,
+  direction = 1,
 }) {
   const [scene, setScene] = useState(null)
   const [status, setStatus] = useState('loading')
@@ -55,7 +56,7 @@ export function Viewer({
   useEffect(() => {
     if (!scene) return
     let cancelled = false
-    scene.load(product.id).then(() => {
+    scene.load(product.id, direction).then(() => {
       if (!cancelled) onDisplay?.(product)
     })
     return () => {
@@ -69,6 +70,12 @@ export function Viewer({
   useEffect(() => {
     if (inline && scene && ready) scene.spin(running)
   }, [scene, running, ready, inline])
+  useEffect(() => {
+    if (!inline || !scene || !running || !ready) return
+    const next = products[(products.indexOf(product) + 1) % products.length]
+    const timer = setTimeout(() => scene.preload(next.id), 2200)
+    return () => clearTimeout(timer)
+  }, [inline, scene, product, ready, running])
   function keydown(e) {
     if (!ready || e.ctrlKey || e.metaKey || e.altKey) return
     switch (e.key) {

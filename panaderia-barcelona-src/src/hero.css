@@ -34,9 +34,14 @@
 .showcase .studioStage {
   min-height: 0;
 }
-.studioStage .outgoing {
-  pointer-events: none;
-  visibility: visible;
+.showcase canvas[data-handoff] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 6%,
+    black 94%,
+    transparent
+  );
 }
 .studio[data-status='swapping'] canvas {
   visibility: visible;

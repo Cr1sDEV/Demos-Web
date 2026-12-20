@@ -188,38 +188,27 @@ function envelope(root, angle, distance) {
   return { halfWidth, low, high }
 }
 
-export function createStudio(
-  canvas,
-  report,
-  onZoom,
-  onPause,
-  inline = false,
-  onInteract,
-) {
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    alpha: true,
-    antialias: true,
+const heroDistance = 6.5
+
+async function buildShot(id, grainMap, inline) {
+  const root = await getObject(id)
+  const bounds = new THREE.Box3().setFromObject(root, true)
+  const size = bounds.getSize(new THREE.Vector3())
+  const factor = 2 / Math.max(size.x, size.z, size.y)
+  root.position.sub(bounds.getCenter(new THREE.Vector3()))
+  root.traverse((node) => {
+    if (!node.isMesh) return
+    toastedSurface(node.material, id, grainMap)
+    node.castShadow = true
+    node.receiveShadow = true
   })
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
-  renderer.shadowMap.enabled = true
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap
-  renderer.shadowMap.autoUpdate = false
+  const model = new THREE.Group()
+  model.add(root)
+  model.scale.setScalar(factor)
+  const shadow = contactShadow()
+  shadow.position.y = (-size.y * factor) / 2 - 0.018
+  projectShadow(model, shadow)
   const scene = new THREE.Scene()
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 40)
-  camera.position.set(0, 0, 4)
-  const controls = new OrbitControls(camera, canvas)
-  controls.enablePan = false
-  controls.enableDamping = true
-  controls.dampingFactor = 0.12
-  controls.autoRotateSpeed = inline ? 0.84 : 1.35
-  // Let page scrolling pass over the hero until the visitor engages the model.
-  function wheel(event) {
-    if (document.activeElement !== canvas) event.stopImmediatePropagation()
-  }
-  if (inline)
-    canvas.addEventListener('wheel', wheel, { capture: true, passive: true })
-  controls.zoomSpeed = 0.8
   const light = new THREE.DirectionalLight(0xffeed8, 2.55)
   light.position.set(-4.5, 5, 2.4)
   light.castShadow = true
@@ -236,21 +225,70 @@ export function createStudio(
   light.shadow.normalBias = 0.006
   const rim = new THREE.DirectionalLight(0xffe1b9, 1.75)
   rim.position.set(2, 3, -4)
-  const grainMap = new THREE.TextureLoader().load(grainUrl, () => invalidate())
-  grainMap.wrapS = grainMap.wrapT = THREE.RepeatWrapping
-  grainMap.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
-  const shadow = contactShadow()
-  shadow.visible = false
+
+  light.shadow.autoUpdate = false
+  light.shadow.needsUpdate = true
   scene.add(
+    model,
+    shadow,
     light,
     rim,
     new THREE.HemisphereLight(0xf1f3ff, 0xffcfac, 1.04),
-    shadow,
   )
+  const angle =
+    id === 'torta-pasteleria' ? 0.4 : id === 'kuchen-frambuesa' ? 0.44 : 0.58
+  return {
+    id,
+    scene,
+    shadow,
+    angle,
+    profile: inline ? envelope(model, angle, heroDistance) : null,
+    dispose() {
+      release(scene)
+      light.shadow.dispose()
+    },
+  }
+}
+
+export function createStudio(
+  canvas,
+  report,
+  onZoom,
+  onPause,
+  inline = false,
+  onInteract,
+) {
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+  })
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.autoClear = false
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 40)
+  camera.position.set(0, 0, 4)
+  const controls = new OrbitControls(camera, canvas)
+  controls.enablePan = false
+  controls.enableDamping = true
+  controls.dampingFactor = 0.12
+  controls.autoRotateSpeed = inline ? 0.84 : 1.35
+  // Let page scrolling pass over the hero until the visitor engages the model.
+  function wheel(event) {
+    if (document.activeElement !== canvas) event.stopImmediatePropagation()
+  }
+  if (inline)
+    canvas.addEventListener('wheel', wheel, { capture: true, passive: true })
+  controls.zoomSpeed = 0.8
+  const grainMap = new THREE.TextureLoader().load(grainUrl, () => invalidate())
+  grainMap.wrapS = grainMap.wrapT = THREE.RepeatWrapping
+  grainMap.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  let profile,
-    restoring = false
-  let model,
+  let restoring = false
+  let active,
+    transition,
+    prepared,
     frame,
     previous = 0,
     version = 0,
@@ -283,16 +321,102 @@ export function createStudio(
       zoom = percent
       onZoom(zoom)
     }
-    if (model) {
-      shadow.material.opacity = THREE.MathUtils.smoothstep(
-        camera.position.y / controls.getDistance(),
-        0,
-        0.38,
-      )
-      renderer.render(scene, camera)
-      if (moving || controls.autoRotate) invalidate()
+    if (!active) return
+    renderer.clear()
+    if (transition) {
+      const move = transition
+      const elapsed = move.last === null ? 0 : Math.max(0, time - move.last)
+      move.last = time
+      move.t = reduced.matches
+        ? 1
+        : Math.min(1, move.t + (elapsed * move.speed) / 1250)
+      const { t, direction } = move
+      if (t < 0.9) {
+        drawPass(move.from, move.camera, t, direction)
+        renderer.clearDepth()
+      }
+      if (t > 0.1) drawPass(active, camera, 1 - t, -direction)
+      if (t >= 0.5) move.midpoint()
+      if (t === 1) finishTransition()
+    } else {
+      draw(active, camera)
     }
+    if (moving || controls.autoRotate || transition) invalidate()
   }
+
+  function draw(shot, view) {
+    shot.shadow.material.opacity = THREE.MathUtils.smoothstep(
+      view.position.y / view.position.length(),
+      0,
+      0.38,
+    )
+    renderer.render(shot.scene, view)
+  }
+
+  // Move two real cameras along mirrored arcs. Each model keeps its own
+  // lighting, contact shadow and framing, even while both are visible.
+  const movingCamera = new THREE.PerspectiveCamera()
+  const orbit = new THREE.Spherical()
+  function drawPass(shot, view, away, sign) {
+    movingCamera.copy(view)
+    orbit.setFromVector3(view.position)
+    const travel = away * away
+    const depth = THREE.MathUtils.smootherstep(away, 0, 0.78)
+    orbit.theta -= sign * 2.85 * travel
+    orbit.phi = THREE.MathUtils.clamp(
+      orbit.phi - 0.14 * depth,
+      0.03,
+      Math.PI - 0.03,
+    )
+    orbit.radius = THREE.MathUtils.lerp(
+      orbit.radius,
+      baseDistance * 1.86,
+      depth,
+    )
+    movingCamera.position.setFromSpherical(orbit)
+    movingCamera.lookAt(0, 0, 0)
+    movingCamera.rotateZ(sign * 0.085 * depth)
+    movingCamera.projectionMatrix.elements[8] += sign * 2.08 * travel
+    movingCamera.projectionMatrix.elements[9] += sign * 0.095 * depth
+    movingCamera.projectionMatrixInverse
+      .copy(movingCamera.projectionMatrix)
+      .invert()
+    draw(shot, movingCamera)
+  }
+
+  function finishTransition() {
+    if (!transition) return
+    transition.from.dispose()
+    transition.midpoint()
+    transition.finish()
+    transition = null
+    delete canvas.dataset.handoff
+  }
+
+  function startTransition(from, fromCamera, direction) {
+    let finish, midpoint
+    const done = new Promise((resolve) => {
+      finish = resolve
+    })
+    const crossing = new Promise((resolve) => {
+      midpoint = resolve
+    })
+    transition = {
+      from,
+      camera: fromCamera,
+      direction,
+      t: 0,
+      last: null,
+      speed: 1,
+      midpoint,
+      finish,
+      done,
+    }
+    canvas.dataset.handoff = direction === 1 ? 'next' : 'previous'
+    invalidate()
+    return crossing
+  }
+
   function invalidate() {
     if (!disposed && !frame) frame = requestAnimationFrame(render)
   }
@@ -322,10 +446,14 @@ export function createStudio(
     const width = canvas.clientWidth,
       height = canvas.clientHeight
     if (!width || !height) return
-    renderer.setSize(width, height, false)
+    if (
+      canvas.width !== Math.floor(width * renderer.getPixelRatio()) ||
+      canvas.height !== Math.floor(height * renderer.getPixelRatio())
+    )
+      renderer.setSize(width, height, false)
     camera.aspect = width / height
-    if (inline && profile) {
-      const { low, high, halfWidth } = profile
+    if (inline && active) {
+      const { low, high, halfWidth } = active.profile
       const safeWidth =
         width - (matchMedia('(max-width: 820px)').matches ? width * 0.065 : 100)
       const pixels = Math.min(
@@ -344,7 +472,7 @@ export function createStudio(
       )
     }
     camera.updateProjectionMatrix()
-    baseDistance = inline ? 6.5 : Math.max(4.05, 4.65 / camera.aspect)
+    baseDistance = inline ? heroDistance : Math.max(4.05, 4.65 / camera.aspect)
     controls.minDistance = baseDistance * 0.4
     controls.maxDistance = baseDistance * 1.5
     camera.position.setLength((baseDistance * 100) / zoom)
@@ -357,90 +485,88 @@ export function createStudio(
   function lost() {
     pause()
     version++
+    finishTransition()
+    discardPrepared()
     report('error')
   }
   canvas.addEventListener('webglcontextlost', lost)
-  // Freeze the outgoing frame only during the dissolve, using one WebGL context.
-  function fadeOut() {
-    renderer.render(scene, camera)
-    const frameCopy = document.createElement('canvas')
-    frameCopy.width = canvas.width
-    frameCopy.height = canvas.height
-    frameCopy.className = 'outgoing'
-    frameCopy.setAttribute('aria-hidden', 'true')
-    frameCopy.getContext('2d').drawImage(canvas, 0, 0)
-    canvas.after(frameCopy)
-    const fade = frameCopy.animate(
-      [
-        { opacity: 1, transform: 'none' },
-        { opacity: 0, transform: 'translateX(-6%) scale(.91)' },
-      ],
-      { duration: 530, easing: 'ease-out', fill: 'forwards' },
-    )
-    fade.onfinish = fade.oncancel = () => frameCopy.remove()
+  // Hold at most one upcoming product. If the visitor changes direction,
+  // discard the speculative load without replacing the visible model.
+  function discardPrepared() {
+    prepared?.promise.then((shot) => shot?.dispose())
+    prepared = null
+  }
+  async function prepareShot(id) {
+    const shot = await buildShot(id, grainMap, inline)
+    // Compile new materials before starting the camera move, even for a
+    // manual jump to a product outside the automatic sequence.
+    if (inline && active && !disposed && !reduced.matches) {
+      try {
+        await renderer.compileAsync(shot.scene, camera)
+      } catch {
+        // Fall back to compilation on the first draw.
+      }
+    }
+    return shot
+  }
+  function preload(id) {
+    if (disposed || prepared?.id === id || active?.id === id) return
+    discardPrepared()
+    const promise = prepareShot(id).catch(() => null)
+    prepared = { id, promise }
   }
   return {
-    async load(id) {
+    preload,
+    async load(id, direction = 1) {
       const token = ++version
-      pause()
-      report(inline && model ? 'swapping' : 'loading')
+      report(inline && active ? 'swapping' : 'loading')
       try {
-        const root = await getObject(id)
-        if (token !== version) {
-          release(root)
+        if (transition) {
+          transition.speed = 2.5
+          await transition.done
+          if (token !== version) return
+        }
+        if (active?.id === id) {
+          report('ready')
           return
         }
-        const bounds = new THREE.Box3().setFromObject(root, true)
-        const size = bounds.getSize(new THREE.Vector3())
-        const factor = 2 / Math.max(size.x, size.z, size.y)
-        const center = bounds.getCenter(new THREE.Vector3())
-        root.position.sub(center)
-        root.traverse((n) => {
-          if (n.isMesh) {
-            toastedSurface(n.material, id, grainMap)
-            n.castShadow = true
-            n.receiveShadow = true
-          }
-        })
-        if (model) {
-          if (inline && !reduced.matches) fadeOut()
-          scene.remove(model)
-          release(model)
+        const pending = prepared?.id === id ? prepared.promise : null
+        if (!pending) discardPrepared()
+        prepared = null
+        const shot = (await pending) ?? (await prepareShot(id))
+        if (token !== version) {
+          shot.dispose()
+          return
         }
-        model = new THREE.Group()
-        model.add(root)
-        model.scale.setScalar(factor)
-        shadow.position.y = (-size.y * factor) / 2 - 0.018
-        projectShadow(model, shadow)
-        shadow.visible = true
-        scene.add(model)
-        renderer.shadowMap.needsUpdate = true
-        angle =
-          id === 'torta-pasteleria'
-            ? 0.4
-            : id === 'kuchen-frambuesa'
-              ? 0.44
-              : 0.58
-        if (inline) {
-          profile = envelope(model, angle, baseDistance)
-          resize()
-        }
+        const from = active
+        const fromCamera =
+          from && inline && !reduced.matches ? camera.clone() : null
+        active = shot
+        angle = shot.angle
+        if (inline) resize()
         reset()
-        renderer.render(scene, camera)
-        if (!reduced.matches)
-          canvas.animate(
-            [
-              {
-                opacity: 0,
-                transform: inline ? 'translateX(6%) scale(.91)' : 'scale(.94)',
-              },
-              { opacity: 1, transform: 'none' },
-            ],
-            { duration: inline ? 640 : 350, easing: 'ease-out' },
-          )
+        if (fromCamera) {
+          await startTransition(from, fromCamera, direction)
+          if (token !== version) return
+        } else {
+          from?.dispose()
+          renderer.clear()
+          draw(active, camera)
+          if (!reduced.matches)
+            canvas.animate(
+              [
+                { opacity: 0, transform: 'scale(.94)' },
+                { opacity: 1, transform: 'none' },
+              ],
+              { duration: 350, easing: 'ease-out' },
+            )
+        }
         report('ready')
-      } catch {
-        if (token === version) report('error')
+      } catch (error) {
+        if (token === version) {
+          console.warn('No se pudo cargar el producto en 3D', error)
+          report('error')
+        }
       }
     },
     reset,
@@ -480,8 +606,9 @@ export function createStudio(
       canvas.removeEventListener('wheel', wheel, true)
       controls.dispose()
       grainMap.dispose()
-      release(scene)
-      light.shadow.dispose()
+      finishTransition()
+      discardPrepared()
+      active?.dispose()
       renderer.dispose()
       renderer.forceContextLoss()
     },

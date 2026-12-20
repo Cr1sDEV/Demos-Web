@@ -142,6 +142,7 @@ const slideDuration = 6000
 function Hero({ show, explore, blocked }) {
   const section = useRef(null)
   const [target, setTarget] = useState(0)
+  const [direction, setDirection] = useState(1)
   const [current, setCurrent] = useState(0)
   const [visible, setVisible] = useState(false)
   const [playing, setPlaying] = useState(
@@ -186,18 +187,20 @@ function Hero({ show, explore, blocked }) {
   }, [])
   useEffect(() => {
     if (!running || !ready) return
-    const timer = setTimeout(
-      () => setTarget((current + 1) % products.length),
-      slideDuration,
-    )
+    const timer = setTimeout(() => {
+      setDirection(1)
+      setTarget((current + 1) % products.length)
+    }, slideDuration)
     return () => clearTimeout(timer)
   }, [running, ready, current])
 
-  function select(i) {
+  function select(i, step = i < target ? -1 : 1) {
+    if (i === target) return
+    setDirection(step)
     setTarget(i)
   }
   function advance(step) {
-    select((target + step + products.length) % products.length)
+    select((target + step + products.length) % products.length, step)
   }
   function displayed(item) {
     setCurrent(products.indexOf(item))
@@ -235,6 +238,7 @@ function Hero({ show, explore, blocked }) {
         <div className="showcase">
           <Viewer
             product={products[target]}
+            direction={direction}
             advance={advance}
             inline
             running={running && ready}
