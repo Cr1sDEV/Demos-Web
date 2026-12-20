@@ -9,34 +9,9 @@ import {
 } from './data/almendraData.js';
 import Stage3D from './components/Stage3D.jsx';
 import SplitText from './components/reactbits/SplitText.jsx';
-import BlurText from './components/reactbits/BlurText.jsx';
-import CountUp from './components/reactbits/CountUp.jsx';
-import Magnet from './components/reactbits/Magnet.jsx';
 import ClickSpark from './components/reactbits/ClickSpark.jsx';
 import SpotlightCard from './components/reactbits/SpotlightCard.jsx';
-import RotatingText from './components/reactbits/RotatingText.jsx';
-import ShinyText from './components/reactbits/ShinyText.jsx';
-import GlareHover from './components/reactbits/GlareHover.jsx';
-import StarBorder from './components/reactbits/StarBorder.jsx';
 import LogoLoop from './components/reactbits/LogoLoop.jsx';
-
-const HERO_MARQUEE_ITEMS = [
-  'San Javier · Miraflores 1380',
-  'Linares · Independencia 699-B',
-  'Precios especiales Cursos',
-  'Juguetes y novedades',
-  'Hogar e iluminación',
-  'Librería y papelería',
-  'Desde 2014 en el Maule',
-  '37.000 seguidores en Facebook',
-];
-
-const HERO_ROTATING_PHRASES = [
-  'jugar en 3D',
-  'renovar tu hogar',
-  'armar tu curso',
-  'ahorrar hoy',
-];
 
 const CATEGORIES = [
   { key: 'all', label: 'Todos' },
@@ -44,6 +19,14 @@ const CATEGORIES = [
   { key: 'hogar', label: 'Hogar e iluminación' },
   { key: 'libreria', label: 'Librería y papelería' },
   { key: 'cursos', label: 'Con precio Cursos', isOffer: true },
+];
+
+const FOOTER_MARQUEE = [
+  'Siempre los mejores precios',
+  'San Javier · Miraflores 1380',
+  'Linares · Independencia 699-B',
+  'Precios especiales Cursos',
+  'Juguetes, librería y hogar',
 ];
 
 function attachLightDismissFallback(dialog) {
@@ -63,7 +46,7 @@ function attachLightDismissFallback(dialog) {
 }
 
 export default function App() {
-  const [activeFeaturedKey, setActiveFeaturedKey] = useState('camion');
+  const [featuredIndex, setFeaturedIndex] = useState(0);
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeBranch, setActiveBranch] = useState('san-javier');
@@ -78,9 +61,17 @@ export default function App() {
 
   const productDialogRef = useRef(null);
   const listDialogRef = useRef(null);
+  const searchInputRef = useRef(null);
   const lastTriggerRef = useRef(null);
   const menuToggleRef = useRef(null);
   const menuCloseRef = useRef(null);
+
+  const activeFeaturedKey = FEATURED_KEYS[featuredIndex] || 'camion';
+  const activeFeatured = FEATURED_3D[activeFeaturedKey] || FEATURED_3D.camion;
+  const activeFeaturedProduct = useMemo(
+    () => PRODUCTS.find((p) => p.id === activeFeatured.id) || PRODUCTS[0],
+    [activeFeatured.id]
+  );
 
   const totalItems = useMemo(() => {
     let sum = 0;
@@ -113,6 +104,11 @@ export default function App() {
     []
   );
 
+  const courseProducts = useMemo(
+    () => PRODUCTS.filter((p) => Boolean(p.coursePrice)),
+    []
+  );
+
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return PRODUCTS.filter((p) => {
@@ -132,15 +128,13 @@ export default function App() {
 
   const branch = BRANCHES[activeBranch] || BRANCHES['san-javier'];
 
-  // Header scroll state
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Live branch status
   useEffect(() => {
     setBranchStatus(getBranchStatus(activeBranch));
     const id = window.setInterval(() => {
@@ -159,7 +153,6 @@ export default function App() {
     };
   }, []);
 
-  // Mobile drawer scroll lock & Escape key
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? 'hidden' : '';
     if (drawerOpen) menuCloseRef.current?.focus();
@@ -175,6 +168,22 @@ export default function App() {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [drawerOpen]);
+
+  const scrollToSection = useCallback((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }, []);
+
+  const focusCatalogSearch = () => {
+    scrollToSection('catalogo');
+    window.setTimeout(() => searchInputRef.current?.focus({ preventScroll: true }), 420);
+  };
+
+  const cycleFeatured = (dir) => {
+    setFeaturedIndex((prev) => (prev + dir + FEATURED_KEYS.length) % FEATURED_KEYS.length);
+  };
 
   const addToList = useCallback((productId) => {
     setListMap((prev) => {
@@ -199,8 +208,7 @@ export default function App() {
   }, []);
 
   const handleHeroAdd = () => {
-    const prodId = FEATURED_3D[activeFeaturedKey]?.id || 'camion-mixer';
-    addToList(prodId);
+    addToList(activeFeatured.id);
     setHeroAdded(true);
     window.setTimeout(() => setHeroAdded(false), 1200);
   };
@@ -261,23 +269,10 @@ export default function App() {
     return `mailto:leandravega@hotmail.com?subject=${subject}&body=${body}`;
   }, [buildListSummaryText]);
 
-  const scrollToSection = useCallback((id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY - 68;
-    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-  }, []);
-
-  const jumpToCourses = () => {
-    setActiveCategory('cursos');
+  const jumpToCategory = (catKey) => {
+    setActiveCategory(catKey);
     scrollToSection('catalogo');
   };
-
-  const activeFeatured = FEATURED_3D[activeFeaturedKey] || FEATURED_3D.camion;
-  const activeFeaturedProduct = useMemo(
-    () => PRODUCTS.find((p) => p.id === activeFeatured.id) || PRODUCTS[0],
-    [activeFeatured.id]
-  );
 
   return (
     <>
@@ -285,35 +280,52 @@ export default function App() {
         Ir al contenido principal
       </a>
 
-      {/* Header */}
+      {/* Header transparente sobre Hero → sólido oscuro al hacer scroll (estilo Essentio) */}
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} id="site-header">
         <div className="container header-inner">
           <a href="#destacados" className="brand" aria-label="Almendra, volver al inicio">
+            <span className="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28">
+                <circle cx="16" cy="16" r="15" fill="#2781EC" />
+                <circle cx="16" cy="16" r="5.5" fill="#FFEA8F" />
+              </svg>
+            </span>
             <span className="brand-wordmark">Almendra</span>
-            <span className="brand-city">San Javier · Linares</span>
           </a>
 
           <nav className="site-nav" aria-label="Navegación principal">
-            <a href="#destacados">Destacados 3D</a>
-            <a href="#catalogo">Catálogo</a>
+            <a href="#destacados" className="is-current">Inicio</a>
+            <a href="#nosotros">Tiendas</a>
             <a href="#cursos">Cursos</a>
-            <a href="#sucursales">Sucursales</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#sucursales">Horarios</a>
           </nav>
 
           <div className="header-actions">
-            <a
-              href="#sucursales"
-              className={`live-status ${branchStatus.open ? 'is-open-now' : 'is-closed-now'}`}
-              id="header-status"
-              aria-live="polite"
+            <button
+              type="button"
+              className="search-circle-btn"
+              aria-label="Buscar producto en el catálogo"
+              onClick={focusCatalogSearch}
             >
-              <span className="live-indicator" aria-hidden="true" />
-              <span className="status-text">{branchStatus.shortText}</span>
-            </a>
+              <svg
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+            </button>
 
             <button
               type="button"
-              className="btn btn-secondary btn-sm"
+              className="btn-cart-pill"
               id="open-list-btn"
               aria-haspopup="dialog"
               onClick={(e) => openListDialog(e.currentTarget)}
@@ -324,7 +336,7 @@ export default function App() {
                 height="16"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.7"
+                strokeWidth="1.9"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -335,14 +347,8 @@ export default function App() {
                 <path d="M6 6L5 3H2" />
               </svg>
               <span>Mi lista</span>
-              <span className="list-count" id="header-list-count">
-                <CountUp
-                  to={totalItems}
-                  from={totalItems}
-                  duration={0.28}
-                  separator=""
-                  startWhenVisible={false}
-                />
+              <span className="cart-badge tabular-num" id="header-list-count">
+                {totalItems}
               </span>
             </button>
 
@@ -362,7 +368,7 @@ export default function App() {
                 height="18"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.7"
+                strokeWidth="1.9"
                 strokeLinecap="round"
                 aria-hidden="true"
               >
@@ -390,7 +396,7 @@ export default function App() {
         />
         <div className="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menú principal">
           <div className="mobile-drawer-top">
-            <span className="brand-wordmark">Almendra</span>
+            <span className="drawer-brand">Almendra</span>
             <button
               ref={menuCloseRef}
               type="button"
@@ -408,7 +414,7 @@ export default function App() {
                 height="18"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.7"
+                strokeWidth="1.9"
                 strokeLinecap="round"
                 aria-hidden="true"
               >
@@ -418,18 +424,11 @@ export default function App() {
           </div>
 
           <nav className="mobile-drawer-links" aria-label="Enlaces móviles">
-            <a href="#destacados" onClick={() => setDrawerOpen(false)}>
-              Productos destacados 3D
-            </a>
-            <a href="#catalogo" onClick={() => setDrawerOpen(false)}>
-              Catálogo completo
-            </a>
-            <a href="#cursos" onClick={() => setDrawerOpen(false)}>
-              Precios para cursos
-            </a>
-            <a href="#sucursales" onClick={() => setDrawerOpen(false)}>
-              Sucursales y horarios
-            </a>
+            <a href="#destacados" onClick={() => setDrawerOpen(false)}>Inicio</a>
+            <a href="#nosotros" onClick={() => setDrawerOpen(false)}>Nuestras tiendas</a>
+            <a href="#cursos" onClick={() => setDrawerOpen(false)}>Precios para cursos</a>
+            <a href="#catalogo" onClick={() => setDrawerOpen(false)}>Catálogo completo</a>
+            <a href="#sucursales" onClick={() => setDrawerOpen(false)}>Sucursales y horarios</a>
           </nav>
 
           <div className="mobile-drawer-footer">
@@ -441,7 +440,7 @@ export default function App() {
             >
               Abrir Facebook de Almendra
             </a>
-            <a href="mailto:leandravega@hotmail.com" className="btn btn-secondary btn-full">
+            <a href="mailto:leandravega@hotmail.com" className="btn btn-dark btn-full">
               Escribir por correo
             </a>
             <p className="drawer-address">San Javier · Linares, Maule</p>
@@ -450,144 +449,285 @@ export default function App() {
       </div>
 
       <main id="contenido-principal">
-        {/* 1. APARTADO DE INICIO: MASTHEAD + VITRINA 3D + DOCK + CINTA */}
+        {/* 1. HERO FULL-BLEED ESTILO ESSENTIO CON 3D LIBRE SOBRE LA ESCENA (SIN PANCARTAS) */}
         <section className="hero" id="destacados">
-          <div className="container">
-            <div className="hero-masthead">
-              <div className="hero-top-row">
-                <span className="hero-eyebrow-pill">
-                  <ShinyText
-                    text="Outlet y bazar · San Javier y Linares"
-                    speed={4}
-                  />
-                </span>
-                <span className="hero-social-proof tabular-num">
-                  Desde 2014 · 37.000 seguidores en Facebook
-                </span>
-              </div>
+          <div className="hero-scrim" aria-hidden="true" />
 
-              <h1 className="hero-title">
-                <SplitText
-                  text="Productos destacados"
-                  className="hero-title-line"
-                  delay={48}
-                  duration={0.36}
-                  splitBy="words"
-                  as="span"
-                />
-                <span className="hero-title-row">
-                  <span>para</span>
-                  <RotatingText
-                    texts={HERO_ROTATING_PHRASES}
-                    interval={2800}
-                    className="hero-rotating-pill"
-                  />
-                </span>
-              </h1>
-
-              <BlurText
-                text="Gira las novedades en 3D, compara precios reales de tienda y arma tu lista antes de pasar."
-                className="hero-subtitle"
-                delay={24}
-                duration={0.32}
-                as="p"
+          <div className="container hero-inner">
+            <div className="hero-copy">
+              <SplitText
+                text="Siempre los mejores precios"
+                className="hero-title"
+                delay={50}
+                duration={0.42}
+                splitBy="words"
+                as="h1"
               />
+
+              <p className="hero-subtitle">
+                Juguetes, librería y hogar en San Javier y Linares. Gira los productos destacados en 3D directamente sobre la escena y arma tu lista antes de visitar la tienda.
+              </p>
+
+              <div className="hero-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary btn-lg"
+                  onClick={() => scrollToSection('catalogo')}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <path d="M3 6h18" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                  <span>Explorar catálogo</span>
+                </button>
+
+                <ClickSpark sparkColor="#FFEA8F" sparkRadius={26} sparkCount={8}>
+                  <button
+                    type="button"
+                    className="btn btn-hero-ghost btn-lg"
+                    id="hero-add-featured"
+                    onClick={handleHeroAdd}
+                  >
+                    {heroAdded ? 'Agregado a tu lista' : 'Agregar destacado'}
+                  </button>
+                </ClickSpark>
+              </div>
             </div>
 
-            <div className="hero-showcase">
-              <Stage3D activeKey={activeFeaturedKey} />
-
-              <aside className="hero-dock" aria-label="Selector de productos destacados 3D">
-                <div className="hero-dock-head">
-                  <span className="hero-dock-title">Elige un destacado</span>
-                  <span className="hero-dock-count tabular-num">01–03</span>
-                </div>
-
-                <div
-                  className="featured-picker"
-                  role="tablist"
-                  aria-label="Seleccionar producto destacado en 3D"
-                  id="featured-picker"
+            {/* Selector minimalista sin caja ni pancarta */}
+            <div className="hero-product-nav" aria-label="Cambiar producto 3D destacado">
+              <div className="hero-arrows">
+                <button
+                  type="button"
+                  className="hero-arrow-btn"
+                  aria-label="Producto 3D anterior"
+                  onClick={() => cycleFeatured(-1)}
                 >
-                  {FEATURED_KEYS.map((key) => {
-                    const f = FEATURED_3D[key];
-                    const active = activeFeaturedKey === key;
-                    return (
-                      <GlareHover key={key} className="featured-glare-wrap">
-                        <button
-                          type="button"
-                          className={`featured-tab${active ? ' is-active' : ''}`}
-                          role="tab"
-                          aria-selected={active}
-                          data-model={key}
-                          onClick={() => setActiveFeaturedKey(key)}
-                        >
-                          <span className="featured-tab-num tabular-num">{f.num}</span>
-                          <span className="featured-tab-copy">
-                            <span className="featured-tab-name">{f.shortName}</span>
-                            <span className="featured-tab-spec">{f.spec}</span>
-                          </span>
-                          <span className="featured-tab-price tabular-num">{f.price}</span>
-                        </button>
-                      </GlareHover>
-                    );
-                  })}
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className="hero-arrow-btn"
+                  aria-label="Siguiente producto 3D"
+                  onClick={() => cycleFeatured(1)}
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+
+              <div className="hero-active-meta">
+                <button
+                  type="button"
+                  className="hero-active-title"
+                  id="hero-view-detail"
+                  onClick={(e) => openProductDialog(activeFeaturedProduct, e.currentTarget)}
+                >
+                  {activeFeatured.shortName}
+                </button>
+                <div className="hero-active-sub tabular-num">
+                  <span className="hero-active-price">{activeFeatured.price}</span>
+                  <span>Arrastra para girar 360°</span>
                 </div>
-
-                <p className="hero-dock-desc" id="stage-model-desc">
-                  {activeFeatured.desc}
-                </p>
-
-                <div className="hero-dock-actions">
-                  <Magnet padding={28} magnetStrength={6} className="hero-magnet-full">
-                    <ClickSpark sparkColor="#1D4ED8" sparkRadius={28} sparkCount={8} className="hero-spark-full">
-                      <StarBorder speed="4.5s" className="hero-star-full">
-                        <button
-                          type="button"
-                          className="btn btn-primary btn-lg btn-full"
-                          id="hero-add-featured"
-                          onClick={handleHeroAdd}
-                        >
-                          {heroAdded ? 'Agregado a tu lista' : 'Agregar a mi lista'}
-                        </button>
-                      </StarBorder>
-                    </ClickSpark>
-                  </Magnet>
-
-                  <div className="hero-secondary-ctas">
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      id="hero-view-detail"
-                      onClick={(e) => openProductDialog(activeFeaturedProduct, e.currentTarget)}
-                    >
-                      Ver ficha
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-ghost btn-sm"
-                      onClick={() => scrollToSection('catalogo')}
-                    >
-                      Explorar catálogo
-                    </button>
-                  </div>
-                </div>
-              </aside>
+              </div>
             </div>
           </div>
 
-          <LogoLoop items={HERO_MARQUEE_ITEMS} speed="34s" className="hero-ribbon" />
+          {/* Objeto 3D real libre sobre el piso de madera (transparente, sin tarjeta ni bordes) */}
+          <Stage3D activeKey={activeFeaturedKey} />
         </section>
 
-        {/* 2. CATÁLOGO CON IMÁGENES REALES */}
-        <section className="section section--surface" id="catalogo">
+        {/* 2. HISTORIA Y HECHOS REALES (RITMO ESSENTIO SOBRE BLANCO) */}
+        <section className="section" id="nosotros">
+          <div className="container">
+            <div className="intro-split">
+              <div>
+                <h2 className="intro-heading">
+                  Dos tiendas en el Maule para encontrar novedades, juguetes y hogar a precios bajos cada semana
+                </h2>
+                <button
+                  type="button"
+                  className="btn btn-dark btn-with-circle"
+                  onClick={() => scrollToSection('sucursales')}
+                >
+                  <span className="btn-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M9 18l6-6-6-6" />
+                    </svg>
+                  </span>
+                  <span>Ver horarios y direcciones</span>
+                </button>
+              </div>
+
+              <div className="intro-branches-summary">
+                <div className="intro-branch-row">
+                  <span className="intro-branch-city">San Javier</span>
+                  <span className="intro-branch-addr">Miraflores 1380 (cerca de BancoEstado)</span>
+                </div>
+                <div className="intro-branch-row">
+                  <span className="intro-branch-city">Linares</span>
+                  <span className="intro-branch-addr">Independencia 699-B (esquina Yumbel)</span>
+                </div>
+                <div className="intro-branch-row">
+                  <span className="intro-branch-city">Estado ahora</span>
+                  <span className={`intro-branch-state ${branchStatus.open ? 'is-open-text' : ''}`}>
+                    {branchStatus.detailText}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="metrics-row">
+              <div className="metric-item">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+                <p className="metric-title">Desde 2014 en el Maule</p>
+                <p className="metric-desc">Más de una década acercando productos de bazar, librería y hogar.</p>
+              </div>
+
+              <div className="metric-item">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <p className="metric-title">37.000 seguidores</p>
+                <p className="metric-desc">Comunidad activa en Facebook donde publican novedades y reposiciones.</p>
+              </div>
+
+              <div className="metric-item">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+                <p className="metric-title">100 % recomendado</p>
+                <p className="metric-desc">Calificación en su página oficial por atención y precios de tienda.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. BENTO ASIMÉTRICO DE COLOR PLANO (FIRMA VISUAL ESSENTIO) */}
+        <section className="section section--tight-top" id="cursos">
+          <div className="container">
+            <div className="bento-grid">
+              {/* Row 1 */}
+              <div className="bento-heading-cell">
+                <p className="section-label">Apoderados y colegios</p>
+                <h2 className="section-title">Precios Cursos</h2>
+                <p className="section-lead">
+                  Tarifa especial en artículos seleccionados para celebraciones, regalos y compras por mayor.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                className="bento-card bento-card--butter"
+                id="filter-courses-cta"
+                onClick={() => jumpToCategory('cursos')}
+              >
+                <span className="bento-icon bento-icon--white" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                    <circle cx="7" cy="7" r="1.5" />
+                  </svg>
+                </span>
+                <span className="bento-card-title">Descuento por curso</span>
+                <span className="bento-card-desc">
+                  Ver los {categoryCounts.cursos} artículos con tarifa especial para cursos.
+                </span>
+              </button>
+
+              <button
+                type="button"
+                className="bento-card bento-card--dark bento-card--wide"
+                onClick={() => jumpToCategory('juguetes')}
+              >
+                <span className="bento-kicker-butter">Novedades semanales</span>
+                <span className="bento-card-title bento-card-title--lg">
+                  Juguetes y regalos listos para retirar en tienda
+                </span>
+                <span className="bento-link-arrow">
+                  <span>Ver juguetes</span>
+                  <span className="bento-arrow-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M9 18l6-6-6-6" />
+                    </svg>
+                  </span>
+                </span>
+              </button>
+
+              {/* Row 2 */}
+              <div className="bento-card bento-card--light bento-card--wide">
+                <div className="bento-list-head">
+                  <span className="bento-card-title">Ejemplos tarifa Cursos</span>
+                  <span className="offer-pill">Descuento real</span>
+                </div>
+                <ul className="bento-courses-list">
+                  {courseProducts.map((p) => (
+                    <li key={p.id}>
+                      <button
+                        type="button"
+                        className="bento-course-row"
+                        onClick={(e) => openProductDialog(p, e.currentTarget)}
+                      >
+                        <img src={p.image} alt={p.name} width="56" height="42" loading="lazy" />
+                        <span className="bento-course-name">{p.name}</span>
+                        <span className="bento-course-prices tabular-num">
+                          <span className="bento-course-old">{formatCLP(p.price)}</span>
+                          <span className="bento-course-new">{formatCLP(p.coursePrice)}</span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                className="bento-card bento-card--blue bento-card--span2"
+                onClick={() => scrollToSection('sucursales')}
+              >
+                <span className="bento-icon bento-icon--white" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <span className="bento-card-title">San Javier y Linares</span>
+                <span className="bento-card-desc bento-card-desc--light">
+                  {branchStatus.detailText}. Toca para ver el mapa y el horario completo de ambas sucursales.
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. CATÁLOGO CON IMÁGENES REALES */}
+        <section className="section" id="catalogo">
           <div className="container">
             <div className="catalog-head">
-              <div className="section-head">
-                <p className="section-kicker">Catálogo en tienda</p>
-                <h2 className="section-title">Fotos reales y precios publicados</h2>
+              <div>
+                <p className="section-label">Catálogo en tienda</p>
+                <h2 className="section-title">Productos publicados</h2>
                 <p className="section-lead">
-                  Filtra por categoría, busca un artículo o revisa los productos con tarifa especial para cursos.
+                  Filtra por categoría, busca por nombre o agrega artículos a tu lista para tienda.
                 </p>
               </div>
 
@@ -596,6 +736,7 @@ export default function App() {
                   Buscar producto
                 </label>
                 <input
+                  ref={searchInputRef}
                   type="search"
                   id="catalog-search"
                   className="text-input"
@@ -624,7 +765,7 @@ export default function App() {
                     aria-pressed={active}
                     onClick={() => setActiveCategory(cat.key)}
                   >
-                    {cat.label}
+                    <span>{cat.label}</span>
                     <span className="tabular-num">{categoryCounts[cat.key]}</span>
                   </button>
                 );
@@ -640,7 +781,7 @@ export default function App() {
                 filteredProducts.map((p) => {
                   const isAdded = Boolean(addedIds[p.id]);
                   return (
-                    <SpotlightCard key={p.id} className="product-card" tilt>
+                    <SpotlightCard key={p.id} className="product-card" tilt={false}>
                       <img
                         src={p.image}
                         alt={p.name}
@@ -670,13 +811,13 @@ export default function App() {
                             )}
                           </div>
                           {p.coursePrice && (
-                            <span className="price-course tabular-num">
+                            <span className="offer-pill tabular-num">
                               Cursos {formatCLP(p.coursePrice)}
                             </span>
                           )}
                         </div>
 
-                        <ClickSpark sparkColor="#1D4ED8" sparkRadius={22} sparkCount={8}>
+                        <ClickSpark sparkColor="#2781EC" sparkRadius={22} sparkCount={8}>
                           <button
                             type="button"
                             className={`btn-add-tile${isAdded ? ' is-added' : ''}`}
@@ -700,107 +841,15 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. DESCUENTOS PARA CURSOS Y TRAYECTORIA */}
-        <section className="section" id="cursos">
-          <div className="container courses-grid">
-            <div>
-              <p className="section-kicker section-kicker--offer">Apoderados y colegios</p>
-              <h2 className="section-title">Precios especiales para cursos</h2>
-              <p className="section-lead">
-                En artículos seleccionados como puzzles, squishies y burbujas, Almendra publica tarifa rebajada para compras de curso completo.
-              </p>
-
-              <div className="stats-row">
-                <div>
-                  <p className="stat-value">
-                    <CountUp to={2014} from={2000} duration={0.7} separator="" />
-                  </p>
-                  <p className="stat-label">En el Maule desde</p>
-                </div>
-                <div>
-                  <p className="stat-value">
-                    <CountUp to={37000} from={30000} duration={0.85} separator="." />
-                  </p>
-                  <p className="stat-label">Seguidores en Facebook</p>
-                </div>
-                <div>
-                  <p className="stat-value">
-                    <CountUp to={2} from={0} duration={0.5} separator="" />
-                  </p>
-                  <p className="stat-label">Sucursales físicas</p>
-                </div>
-              </div>
-
-              <div className="inline-actions">
-                <Magnet padding={30} magnetStrength={5}>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    id="filter-courses-cta"
-                    onClick={jumpToCourses}
-                  >
-                    Ver productos con precio Cursos
-                  </button>
-                </Magnet>
-                <a
-                  href="https://www.facebook.com/AlmendraSanJavier/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary"
-                >
-                  Consultar por Facebook
-                </a>
-              </div>
-            </div>
-
-            <div className="panel courses-board" aria-label="Tarifas publicadas para cursos">
-              <div className="courses-board-head">
-                <span className="courses-board-title">Ejemplos tarifa Cursos</span>
-                <span className="price-course">Descuento real</span>
-              </div>
-              <ul className="courses-board-list">
-                {PRODUCTS.filter((p) => Boolean(p.coursePrice)).map((p) => (
-                  <li key={p.id}>
-                    <button
-                      type="button"
-                      className="courses-board-item"
-                      onClick={(e) => openProductDialog(p, e.currentTarget)}
-                    >
-                      <img
-                        src={p.image}
-                        alt={p.name}
-                        width="64"
-                        height="48"
-                        loading="lazy"
-                      />
-                      <span className="courses-board-copy">
-                        <span className="courses-board-name">{p.name}</span>
-                        <span className="courses-board-cat">{p.categoryLabel}</span>
-                      </span>
-                      <span className="courses-board-prices tabular-num">
-                        <span className="courses-board-old">{formatCLP(p.price)}</span>
-                        <span className="courses-board-new">{formatCLP(p.coursePrice)}</span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <p className="courses-board-foot">
-                100 % recomendado en Facebook · Retiro directo en San Javier y Linares según disponibilidad.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. SUCURSALES Y HORARIOS EN VIVO */}
+        {/* 5. SUCURSALES Y HORARIOS EN VIVO */}
         <section className="section section--surface" id="sucursales">
           <div className="container">
             <div className="branches-top">
-              <div className="section-head">
-                <p className="section-kicker">Dos sucursales en el Maule</p>
-                <h2 className="section-title">Horarios en vivo en hora de Chile</h2>
+              <div>
+                <p className="section-label">Dos sucursales en el Maule</p>
+                <h2 className="section-title">Horarios en vivo</h2>
                 <p className="section-lead">
-                  Cambia entre San Javier y Linares para ver el estado actual de atención, dirección exacta y cómo llegar.
+                  Cambia entre San Javier y Linares para revisar el estado actual en hora de Chile y cómo llegar.
                 </p>
               </div>
 
@@ -832,14 +881,13 @@ export default function App() {
 
             <div className="branch-grid">
               <div className="panel branch-info-panel">
-                <div
-                  className={`branch-status-row ${branchStatus.open ? 'is-open-now' : 'is-closed-now'}`}
+                <p
+                  className={`branch-status-text ${branchStatus.open ? 'is-open-text' : 'is-closed-text'}`}
                   id="branch-live-banner"
                   aria-live="polite"
                 >
-                  <span className="live-indicator" aria-hidden="true" />
                   <span id="branch-live-text">{branchStatus.detailText}</span>
-                </div>
+                </p>
 
                 <dl className="info-dl">
                   <div>
@@ -886,7 +934,7 @@ export default function App() {
                   </tbody>
                 </table>
 
-                <div className="inline-actions branch-actions">
+                <div className="inline-actions">
                   <a
                     id="branch-maps-cta"
                     href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(branch.mapQuery)}`}
@@ -896,7 +944,7 @@ export default function App() {
                   >
                     Cómo llegar
                   </a>
-                  <a href="mailto:leandravega@hotmail.com" className="btn btn-secondary">
+                  <a href="mailto:leandravega@hotmail.com" className="btn btn-dark">
                     Escribir correo
                   </a>
                 </div>
@@ -915,41 +963,83 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* 6. PRE-FOOTER CÁLIDO ESTILO ESSENTIO */}
+        <section className="prefooter">
+          <div className="prefooter-scrim" aria-hidden="true" />
+          <div className="container prefooter-inner">
+            <h2 className="prefooter-title">
+              Arma tu lista antes de visitar{' '}
+              <span className="prefooter-accent">nuestras tiendas</span>.
+            </h2>
+            <p className="prefooter-sub">
+              Reúne juguetes, librería y hogar en un solo lugar, revisa si tu sucursal está abierta ahora y copia tu pedido en segundos.
+            </p>
+            <button
+              type="button"
+              className="btn btn-primary btn-lg"
+              onClick={(e) => openListDialog(e.currentTarget)}
+            >
+              <span>Abrir mi lista ({totalItems})</span>
+            </button>
+          </div>
+        </section>
       </main>
 
-      {/* Footer */}
+      {/* Footer oscuro redondeado + marquesina estilo Essentio */}
       <footer className="site-footer">
-        <div className="container">
-          <p className="proposal-note">
-            Propuesta de catálogo web con dominio propio (almendramaule.cl) y vitrina 3D Meshy. Muestra por @Cr1sDEV
-          </p>
+        <LogoLoop items={FOOTER_MARQUEE} speed="36s" className="footer-marquee" />
+
+        <div className="container footer-body">
+          <div className="footer-top-row">
+            <p className="footer-cta-copy">
+              Propuesta de catálogo web propio para Almendra con vitrina 3D interactiva.
+            </p>
+            <a
+              href="https://www.facebook.com/AlmendraSanJavier/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+            >
+              Seguir en Facebook
+            </a>
+          </div>
+
+          <div className="footer-divider" />
 
           <div className="footer-grid">
             <div>
-              <p className="footer-brand">Almendra · San Javier y Linares</p>
-              <p>Miraflores 1380, San Javier · Independencia 699-B, Linares</p>
+              <div className="footer-brand-row">
+                <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+                  <circle cx="16" cy="16" r="15" fill="#2781EC" />
+                  <circle cx="16" cy="16" r="5.5" fill="#FFEA8F" />
+                </svg>
+                <span className="footer-brand">Almendra</span>
+              </div>
               <p className="footer-disclaimer">
                 Precios, fotos y horarios tomados de publicaciones públicas de Almendra con fines de demostración.
               </p>
             </div>
 
             <nav className="footer-nav" aria-label="Navegación pie de página">
-              <a href="#destacados">Destacados 3D</a>
-              <a href="#catalogo">Catálogo</a>
+              <a href="#destacados">Inicio</a>
+              <a href="#nosotros">Tiendas</a>
               <a href="#cursos">Cursos</a>
-              <a href="#sucursales">Sucursales</a>
+              <a href="#catalogo">Catálogo</a>
+              <a href="#sucursales">Horarios</a>
+              <a href="../">Más demos</a>
             </nav>
 
-            <div className="footer-credits">
-              <p>
+            <div className="footer-contact">
+              <p>Miraflores 1380, San Javier</p>
+              <p>Independencia 699-B, Linares</p>
+              <p><a href="mailto:leandravega@hotmail.com">leandravega@hotmail.com</a></p>
+              <p className="footer-credit">
                 Diseño y desarrollo:{' '}
                 <a href="https://cr1sdev.github.io/" target="_blank" rel="noopener noreferrer">
                   Cristóbal Soto (@Cr1sDEV)
                 </a>
               </p>
-              <a href="../" className="footer-back">
-                Ver más demos
-              </a>
             </div>
           </div>
         </div>
@@ -974,16 +1064,7 @@ export default function App() {
               aria-label="Cerrar detalle"
               onClick={() => productDialogRef.current?.close()}
             >
-              <svg
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
             </button>
@@ -998,11 +1079,11 @@ export default function App() {
                   width="640"
                   height="480"
                 />
-                <div className="dialog-info">
+                <div>
                   <p className="dialog-cat">{selectedProduct.categoryLabel}</p>
                   <p className="dialog-price tabular-num">{formatCLP(selectedProduct.price)}</p>
                   {selectedProduct.coursePrice && (
-                    <p className="dialog-course-price tabular-num">
+                    <p className="offer-pill tabular-num dialog-offer">
                       Precio Cursos: {formatCLP(selectedProduct.coursePrice)}
                     </p>
                   )}
@@ -1025,7 +1106,7 @@ export default function App() {
                   href="https://www.facebook.com/AlmendraSanJavier/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-secondary"
+                  className="btn btn-dark"
                 >
                   Consultar en Facebook
                 </a>
@@ -1054,16 +1135,7 @@ export default function App() {
               aria-label="Cerrar mi lista"
               onClick={() => listDialogRef.current?.close()}
             >
-              <svg
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
             </button>
@@ -1107,15 +1179,8 @@ export default function App() {
 
             <div className="list-total-row">
               <span>Total estimado</span>
-              <span className="list-total-amount" id="list-total-amount">
-                <CountUp
-                  to={listEntries.total}
-                  from={listEntries.total}
-                  duration={0.35}
-                  prefix="$"
-                  separator="."
-                  startWhenVisible={false}
-                />
+              <span className="list-total-amount tabular-num" id="list-total-amount">
+                {formatCLP(listEntries.total)}
               </span>
             </div>
 
@@ -1133,12 +1198,12 @@ export default function App() {
             >
               {copyLabel}
             </button>
-            <a href={mailtoHref} className="btn btn-secondary" id="email-list-btn">
+            <a href={mailtoHref} className="btn btn-dark" id="email-list-btn">
               Enviar por correo
             </a>
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-ghost-dark"
               id="clear-list-btn"
               onClick={clearList}
             >
@@ -1152,20 +1217,20 @@ export default function App() {
       <div className="mobile-bottom-bar" role="region" aria-label="Acciones rápidas">
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn-cart-pill btn-cart-pill--flex"
           id="mobile-open-list"
           onClick={(e) => openListDialog(e.currentTarget)}
         >
           <span>Mi lista</span>
-          <span className="list-count list-count--inv tabular-num">{totalItems}</span>
+          <span className="cart-badge tabular-num">{totalItems}</span>
         </button>
         <a
           href="https://www.facebook.com/AlmendraSanJavier/"
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn-secondary"
+          className="btn btn-dark"
         >
-          Ir a Facebook
+          Facebook
         </a>
       </div>
     </>

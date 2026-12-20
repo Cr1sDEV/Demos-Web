@@ -4,12 +4,13 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { FEATURED_3D } from '../data/almendraData.js';
-import DotGrid from './reactbits/DotGrid.jsx';
-import CountUp from './reactbits/CountUp.jsx';
 
-export default function Stage3D({ activeKey }) {
+/**
+ * Frameless 3D scene resting directly on the full-bleed hero floor photograph.
+ * No card border, no banner chrome, no overlapping stale meshes during swaps.
+ */
+export default function Stage3D({ activeKey, onStatusChange }) {
   const wrapRef = useRef(null);
-  const viewportRef = useRef(null);
   const canvasRef = useRef(null);
   const sceneRef = useRef(null);
   const cameraRef = useRef(null);
@@ -18,28 +19,33 @@ export default function Stage3D({ activeKey }) {
   const cacheRef = useRef(new Map());
   const loaderRef = useRef(null);
   const activeKeyRef = useRef(activeKey);
-  const autoSpinRef = useRef(true);
 
   const [has3d, setHas3d] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [webglFailed, setWebglFailed] = useState(false);
-  const [autoSpin, setAutoSpin] = useState(true);
-  const [statusText, setStatusText] = useState('Cargando modelo 3D…');
-  const [statusHidden, setStatusHidden] = useState(false);
-
-  const [isTouchHint, setIsTouchHint] = useState(false);
 
   const item = FEATURED_3D[activeKey] || FEATURED_3D.camion;
   activeKeyRef.current = activeKey;
-  autoSpinRef.current = autoSpin;
 
-  const resetCamera = useCallback(() => {
+  const notify = useCallback(
+    (state) => {
+      if (onStatusChange) onStatusChange(state);
+    },
+    [onStatusChange]
+  );
+
+  const applyCameraFraming = useCallback(() => {
     const cam = cameraRef.current;
     const ctrl = controlsRef.current;
     if (!cam || !ctrl) return;
-    const isNarrow = cam.aspect < 1.38;
-    const dist = isNarrow ? 5.2 : 4.25;
-    cam.position.set(0, isNarrow ? 1.6 : 1.38, dist);
-    ctrl.target.set(0, 0.58, 0);
+    const isNarrow = cam.aspect < 1.25;
+    if (isNarrow) {
+      cam.position.set(0, 1.35, 5.4);
+      ctrl.target.set(0, 0.55, 0);
+    } else {
+      cam.position.set(0.35, 1.32, 4.35);
+      ctrl.target.set(0.0, 0.52, 0);
+    }
     ctrl.update();
   }, []);
 
@@ -51,19 +57,17 @@ export default function Stage3D({ activeKey }) {
       activeRootRef.current = holder;
       scene.add(holder);
       setHas3d(true);
-      setStatusText('Modelo 3D listo');
-      setStatusHidden(true);
-      resetCamera();
+      setLoading(false);
+      notify('ready');
+      applyCameraFraming();
     },
-    [resetCamera]
+    [applyCameraFraming, notify]
   );
 
-  // Initialize Three.js renderer once
   useEffect(() => {
     const wrap = wrapRef.current;
-    const viewport = viewportRef.current;
     const canvas = canvasRef.current;
-    if (!wrap || !viewport || !canvas) return undefined;
+    if (!wrap || !canvas) return undefined;
 
     let renderer;
     try {
@@ -75,29 +79,24 @@ export default function Stage3D({ activeKey }) {
       });
     } catch {
       setWebglFailed(true);
-      setStatusText('Vista fotográfica');
-      setStatusHidden(true);
+      setLoading(false);
+      notify('fallback');
       return undefined;
     }
 
     if (!renderer.getContext()) {
       setWebglFailed(true);
-      setStatusText('Vista fotográfica');
-      setStatusHidden(true);
+      setLoading(false);
+      notify('fallback');
       return undefined;
     }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
-      setAutoSpin(false);
-      autoSpinRef.current = false;
-    }
-    setIsTouchHint(window.matchMedia('(pointer: coarse)').matches);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.12;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -109,26 +108,27 @@ export default function Stage3D({ activeKey }) {
     scene.environment = envTarget.texture;
     pmrem.dispose();
 
-    const camera = new THREE.PerspectiveCamera(34, 16 / 10, 0.1, 40);
-    camera.position.set(0, 1.38, 4.25);
+    const camera = new THREE.PerspectiveCamera(34, 4 / 3, 0.1, 40);
     cameraRef.current = camera;
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
-    keyLight.position.set(3.2, 5.2, 3.8);
+    // Warm window lighting matching the sunlit hardwood room backdrop
+    const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.85);
+    keyLight.position.set(3.4, 5.2, 3.6);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.radius = 4;
+    keyLight.shadow.radius = 5;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xeef4ff, 0.95);
-    rimLight.position.set(-3.4, 2.8, -3.2);
+    const rimLight = new THREE.DirectionalLight(0xfff0d8, 0.9);
+    rimLight.position.set(-3.2, 2.8, -2.8);
     scene.add(rimLight);
 
-    const fillLight = new THREE.HemisphereLight(0xffffff, 0xeaeae6, 1.35);
+    const fillLight = new THREE.HemisphereLight(0xfffaf0, 0xb88b5a, 1.25);
     scene.add(fillLight);
 
-    const floorGeo = new THREE.CircleGeometry(3.8, 48);
-    const floorMat = new THREE.ShadowMaterial({ opacity: 0.16 });
+    // Transparent floor receiving natural shadow onto the oak planks below
+    const floorGeo = new THREE.CircleGeometry(4.4, 48);
+    const floorMat = new THREE.ShadowMaterial({ opacity: 0.3 });
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.002;
@@ -137,33 +137,26 @@ export default function Stage3D({ activeKey }) {
 
     const controls = new OrbitControls(camera, canvas);
     controls.enablePan = false;
+    controls.enableZoom = false;
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
-    controls.minDistance = 2.6;
-    controls.maxDistance = 7.2;
-    controls.maxPolarAngle = Math.PI / 2 - 0.04;
-    controls.target.set(0, 0.58, 0);
-    controls.update();
+    controls.minPolarAngle = Math.PI / 4;
+    controls.maxPolarAngle = Math.PI / 2 - 0.05;
     controlsRef.current = controls;
 
     loaderRef.current = new GLTFLoader();
 
     const resize = () => {
-      const w = viewport.clientWidth || 640;
-      const h = viewport.clientHeight || 410;
+      const w = wrap.clientWidth || 560;
+      const h = wrap.clientHeight || 420;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      const isNarrow = camera.aspect < 1.38;
-      if (isNarrow && camera.position.length() < 4.9) {
-        camera.position.set(0, 1.6, 5.2);
-        controls.target.set(0, 0.58, 0);
-        controls.update();
-      }
+      applyCameraFraming();
     };
     resize();
     const ro = new ResizeObserver(resize);
-    ro.observe(viewport);
+    ro.observe(wrap);
 
     let rafId = 0;
     let isRendered = true;
@@ -171,8 +164,8 @@ export default function Stage3D({ activeKey }) {
     const render = () => {
       rafId = 0;
       if (!isRendered || document.hidden) return;
-      if (activeRootRef.current && autoSpinRef.current && !reducedMotion) {
-        activeRootRef.current.rotation.y += 0.0032;
+      if (activeRootRef.current && !reducedMotion) {
+        activeRootRef.current.rotation.y += 0.003;
       }
       controls.update();
       renderer.render(scene, camera);
@@ -237,9 +230,9 @@ export default function Stage3D({ activeKey }) {
       loaderRef.current = null;
       cacheRef.current.clear();
     };
-  }, []);
+  }, [applyCameraFraming, notify]);
 
-  // Load or swap GLB immediately clearing previous mesh to prevent overlap
+  // Swap GLB immediately clearing previous mesh to prevent overlap
   useEffect(() => {
     const loader = loaderRef.current;
     const scene = sceneRef.current;
@@ -256,8 +249,8 @@ export default function Stage3D({ activeKey }) {
       activeRootRef.current = null;
     }
     setHas3d(false);
-    setStatusText('Cargando modelo 3D…');
-    setStatusHidden(false);
+    setLoading(true);
+    notify('loading');
 
     let cancelled = false;
     loader.load(
@@ -295,9 +288,9 @@ export default function Stage3D({ activeKey }) {
         if (cancelled) return;
         if (activeKeyRef.current === activeKey) {
           setHas3d(false);
+          setLoading(false);
           setWebglFailed(true);
-          setStatusText('Vista fotográfica');
-          setStatusHidden(true);
+          notify('fallback');
         }
       }
     );
@@ -305,98 +298,37 @@ export default function Stage3D({ activeKey }) {
     return () => {
       cancelled = true;
     };
-  }, [activeKey, mountModel]);
+  }, [activeKey, mountModel, notify]);
 
   return (
-    <div className="stage-3d-wrap" id="stage-3d-wrap" ref={wrapRef}>
-      <div
-        className={`stage-3d-viewport${has3d ? ' has-3d' : ''}`}
-        ref={viewportRef}
-      >
-        <DotGrid
-          gap={24}
-          dotSize={2.2}
-          dotColor="#D4D4CE"
-          activeColor="#1D4ED8"
-          proximity={115}
-          className="stage-dot-grid"
+    <div
+      className={`hero-3d-stage${has3d ? ' has-3d' : ''}`}
+      id="stage-3d-wrap"
+      ref={wrapRef}
+    >
+      <canvas
+        ref={canvasRef}
+        id="almendra-3d-canvas"
+        aria-label={`Modelo 3D interactivo de ${item.title}. Arrastra para girar.`}
+        style={{ opacity: has3d ? 1 : 0 }}
+      />
+
+      {loading && !webglFailed && (
+        <span className="hero-3d-loading" id="stage-load-status" aria-live="polite">
+          Cargando producto 3D…
+        </span>
+      )}
+
+      {webglFailed && (
+        <img
+          id="stage-fallback-img"
+          className="hero-3d-fallback"
+          src={item.fallbackImg}
+          alt={item.title}
+          width="640"
+          height="480"
         />
-
-        <span className="stage-studio-glow" aria-hidden="true" />
-
-        <div className="stage-hud-top">
-          <div className="stage-hud-meta">
-            <span className="stage-index-pill tabular-num">{item.num} / 03</span>
-            <span className="stage-hud-label">Modelo 3D real</span>
-          </div>
-          <div className="stage-hud-controls">
-            <button
-              type="button"
-              className="btn-hud"
-              id="toggle-3d-spin"
-              aria-pressed={!autoSpin}
-              onClick={() => setAutoSpin((prev) => !prev)}
-            >
-              {autoSpin ? 'Pausar giro' : 'Reanudar giro'}
-            </button>
-            <button
-              type="button"
-              className="btn-hud"
-              id="reset-3d-view"
-              onClick={resetCamera}
-            >
-              Centrar vista
-            </button>
-          </div>
-        </div>
-
-        <canvas
-          ref={canvasRef}
-          id="almendra-3d-canvas"
-          aria-label={`Vista 3D interactiva de ${item.title}`}
-          style={{ opacity: has3d ? 1 : 0, transition: 'opacity 180ms cubic-bezier(0, 0, 0.2, 1)' }}
-        />
-
-        {webglFailed && (
-          <img
-            id="stage-fallback-img"
-            className="stage-fallback-img"
-            src={item.fallbackImg}
-            alt={item.title}
-            width="640"
-            height="480"
-            fetchPriority="high"
-          />
-        )}
-
-        <div className="stage-hud-bottom">
-          <span
-            className={`stage-status${statusHidden ? '' : ' is-loading'}`}
-            id="stage-load-status"
-            aria-live="polite"
-          >
-            {statusHidden
-              ? isTouchHint
-                ? 'Arrastra 360° · Pellizca para acercar'
-                : 'Arrastra 360° · Rueda para acercar'
-              : statusText}
-          </span>
-
-          <div className="stage-price-pill" id="stage-model-price">
-            <span className="stage-price-name" id="stage-model-title">{item.shortName}</span>
-            <span className="stage-price-value">
-              <CountUp
-                to={item.priceNum}
-                from={item.priceNum}
-                duration={0.42}
-                prefix="$"
-                separator="."
-                startWhenVisible={false}
-              />
-            </span>
-          </div>
-        </div>
-      </div>
+      )}
     </div>
   );
 }
