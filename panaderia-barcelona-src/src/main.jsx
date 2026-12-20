@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowDown,
@@ -490,7 +490,7 @@ function Bag({ bag, change, close }) {
 
 function Modal({ view, close, children }) {
   const ref = useRef(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current
     dialog.showModal()
     return () => dialog.close()
