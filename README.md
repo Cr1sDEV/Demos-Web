@@ -13,6 +13,7 @@ Catálogo público de sitios de muestra para comercios y empresas de la Región 
 - **Espacio Alma Curicó:** https://cr1sdev.github.io/Demos-Web/espacio-alma-curico/
 - **Clínica Veterinaria Tolwaka (Curicó):** https://cr1sdev.github.io/Demos-Web/veterinaria-tolwaka/
 - **Almendra (San Javier y Linares):** https://cr1sdev.github.io/Demos-Web/almendra-san-javier/
+- **SURCO · Parka Austro 04 (Valdivia):** https://cr1sdev.github.io/Demos-Web/surco-valdivia/
 - **Portafolio principal:** https://cr1sdev.github.io/
 
 ---
@@ -68,13 +69,17 @@ Demos-Web/
 │   └── assets/
 │       ├── hero-scene.webp     # Fotografía editorial del Hero
 │       └── hub-cover.webp      # Portada para el catálogo de muestras
-└── almendra-san-javier/
-    ├── index.html
-    ├── styles.css
-    ├── scene3d.js              # Vitrina 3D Meshy (camión mixer, tren spray y olla a presión)
-    ├── app.js                  # Catálogo con fotos reales, filtros Cursos, lista y horarios en vivo
-    ├── models/                 # Modelos .glb PBR optimizados (Meshy)
-    └── assets/                 # Fotos reales recortadas del catálogo (.webp) y portada
+├── almendra-san-javier/
+│   ├── index.html
+│   ├── styles.css
+│   ├── scene3d.js              # Vitrina 3D Meshy (camión mixer, tren spray y olla a presión)
+│   ├── app.js                  # Catálogo con fotos reales, filtros Cursos, lista y horarios en vivo
+│   ├── models/                 # Modelos .glb PBR optimizados (Meshy)
+│   └── assets/                 # Fotos reales recortadas del catálogo (.webp) y portada
+└── surco-valdivia/
+    ├── index.html              # Tienda 3D autocontenida (WebGL2 PBR, despiece 3L, pines, DWR y bolsa)
+    └── assets/
+        └── hub-cover.webp      # Portada 4:3 renderizada del visor 3D
 ```
 
 ---

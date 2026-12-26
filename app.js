@@ -103,6 +103,19 @@ export const DEMOS = [
       'Outlet y bazar con dos sucursales en el Maule: vitrina 3D interactiva con modelos Meshy (camión mixer RC, tren spray y olla a presión), catálogo con fotos y precios reales, tarifas Cursos y horarios en vivo.',
     highlights: 'Vitrina 3D Meshy · Catálogo real · Horarios en vivo',
   },
+  {
+    id: 'surco-valdivia',
+    title: 'SURCO · Parka Austro 04',
+    city: 'Valdivia, Los Ríos',
+    category: 'Comercio',
+    status: 'Disponible',
+    path: './surco-valdivia/?v=20261226-1',
+    image: './surco-valdivia/assets/hub-cover.webp',
+    alt: 'Parka técnica impermeable de 3 capas Austro 04 en visor 3D interactivo de SURCO Taller Valdivia',
+    summary:
+      'Tienda 3D interactiva para parka impermeable de 3 capas (20.000 mm): recorrido guiado en 4 pasos, despiece de membrana, 4 colores de lote, comparador DWR, calculadora de talla y bolsa descargable.',
+    highlights: 'Visor 3D PBR · Despiece 3L y pines · Calculadora de talla y bolsa',
+  },
 ];
 
 let currentCategory = 'all';
