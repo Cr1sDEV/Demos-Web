@@ -77,9 +77,14 @@ Demos-Web/
 │   ├── models/                 # Modelos .glb PBR optimizados (Meshy)
 │   └── assets/                 # Fotos reales recortadas del catálogo (.webp) y portada
 └── surco-valdivia/
-    ├── index.html              # Tienda 3D autocontenida (WebGL2 PBR, despiece 3L, pines, DWR y bolsa)
+    ├── index.html              # Flagship editorial + estudio 3D oscuro (caliza mineral, obsidiana y bermellón)
+    ├── styles.css              # Dirección de arte sobre craft.css y motion.css (inversión claro/oscuro)
+    ├── app.mjs                 # Orquestación con ui-kit.mjs y step-scene.mjs (3DWEB)
+    ├── parka-gl.mjs            # Motor WebGL 1 + WebGL 2 PBR batcheado (22 draw calls, despiece 3L y pines)
     └── assets/
-        └── hub-cover.webp      # Portada 4:3 renderizada del visor 3D
+        ├── 3dweb/              # Módulos craft.css, motion.css, step-scene.mjs y ui-kit.mjs
+        ├── *.webp              # Fotografía editorial de campo, macros DWR/cinta 18 mm y portada 4:3
+        └── hub-cover.webp      # Portada editorial 4:3 para el catálogo de Demos Web
 ```
 
 ---

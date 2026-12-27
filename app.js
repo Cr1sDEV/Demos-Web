@@ -109,12 +109,12 @@ export const DEMOS = [
     city: 'Valdivia, Los Ríos',
     category: 'Comercio',
     status: 'Disponible',
-    path: './surco-valdivia/?v=20261226-2',
-    image: './surco-valdivia/assets/hub-cover.webp',
-    alt: 'Parka técnica impermeable de 3 capas Austro 04 en visor 3D interactivo de SURCO Taller Valdivia',
+    path: './surco-valdivia/?v=20261227-1',
+    image: './surco-valdivia/assets/hub-cover.webp?v=20261227-1',
+    alt: 'Fotografía editorial de la Parka Austro 04 Obsidiana Carbón bajo lluvia en Valdivia',
     summary:
-      'Tienda 3D interactiva para parka impermeable de 3 capas (20.000 mm): recorrido guiado en 4 pasos, despiece de membrana, 4 colores de lote, comparador DWR, calculadora de talla y bolsa descargable.',
-    highlights: 'Visor 3D PBR · Despiece 3L y pines · Calculadora de talla y bolsa',
+      'Flagship editorial y estudio 3D en cuarto oscuro para parka impermeable 3L (20.000 mm): fotografía de campo, despiece PBR en 4 pasos, comparador macro DWR vs. cinta 18 mm, lookbook interactivo y pase de taller.',
+    highlights: 'Estudio 3D PBR · Fotografía macro y lookbook · Calculadora y bolsa',
   },
 ];
 
