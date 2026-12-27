@@ -109,7 +109,7 @@ export const DEMOS = [
     city: 'Valdivia, Los Ríos',
     category: 'Comercio',
     status: 'Disponible',
-    path: './surco-valdivia/?v=20261226-1',
+    path: './surco-valdivia/?v=20261226-2',
     image: './surco-valdivia/assets/hub-cover.webp',
     alt: 'Parka técnica impermeable de 3 capas Austro 04 en visor 3D interactivo de SURCO Taller Valdivia',
     summary:

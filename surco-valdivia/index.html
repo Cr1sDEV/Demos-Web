@@ -7,7 +7,7 @@
   <title>AUSTRO 04 · Parka Impermeable 3L — SURCO Taller Valdivia</title>
   <meta name="description" content="Parka técnica impermeable de 3 capas (20.000 mm) confeccionada en lotes numerados de 60 unidades en Valdivia. Visor 3D interactivo, anatomía por pasos y reparación vitalicia." />
   <meta property="og:title" content="AUSTRO 04 · Parka Impermeable 3L — SURCO Taller Valdivia" />
-  <meta property="og:description" content="Tienda 3D interactiva con visor PBR, recorrido en 4 pasos, despiece 3L, comparador DWR, calculadora de talla y bolsa local descargable." />
+  <meta property="og:description" content="Tienda 3D interactiva con visor PBR optimizado, recorrido en 4 pasos, despiece 3L, comparador DWR, calculadora de talla y bolsa local descargable." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_CL" />
   <meta property="og:image" content="./assets/hub-cover.webp" />
@@ -88,15 +88,8 @@
       font-kerning: normal;
       margin: 0;
     }
-    [data-craft-prose] {
-      max-width: var(--craft-measure, 64ch);
-      text-wrap: pretty;
-      line-height: 1.6;
-    }
-    [data-craft-num] {
-      font-family: var(--craft-font-mono);
-      font-variant-numeric: tabular-nums lining-nums;
-    }
+    [data-craft-prose] { max-width: var(--craft-measure, 64ch); text-wrap: pretty; line-height: 1.6; }
+    [data-craft-num] { font-family: var(--craft-font-mono); font-variant-numeric: tabular-nums lining-nums; }
     [data-craft-kicker] {
       display: inline-block;
       font-family: var(--craft-font-mono);
@@ -106,22 +99,15 @@
       text-transform: uppercase;
       color: var(--craft-muted);
     }
-    [data-craft-band] {
-      padding-block: clamp(3.25rem, 7vw, 6rem);
-      border-top: 1px solid var(--craft-hairline);
-    }
+    [data-craft-band] { padding-block: clamp(3.25rem, 7vw, 6rem); border-top: 1px solid var(--craft-hairline); }
     [data-craft-split] {
       display: grid;
       grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
       gap: clamp(1.5rem, 4vw, 3.5rem);
       align-items: start;
     }
-    [data-craft-split="reverse"] {
-      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-    }
-    [data-craft-split] > *,
-    [data-craft-index] > li > *,
-    [data-craft-spec-list] > li > * { min-width: 0; }
+    [data-craft-split="reverse"] { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); }
+    [data-craft-split] > *, [data-craft-index] > li > *, [data-craft-spec-list] > li > * { min-width: 0; }
 
     [data-craft-overlay] {
       box-sizing: border-box;
@@ -132,20 +118,10 @@
       color: var(--craft-ink);
       box-shadow: var(--craft-shadow-ring);
     }
-    dialog[data-craft-overlay="drawer"][open] {
-      animation: craft-drawer-in 260ms var(--craft-ease-drawer) both;
-    }
-    @keyframes craft-drawer-in {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    dialog[data-craft-overlay="drawer"][open] { animation: craft-drawer-in 260ms var(--craft-ease-drawer) both; }
+    @keyframes craft-drawer-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
-    [data-craft-spec-list] {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-top: 1px solid var(--craft-hairline-strong);
-    }
+    [data-craft-spec-list] { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--craft-hairline-strong); }
     [data-craft-spec-list] > li {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -179,11 +155,7 @@
       padding-top: 0.25rem;
     }
     [data-craft-field] { display: grid; gap: 0.4rem; min-width: 0; }
-    [data-craft-field] > label {
-      font-size: max(0.875rem, 14px);
-      font-weight: 600;
-      color: var(--craft-ink);
-    }
+    [data-craft-field] > label { font-size: max(0.875rem, 14px); font-weight: 600; color: var(--craft-ink); }
     [data-craft-field] :is(
       input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="hidden"]),
       select, textarea
@@ -203,36 +175,12 @@
       touch-action: manipulation;
       transition: border-color 160ms var(--craft-ease-out), box-shadow 160ms var(--craft-ease-out);
     }
-    [data-craft-field] :is(input, select, textarea):focus-visible {
-      outline: 3px solid var(--craft-accent);
-      outline-offset: 2px;
-      border-color: var(--craft-accent);
-    }
-    [data-craft-field] [data-craft-help] {
-      min-height: 1.4em;
-      min-height: 1lh;
-      font-size: max(0.8125rem, 13px);
-      color: var(--craft-muted);
-    }
+    [data-craft-field] :is(input, select, textarea):focus-visible { outline: 3px solid var(--craft-accent); outline-offset: 2px; border-color: var(--craft-accent); }
+    [data-craft-field] [data-craft-help] { min-height: 1.4em; min-height: 1lh; font-size: max(0.8125rem, 13px); color: var(--craft-muted); }
     [data-craft-table-wrap] { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    [data-craft-table] {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: max(0.9rem, 14px);
-      font-variant-numeric: tabular-nums lining-nums;
-    }
-    [data-craft-table] :is(th, td) {
-      padding: 0.75rem 0.9rem;
-      text-align: start;
-      border-bottom: 1px solid var(--craft-hairline);
-      vertical-align: baseline;
-    }
-    [data-craft-table] thead th {
-      font-weight: 600;
-      color: var(--craft-muted);
-      white-space: nowrap;
-      border-bottom: 1px solid var(--craft-hairline-strong);
-    }
+    [data-craft-table] { width: 100%; border-collapse: collapse; font-size: max(0.9rem, 14px); font-variant-numeric: tabular-nums lining-nums; }
+    [data-craft-table] :is(th, td) { padding: 0.75rem 0.9rem; text-align: start; border-bottom: 1px solid var(--craft-hairline); vertical-align: baseline; }
+    [data-craft-table] thead th { font-weight: 600; color: var(--craft-muted); white-space: nowrap; border-bottom: 1px solid var(--craft-hairline-strong); }
     [data-craft-table] :is(th, td)[data-craft-num] { text-align: end; }
 
     [data-craft-button] {
@@ -256,15 +204,8 @@
       -webkit-tap-highlight-color: transparent;
       transition: background-color 160ms var(--craft-ease-out), border-color 160ms var(--craft-ease-out), transform 110ms var(--craft-ease-out);
     }
-    [data-craft-button="primary"] {
-      background: var(--craft-accent);
-      border-color: var(--craft-accent);
-      color: var(--craft-accent-ink);
-    }
-    [data-craft-button]:focus-visible {
-      outline: 3px solid var(--craft-accent);
-      outline-offset: 3px;
-    }
+    [data-craft-button="primary"] { background: var(--craft-accent); border-color: var(--craft-accent); color: var(--craft-accent-ink); }
+    [data-craft-button]:focus-visible { outline: 3px solid var(--craft-accent); outline-offset: 3px; }
     @media (hover: hover) and (pointer: fine) {
       [data-craft-button]:not([data-craft-button="primary"], :disabled):hover { border-color: var(--craft-ink); }
       [data-craft-button="primary"]:not(:disabled):hover { filter: brightness(1.06); }
@@ -284,9 +225,7 @@
     }
     [data-fx]:focus-visible { outline: 3px solid var(--craft-accent); outline-offset: 4px; }
     [data-fx]:is(:focus-visible, :active, [aria-current="true"], [aria-current="step"], [aria-pressed="true"]) { --fx-active: 1; }
-    @media (hover: hover) and (pointer: fine) {
-      [data-fx]:not(:disabled):hover { --fx-active: 1; }
-    }
+    @media (hover: hover) and (pointer: fine) { [data-fx]:not(:disabled):hover { --fx-active: 1; } }
     [data-fx="fill"], [data-fx="line"] { position: relative; isolation: isolate; }
     [data-fx="fill"] { overflow: hidden; }
     [data-fx="fill"]::before, [data-fx="line"]::after {
@@ -340,12 +279,7 @@
       --hdr-ink: var(--hdr-dark-ink);
       --hdr-border: var(--hdr-dark-border);
     }
-    [data-before-after] {
-      position: relative;
-      overflow: hidden;
-      touch-action: pan-y;
-      user-select: none;
-    }
+    [data-before-after] { position: relative; overflow: hidden; touch-action: pan-y; user-select: none; }
     [data-ba-after] {
       position: absolute;
       inset: 0;
@@ -395,11 +329,7 @@
       z-index: 55;
       transition: transform 280ms cubic-bezier(.2, .75, .25, 1), opacity 220ms ease;
     }
-    [data-sticky-dock][data-dock-hidden="true"] {
-      opacity: 0;
-      transform: translateY(120%);
-      pointer-events: none;
-    }
+    [data-sticky-dock][data-dock-hidden="true"] { opacity: 0; transform: translateY(120%); pointer-events: none; }
     details[data-faq-item] > summary {
       display: flex;
       align-items: center;
@@ -411,22 +341,8 @@
     }
     details[data-faq-item] > summary::-webkit-details-marker { display: none; }
     details[data-faq-item] > summary:focus-visible { outline: 3px solid var(--craft-accent); outline-offset: 4px; }
-    [data-faq-icon] {
-      display: inline-grid;
-      place-items: center;
-      flex: none;
-      width: 1.5rem;
-      height: 1.5rem;
-      position: relative;
-    }
-    [data-faq-icon]::before, [data-faq-icon]::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      background: currentColor;
-      border-radius: 1px;
-    }
+    [data-faq-icon] { display: inline-grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; position: relative; }
+    [data-faq-icon]::before, [data-faq-icon]::after { content: ""; position: absolute; inset: 0; margin: auto; background: currentColor; border-radius: 1px; }
     [data-faq-icon]::before { width: 60%; height: 2px; }
     [data-faq-icon]::after { width: 2px; height: 60%; transition: transform 220ms ease, opacity 180ms ease; }
     details[data-faq-item][open] > summary [data-faq-icon]::after { transform: scaleY(0); opacity: 0; }
@@ -435,41 +351,16 @@
     /* =====================================================================
        SURCO Editorial Storefront Layout
        ===================================================================== */
-    .container {
-      width: 100%;
-      max-width: 1220px;
-      margin-inline: auto;
-      padding-inline: clamp(18px, 3.5vw, 40px);
-    }
+    .container { width: 100%; max-width: 1220px; margin-inline: auto; padding-inline: clamp(18px, 3.5vw, 40px); }
     .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 8px;
-      z-index: 120;
-      padding: 10px 16px;
-      background: var(--craft-ink);
-      color: var(--craft-surface);
-      text-decoration: none;
-      font-weight: 600;
+      position: absolute; left: -9999px; top: 8px; z-index: 120;
+      padding: 10px 16px; background: var(--craft-ink); color: var(--craft-surface);
+      text-decoration: none; font-weight: 600;
     }
     .skip-link:focus-visible { left: 12px; }
 
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      background: var(--craft-ground);
-    }
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-block: 10px;
-    }
+    .site-header { position: sticky; top: 0; z-index: 50; min-height: 68px; display: flex; align-items: center; background: var(--craft-ground); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 10px; }
     .brand-mark { display: inline-flex; align-items: baseline; gap: 0.6rem; text-decoration: none; color: inherit; }
     .brand-word { font-family: var(--craft-font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.08em; }
     .brand-sub { font-family: var(--craft-font-mono); font-size: 0.75rem; color: var(--craft-muted); letter-spacing: 0.06em; text-transform: uppercase; }
@@ -477,17 +368,10 @@
     .nav-links a { color: inherit; text-decoration: none; font-size: 0.92rem; font-weight: 500; padding-block: 6px; }
     .header-actions { display: flex; align-items: center; gap: 0.65rem; }
     .icon-toggle {
-      min-height: 44px;
-      padding: 0 0.85rem;
-      border: 1px solid var(--craft-hairline-strong);
-      border-radius: var(--craft-radius-sm);
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
+      min-height: 44px; padding: 0 0.85rem;
+      border: 1px solid var(--craft-hairline-strong); border-radius: var(--craft-radius-sm);
+      background: transparent; color: inherit; font: inherit; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; touch-action: manipulation;
       transition: border-color 160ms var(--craft-ease-out), background-color 160ms var(--craft-ease-out);
     }
     .icon-toggle:focus-visible { outline: 3px solid var(--craft-accent); outline-offset: 2px; }
@@ -501,24 +385,14 @@
     }
     .hero-copy { display: grid; gap: 1.25rem; min-width: 0; }
     .hero-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 1.25rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--craft-hairline);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem;
+      padding-bottom: 0.75rem; border-bottom: 1px solid var(--craft-hairline);
     }
     .hero-title { font-size: clamp(2.65rem, 4.7vw, 4.15rem); font-weight: 500; }
     .hero-lead { margin: 0; color: var(--craft-muted); font-size: clamp(1rem, 0.96rem + 0.2vw, 1.12rem); }
     .price-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding-block: 0.9rem;
-      border-top: 1px solid var(--craft-hairline);
-      border-bottom: 1px solid var(--craft-hairline);
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem;
+      padding-block: 0.9rem; border-top: 1px solid var(--craft-hairline); border-bottom: 1px solid var(--craft-hairline);
     }
     .price-amount { font-size: clamp(1.45rem, 2vw, 1.85rem); font-weight: 700; }
     .stock-note { font-size: 0.85rem; color: var(--craft-muted); }
@@ -527,81 +401,54 @@
     .control-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; font-size: 0.86rem; }
     .control-label-row strong { font-weight: 650; }
     .control-label-row span { color: var(--craft-muted); font-size: 0.82rem; }
-    .finish-segment {
-      padding: 4px;
-      border: 1px solid var(--craft-hairline-strong);
-      border-radius: var(--craft-radius-sm);
-      background: var(--craft-sunken);
-    }
-    .finish-thumb {
-      border-radius: max(2px, calc(var(--craft-radius-sm) - 2px));
-      background: var(--craft-surface);
-      box-shadow: 0 1px 3px oklch(0 0 0 / 0.12);
-    }
+    .finish-segment { padding: 4px; border: 1px solid var(--craft-hairline-strong); border-radius: var(--craft-radius-sm); background: var(--craft-sunken); }
+    .finish-thumb { border-radius: max(2px, calc(var(--craft-radius-sm) - 2px)); background: var(--craft-surface); box-shadow: 0 1px 3px oklch(0 0 0 / 0.12); }
     .finish-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      min-height: 44px;
-      padding: 0.45rem 0.5rem;
-      border: 0;
-      background: transparent;
-      color: var(--craft-ink);
-      font: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      min-height: 44px; padding: 0.45rem 0.5rem; border: 0; background: transparent; color: var(--craft-ink);
+      font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; touch-action: manipulation;
     }
     .finish-btn:focus-visible { outline: 3px solid var(--craft-accent); outline-offset: -3px; border-radius: 3px; }
     .swatch-dot { width: 12px; height: 12px; border-radius: 999px; flex-shrink: 0; border: 1px solid oklch(0 0 0 / 0.25); }
 
     .size-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.45rem; }
     .size-btn {
-      min-height: 44px;
-      border: 1px solid var(--craft-hairline-strong);
-      border-radius: var(--craft-radius-sm);
-      background: var(--craft-surface);
-      color: var(--craft-ink);
-      font-family: var(--craft-font-mono);
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
+      min-height: 44px; border: 1px solid var(--craft-hairline-strong); border-radius: var(--craft-radius-sm);
+      background: var(--craft-surface); color: var(--craft-ink); font-family: var(--craft-font-mono);
+      font-size: 0.88rem; font-weight: 700; cursor: pointer; touch-action: manipulation;
       transition: border-color 160ms var(--craft-ease-out), background-color 160ms var(--craft-ease-out), color 160ms var(--craft-ease-out);
     }
     .size-btn[aria-pressed="true"] { background: var(--craft-ink); border-color: var(--craft-ink); color: var(--craft-surface); }
     .size-btn:focus-visible { outline: 3px solid var(--craft-accent); outline-offset: 2px; }
     .link-inline {
-      background: none;
-      border: 0;
-      padding: 0;
-      color: var(--craft-accent);
-      font: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
+      background: none; border: 0; padding: 0; color: var(--craft-accent); font: inherit;
+      font-size: 0.84rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
     }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding-top: 0.25rem; }
     .hero-actions [data-craft-button="primary"] { flex: 1 1 240px; }
     .hero-proof { display: flex; flex-wrap: wrap; gap: 0.65rem 1.5rem; font-size: 0.84rem; color: var(--craft-muted); padding-top: 0.25rem; }
 
-    /* 3D Stage */
+    /* 3D Stage — absolute inset canvas guarantees non-zero layout across Safari/iOS/Chrome */
     .stage-column { display: grid; gap: 0.9rem; min-width: 0; }
     .stage-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 4.45;
-      max-height: 640px;
+      height: clamp(440px, 54vw, 620px);
       border-radius: var(--craft-radius-md);
       border: 1px solid var(--craft-hairline);
       background: radial-gradient(circle at 50% 34%, var(--stage-bg-a), var(--stage-bg-b) 78%);
       overflow: hidden;
     }
-    .stage-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y pinch-zoom; }
+    .stage-canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: pan-y pinch-zoom;
+      z-index: 1;
+    }
     .stage-canvas:active { cursor: grabbing; }
     .stage-canvas[hidden], .anchor-layer[hidden], .stage-tools[hidden], .anchor-pin[hidden], .stage-fallback[hidden] { display: none; }
     .stage-fallback {
@@ -611,93 +458,50 @@
       place-items: center;
       padding: 4.25rem 1.5rem 6.5rem;
       background: radial-gradient(circle at 50% 34%, var(--stage-bg-a), var(--stage-bg-b) 78%);
+      z-index: 2;
     }
     .stage-fallback svg { width: min(260px, 72%); height: auto; }
     .stage-top-bar {
-      position: absolute;
-      top: 12px;
-      inset-inline: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      pointer-events: none;
-      z-index: 4;
+      position: absolute; top: 12px; inset-inline: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      pointer-events: none; z-index: 4;
     }
     .stage-badge {
-      pointer-events: auto;
-      padding: 5px 10px;
-      border-radius: 4px;
+      pointer-events: auto; padding: 5px 10px; border-radius: 4px;
       border: 1px solid var(--craft-hairline);
       background: color-mix(in srgb, var(--craft-surface) 90%, transparent);
-      color: var(--craft-ink);
-      font-family: var(--craft-font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
+      color: var(--craft-ink); font-family: var(--craft-font-mono); font-size: 0.75rem; font-weight: 600;
     }
     .stage-tools { pointer-events: auto; display: flex; gap: 0.4rem; }
     .stage-tool-btn {
-      min-height: 36px;
-      padding: 0 0.75rem;
-      border-radius: 4px;
+      min-height: 36px; padding: 0 0.75rem; border-radius: 4px;
       border: 1px solid var(--craft-hairline-strong);
       background: color-mix(in srgb, var(--craft-surface) 92%, transparent);
-      color: var(--craft-ink);
-      font: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
+      color: var(--craft-ink); font: inherit; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; touch-action: manipulation;
       transition: background-color 150ms var(--craft-ease-out), border-color 150ms var(--craft-ease-out), color 150ms var(--craft-ease-out);
     }
-    .stage-tool-btn[aria-pressed="true"] {
-      background: var(--craft-accent);
-      border-color: var(--craft-accent);
-      color: var(--craft-accent-ink);
-    }
+    .stage-tool-btn[aria-pressed="true"] { background: var(--craft-accent); border-color: var(--craft-accent); color: var(--craft-accent-ink); }
     .stage-tool-btn:focus-visible { outline: 3px solid var(--craft-accent); outline-offset: 2px; }
 
     .anchor-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
     .anchor-pin {
-      position: absolute;
-      top: 0;
-      left: 0;
-      min-width: 32px;
-      min-height: 32px;
-      padding: 0 8px;
-      border-radius: 999px;
+      position: absolute; top: 0; left: 0;
+      min-width: 32px; min-height: 32px; padding: 0 8px; border-radius: 999px;
       border: 1.5px solid var(--craft-surface);
       background: color-mix(in srgb, var(--craft-ink) 88%, transparent);
-      color: var(--craft-surface);
-      font-family: var(--craft-font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      pointer-events: auto;
-      transform: translate(-50%, -50%);
+      color: var(--craft-surface); font-family: var(--craft-font-mono); font-size: 0.74rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; pointer-events: auto; transform: translate(-50%, -50%);
       transition: background-color 160ms var(--craft-ease-out), color 160ms var(--craft-ease-out);
     }
-    .anchor-pin[aria-pressed="true"] {
-      background: var(--craft-accent);
-      color: var(--craft-accent-ink);
-      border-color: var(--craft-accent-ink);
-    }
+    .anchor-pin[aria-pressed="true"] { background: var(--craft-accent); color: var(--craft-accent-ink); border-color: var(--craft-accent-ink); }
     .anchor-pin:focus-visible { outline: 3px solid var(--craft-accent); outline-offset: 2px; }
 
     .stage-caption-bar {
-      position: absolute;
-      bottom: 12px;
-      inset-inline: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 1rem;
-      padding: 10px 14px;
-      border-radius: var(--craft-radius-sm);
+      position: absolute; bottom: 12px; inset-inline: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
+      padding: 10px 14px; border-radius: var(--craft-radius-sm);
       border: 1px solid var(--craft-hairline);
       background: color-mix(in srgb, var(--craft-surface) 93%, transparent);
       z-index: 4;
@@ -705,45 +509,25 @@
     .stage-caption-title { font-weight: 700; font-size: 0.88rem; margin: 0; }
     .stage-caption-body { font-size: 0.82rem; color: var(--craft-muted); margin: 2px 0 0; max-width: 50ch; }
     .stage-hint {
-      font-family: var(--craft-font-mono);
-      font-size: 0.75rem;
-      color: var(--craft-muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.5rem 1rem;
+      font-family: var(--craft-font-mono); font-size: 0.75rem; color: var(--craft-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem;
     }
 
     .step-controls { display: grid; gap: 0.75rem; }
     .step-progress-track { height: 3px; background: var(--craft-sunken); border-radius: 99px; overflow: hidden; }
     .step-progress-fill {
-      height: 100%;
-      width: 100%;
-      background: var(--craft-accent);
-      transform-origin: left;
-      transform: scaleX(var(--step-progress, 0.25));
+      height: 100%; width: 100%; background: var(--craft-accent);
+      transform-origin: left; transform: scaleX(var(--step-progress, 0.25));
       transition: transform 240ms var(--craft-ease-out);
     }
     .step-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
     .step-btn {
-      display: grid;
-      gap: 2px;
-      text-align: start;
-      min-height: 52px;
-      padding: 0.55rem 0.7rem;
-      border: 1px solid var(--craft-hairline);
-      border-radius: var(--craft-radius-sm);
-      background: var(--craft-surface);
-      color: var(--craft-ink);
-      font: inherit;
-      cursor: pointer;
-      touch-action: manipulation;
+      display: grid; gap: 2px; text-align: start; min-height: 52px; padding: 0.55rem 0.7rem;
+      border: 1px solid var(--craft-hairline); border-radius: var(--craft-radius-sm);
+      background: var(--craft-surface); color: var(--craft-ink); font: inherit; cursor: pointer; touch-action: manipulation;
       transition: border-color 160ms var(--craft-ease-out), background-color 160ms var(--craft-ease-out);
     }
-    .step-btn[aria-current="step"] {
-      border-color: var(--craft-accent);
-      background: color-mix(in srgb, var(--craft-accent) 10%, var(--craft-surface));
-    }
+    .step-btn[aria-current="step"] { border-color: var(--craft-accent); background: color-mix(in srgb, var(--craft-accent) 10%, var(--craft-surface)); }
     .step-btn:focus-visible { outline: 3px solid var(--craft-accent); outline-offset: 2px; }
     .step-num { font-family: var(--craft-font-mono); font-size: 0.75rem; color: var(--craft-muted); }
     .step-name { font-size: 0.84rem; font-weight: 650; }
@@ -754,41 +538,22 @@
     .section-title { font-size: clamp(1.85rem, 3.2vw, 2.85rem); font-weight: 500; }
 
     .ba-stage {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 260px;
-      border-radius: var(--craft-radius-md);
-      border: 1px solid var(--craft-hairline-strong);
-      background: var(--craft-sunken);
+      width: 100%; aspect-ratio: 16 / 9; min-height: 260px;
+      border-radius: var(--craft-radius-md); border: 1px solid var(--craft-hairline-strong); background: var(--craft-sunken);
     }
     .ba-layer { position: absolute; inset: 0; display: grid; place-items: center; }
     .ba-layer svg { width: 100%; height: 100%; display: block; }
     .ba-label {
-      position: absolute;
-      bottom: 14px;
-      padding: 6px 11px;
-      border-radius: 4px;
-      font-family: var(--craft-font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: rgb(22 24 29 / 86%);
-      color: #f6f3ec;
-      pointer-events: none;
+      position: absolute; bottom: 14px; padding: 6px 11px; border-radius: 4px;
+      font-family: var(--craft-font-mono); font-size: 0.76rem; font-weight: 700;
+      background: rgb(22 24 29 / 86%); color: #f6f3ec; pointer-events: none;
     }
     .ba-label-left { left: 14px; }
     .ba-label-right { right: 14px; }
     .ba-knob {
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      background: var(--craft-surface);
-      color: var(--craft-ink);
-      border: 1.5px solid var(--craft-ink);
-      display: grid;
-      place-items: center;
-      font-family: var(--craft-font-mono);
-      font-size: 0.85rem;
-      font-weight: 700;
+      width: 38px; height: 38px; border-radius: 999px;
+      background: var(--craft-surface); color: var(--craft-ink); border: 1.5px solid var(--craft-ink);
+      display: grid; place-items: center; font-family: var(--craft-font-mono); font-size: 0.85rem; font-weight: 700;
       box-shadow: 0 2px 10px oklch(0 0 0 / 0.22);
     }
     .ba-range-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.9rem; }
@@ -797,14 +562,8 @@
     .fit-form { display: grid; gap: 1rem; }
     .fit-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
     .fit-result {
-      padding: 1.15rem 1.25rem;
-      border-left: 3px solid var(--craft-accent);
-      background: var(--craft-sunken);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.9rem;
+      padding: 1.15rem 1.25rem; border-left: 3px solid var(--craft-accent); background: var(--craft-sunken);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem;
     }
     .fit-result p { margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--craft-muted); }
 
@@ -813,57 +572,26 @@
     details[data-faq-item] > summary { padding-block: 1rem; font-weight: 600; font-size: 1rem; }
     .faq-body { padding: 0 0 1.15rem; color: var(--craft-muted); }
 
-    dialog.bag-dialog {
-      width: min(460px, calc(100% - 24px));
-      max-height: calc(100dvh - 32px);
-      padding: 0;
-      margin: auto;
-      overflow: hidden;
-    }
+    dialog.bag-dialog { width: min(460px, calc(100% - 24px)); max-height: calc(100dvh - 32px); padding: 0; margin: auto; overflow: hidden; }
     dialog.bag-dialog::backdrop { background: oklch(0 0 0 / 0.52); }
     .bag-inner { display: grid; grid-template-rows: auto 1fr auto; max-height: calc(100dvh - 32px); }
-    .bag-head, .bag-foot {
-      padding: 1.1rem 1.35rem;
-      border-bottom: 1px solid var(--craft-hairline);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
+    .bag-head, .bag-foot { padding: 1.1rem 1.35rem; border-bottom: 1px solid var(--craft-hairline); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
     .bag-foot { border-bottom: 0; border-top: 1px solid var(--craft-hairline); display: grid; gap: 0.85rem; }
     .bag-body { padding: 1.1rem 1.35rem; overflow-y: auto; display: grid; gap: 0.9rem; align-content: start; }
-    .bag-item {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0.5rem 1rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--craft-hairline);
-    }
+    .bag-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--craft-hairline); }
     .bag-qty-row { display: inline-flex; align-items: center; gap: 0.4rem; }
     .qty-btn {
-      min-width: 36px;
-      min-height: 36px;
-      border: 1px solid var(--craft-hairline-strong);
-      border-radius: 4px;
-      background: var(--craft-surface);
-      color: var(--craft-ink);
-      font-family: var(--craft-font-mono);
-      font-weight: 700;
-      cursor: pointer;
+      min-width: 36px; min-height: 36px; border: 1px solid var(--craft-hairline-strong); border-radius: 4px;
+      background: var(--craft-surface); color: var(--craft-ink); font-family: var(--craft-font-mono); font-weight: 700; cursor: pointer;
     }
     .bag-actions-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
     .bag-actions-row > * { flex: 1 1 160px; }
     .demo-disclaimer { font-size: 0.8rem; color: var(--craft-muted); margin: 0; }
 
     .dock-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      padding: 0.6rem 0.75rem 0.6rem 1.05rem;
-      border-radius: var(--craft-radius-md);
-      border: 1px solid var(--craft-hairline-strong);
-      background: color-mix(in srgb, var(--craft-surface) 95%, transparent);
-      box-shadow: var(--craft-shadow-ring);
+      display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 0.75rem 0.6rem 1.05rem;
+      border-radius: var(--craft-radius-md); border: 1px solid var(--craft-hairline-strong);
+      background: color-mix(in srgb, var(--craft-surface) 95%, transparent); box-shadow: var(--craft-shadow-ring);
     }
     .dock-meta { display: grid; line-height: 1.25; min-width: 0; }
     .dock-meta strong { font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -872,22 +600,13 @@
     .site-footer { border-top: 1px solid var(--craft-hairline-strong); padding-block: 2.5rem 4.5rem; }
     .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 2.5rem; font-size: 0.88rem; color: var(--craft-muted); }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
     @media (max-width: 960px) {
       .hero-grid { grid-template-columns: minmax(0, 1fr); }
       .stage-column { order: -1; }
       .nav-links { display: none; }
+      .stage-frame { height: clamp(410px, 108vw, 520px); }
     }
     @media (max-width: 880px) {
       [data-craft-split], [data-craft-split="reverse"] { grid-template-columns: minmax(0, 1fr); }
@@ -1057,7 +776,7 @@
 
           <div class="stage-hint">
             <span>Arrastra para rotar · Ctrl + rueda para acercar · Doble clic reinicia</span>
-            <span data-craft-num id="audit-badge">WebGL2 PBR · 31 mallas esculpidas</span>
+            <span data-craft-num id="audit-badge">WebGL PBR optimizado</span>
           </div>
 
           <div class="step-controls" id="step-tour-root">
@@ -1362,7 +1081,7 @@
         <p data-craft-prose style="margin:0.35rem 0 0;">Caupolicán 418, Valdivia · Región de Los Ríos, Chile</p>
       </div>
       <div>
-        <p data-craft-prose style="margin:0;">Demo interactiva construida con la skill 3DWEB (craft.css, motion.css, visor PBR, pasos 1→4, inspección por piezas y bolsa local).</p>
+        <p data-craft-prose style="margin:0;">Demo interactiva construida con la skill 3DWEB (craft.css, motion.css, visor PBR optimizado, pasos 1→4, inspección por piezas y bolsa local).</p>
         <p data-craft-prose style="margin:0.35rem 0 0;">Sin pasarela de pago real ni cobros: la bolsa genera un resumen local descargable.</p>
       </div>
     </div>
@@ -1418,7 +1137,7 @@
         hex: '#283a2e', rgb: [0.157, 0.227, 0.180],
         trimHex: '#151d18', trimRgb: [0.082, 0.114, 0.094],
         liningRgb: [0.424, 0.478, 0.447],
-        hwRgb: [0.749, 0.651, 0.471], hwMetal: 0.86, hwRough: 0.30,
+        hwRgb: [0.765, 0.665, 0.482], hwMetal: 0.86, hwRough: 0.28,
         priceClp: 249000, stock: 14, roll: 'Rollo N° 18 · Nylon 3L 148 g/m²',
       },
       pizarra: {
@@ -1426,7 +1145,7 @@
         hex: '#1e2731', rgb: [0.118, 0.153, 0.192],
         trimHex: '#0f141a', trimRgb: [0.059, 0.078, 0.102],
         liningRgb: [0.490, 0.533, 0.584],
-        hwRgb: [0.608, 0.651, 0.698], hwMetal: 0.90, hwRough: 0.26,
+        hwRgb: [0.640, 0.682, 0.728], hwMetal: 0.90, hwRough: 0.25,
         priceClp: 249000, stock: 9, roll: 'Rollo N° 21 · Nylon 3L 148 g/m²',
       },
       arcilla: {
@@ -1434,7 +1153,7 @@
         hex: '#7a3320', rgb: [0.478, 0.200, 0.125],
         trimHex: '#35170f', trimRgb: [0.208, 0.090, 0.059],
         liningRgb: [0.639, 0.584, 0.533],
-        hwRgb: [0.761, 0.620, 0.396], hwMetal: 0.88, hwRough: 0.28,
+        hwRgb: [0.775, 0.635, 0.408], hwMetal: 0.88, hwRough: 0.27,
         priceClp: 259000, stock: 6, roll: 'Rollo N° 07 · Teñido mineral 3L',
       },
       crudo: {
@@ -1442,7 +1161,7 @@
         hex: '#c2b6a2', rgb: [0.761, 0.714, 0.635],
         trimHex: '#33302b', trimRgb: [0.200, 0.188, 0.169],
         liningRgb: [0.553, 0.529, 0.490],
-        hwRgb: [0.145, 0.161, 0.188], hwMetal: 0.85, hwRough: 0.32,
+        hwRgb: [0.145, 0.161, 0.188], hwMetal: 0.85, hwRough: 0.30,
         priceClp: 259000, stock: 5, roll: 'Rollo N° 11 · Ripstop sin blanqueo',
       },
     };
@@ -1470,8 +1189,8 @@
       mangas: {
         id: 'mangas', title: 'Manga raglán articulada y puño estanco',
         summary: 'Sin costura sobre el hombro para cargar mochila sin filtraciones; pinza en codo y lengüeta de ajuste.',
-        anchor: [0.295, 0.56, 0.05],
-        pose: { az: 1.05, el: 0.14, zoom: 0.70, target: [0.20, 0.56, 0.03], explode: 0.22 },
+        anchor: [0.275, 0.56, 0.05],
+        pose: { az: 1.05, el: 0.14, zoom: 0.70, target: [0.18, 0.56, 0.03], explode: 0.22 },
       },
       membrana: {
         id: 'membrana', title: 'Laminado 3L termosellado (20.000 mm)',
@@ -1488,7 +1207,7 @@
         captionBody: 'Caída trasera 5 cm más larga para proteger la zona lumbar en bicicleta o caminata bajo lluvia.',
         heading: 'Silueta arquitectónica con espalda extendida',
         copy: 'El patrón de 11 piezas equilibra movilidad de manga raglán con caída limpia en ciudad. El bajo posterior cae 5,2 cm por debajo del frente y cierra con cordón elástico oculto.',
-        az: 0.44, el: 0.14, zoom: 1.0, target: [0, 0.49, 0], explode: 0,
+        az: 0.42, el: 0.14, zoom: 1.0, target: [0, 0.49, 0], explode: 0,
       },
       {
         id: 'capucha', kicker: 'Detalle activo · Paso 02',
@@ -1533,17 +1252,8 @@
     const formatClpShort = (v) => `$${Math.round(v).toLocaleString('es-CL')}`;
     const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const appState = {
-      finish: 'musgo',
-      size: 'M',
-      step: 0,
-      inspectPart: null,
-      exploded: false,
-      spin: false,
-      dark: false,
-    };
+    const appState = { finish: 'musgo', size: 'M', step: 0, inspectPart: null, exploded: false, spin: false, dark: false };
 
-    // Hash state restore
     try {
       const p = new URLSearchParams(location.hash.replace(/^#/, ''));
       if (p.get('color') && FINISHES[p.get('color')]) appState.finish = p.get('color');
@@ -1576,6 +1286,7 @@
     const inspectToggleBtn = $('#inspect-toggle-btn');
     const liveStatus = $('#live-status');
 
+    const stageFrame = $('#stage-frame');
     const canvas = $('#parka-canvas');
     const fallbackEl = $('#stage-fallback');
     const anchorLayer = $('#anchor-layer');
@@ -1619,7 +1330,6 @@
     window.addEventListener('scroll', syncHeader, { passive: true });
     syncHeader();
 
-    const dockWatchIds = ['#hero-actions', '#step-tour-root', '#site-footer'];
     const visibleBlockers = new Set();
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
@@ -1629,7 +1339,7 @@
         }
         dockEl.dataset.dockHidden = visibleBlockers.size > 0 ? 'true' : 'false';
       }, { threshold: 0.05 });
-      dockWatchIds.forEach((sel) => { const n = $(sel); if (n) io.observe(n); });
+      ['#hero-actions', '#step-tour-root', '#site-footer'].forEach((sel) => { const n = $(sel); if (n) io.observe(n); });
     }
 
     // 2. Theme Toggle (Light / Dark WCAG AA+)
@@ -1653,55 +1363,61 @@
     applyTheme(false);
 
     // =====================================================================
-    // 3. Zero-CDN WebGL2 PBR Engine — Sculpted Parka Austro 04
+    // 3. Universal WebGL 1 + WebGL 2 Batched PBR Engine (zero runtime allocs)
     // =====================================================================
     const m4 = {
-      ident: () => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]),
-      mul(a, b) {
-        const o = new Float32Array(16);
+      mulInto(out, a, b) {
         for (let c = 0; c < 4; c++) {
-          for (let r = 0; r < 4; r++) {
-            o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
-          }
+          const c4 = c * 4;
+          const b0 = b[c4], b1 = b[c4 + 1], b2 = b[c4 + 2], b3 = b[c4 + 3];
+          out[c4]     = a[0]*b0 + a[4]*b1 + a[8]*b2  + a[12]*b3;
+          out[c4 + 1] = a[1]*b0 + a[5]*b1 + a[9]*b2  + a[13]*b3;
+          out[c4 + 2] = a[2]*b0 + a[6]*b1 + a[10]*b2 + a[14]*b3;
+          out[c4 + 3] = a[3]*b0 + a[7]*b1 + a[11]*b2 + a[15]*b3;
         }
-        return o;
+        return out;
       },
-      persp(fovRad, aspect, near, far) {
+      perspInto(out, fovRad, aspect, near, far) {
         const f = 1 / Math.tan(fovRad / 2), nf = 1 / (near - far);
-        return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+        out.fill(0);
+        out[0] = f / aspect; out[5] = f;
+        out[10] = (far + near) * nf; out[11] = -1;
+        out[14] = 2 * far * near * nf;
+        return out;
       },
-      lookAt(eye, target) {
-        let zx = eye[0]-target[0], zy = eye[1]-target[1], zz = eye[2]-target[2];
+      lookAtInto(out, eye, target) {
+        let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
         const zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
         let xx = zz, xy = 0, xz = -zx;
         const xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
-        const yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+        const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+        out[0] = xx; out[1] = yx; out[2] = zx; out[3] = 0;
+        out[4] = xy; out[5] = yy; out[6] = zy; out[7] = 0;
+        out[8] = xz; out[9] = yz; out[10] = zz; out[11] = 0;
+        out[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
+        out[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
+        out[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]);
+        out[15] = 1;
+        return out;
+      },
+      compose(pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1]) {
+        const cx = Math.cos(rot[0]), sx = Math.sin(rot[0]);
+        const cy = Math.cos(rot[1]), sy = Math.sin(rot[1]);
+        const cz = Math.cos(rot[2]), sz = Math.sin(rot[2]);
+        // R = Ry * Rx * Rz
+        const r00 = cy*cz + sy*sx*sz, r01 = -cy*sz + sy*sx*cz, r02 = sy*cx;
+        const r10 = cx*sz,            r11 = cx*cz,             r12 = -sx;
+        const r20 = -sy*cz + cy*sx*sz, r21 = sy*sz + cy*sx*cz, r22 = cy*cx;
         return new Float32Array([
-          xx, yx, zx, 0,
-          xy, yy, zy, 0,
-          xz, yz, zz, 0,
-          -(xx*eye[0]+xy*eye[1]+xz*eye[2]),
-          -(yx*eye[0]+yy*eye[1]+yz*eye[2]),
-          -(zx*eye[0]+zy*eye[1]+zz*eye[2]),
-          1,
+          r00 * scl[0], r10 * scl[0], r20 * scl[0], 0,
+          r01 * scl[1], r11 * scl[1], r21 * scl[1], 0,
+          r02 * scl[2], r12 * scl[2], r22 * scl[2], 0,
+          pos[0], pos[1], pos[2], 1,
         ]);
       },
-      translate: (x, y, z) => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]),
-      scale: (x, y, z) => new Float32Array([x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1]),
-      rotX(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]); },
-      rotY(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]); },
-      rotZ(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]); },
-      compose(pos, rot = [0,0,0], scl = [1,1,1]) {
-        let M = m4.translate(pos[0], pos[1], pos[2]);
-        if (rot[1]) M = m4.mul(M, m4.rotY(rot[1]));
-        if (rot[0]) M = m4.mul(M, m4.rotX(rot[0]));
-        if (rot[2]) M = m4.mul(M, m4.rotZ(rot[2]));
-        if (scl[0] !== 1 || scl[1] !== 1 || scl[2] !== 1) M = m4.mul(M, m4.scale(scl[0], scl[1], scl[2]));
-        return M;
-      },
       project(vp, p, w, h) {
-        const x = vp[0]*p[0] + vp[4]*p[1] + vp[8]*p[2] + vp[12];
-        const y = vp[1]*p[0] + vp[5]*p[1] + vp[9]*p[2] + vp[13];
+        const x = vp[0]*p[0] + vp[4]*p[1] + vp[8]*p[2]  + vp[12];
+        const y = vp[1]*p[0] + vp[5]*p[1] + vp[9]*p[2]  + vp[13];
         const z = vp[2]*p[0] + vp[6]*p[1] + vp[10]*p[2] + vp[14];
         const pw = vp[3]*p[0] + vp[7]*p[1] + vp[11]*p[2] + vp[15];
         if (pw <= 0.001) return { visible: false, x: 0, y: 0 };
@@ -1734,28 +1450,60 @@
       return norm;
     }
 
+    // Bake static transforms + exact inverse-transpose normals and merge into single GPU batch
+    function mergeTransformedGeos(entries) {
+      let vTotal = 0, iTotal = 0;
+      for (const e of entries) { vTotal += e.geo.pos.length / 3; iTotal += e.geo.idx.length; }
+      // Interleaved stride = 8 floats (pos3, norm3, uv2) for maximum GPU cache locality
+      const verts = new Float32Array(vTotal * 8);
+      const idx = new Uint16Array(iTotal);
+      let vCursor = 0, iCursor = 0;
+      for (const e of entries) {
+        const g = e.geo;
+        const hasXform = Boolean(e.pos || e.rot || e.scl);
+        const scl = e.scl || [1, 1, 1];
+        const M = hasXform ? m4.compose(e.pos || [0,0,0], e.rot || [0,0,0], scl) : null;
+        // Normal matrix uses 1/scl for exact inverse-transpose on non-uniform scales
+        const N = hasXform ? m4.compose([0,0,0], e.rot || [0,0,0], [1/scl[0], 1/scl[1], 1/scl[2]]) : null;
+        const nVerts = g.pos.length / 3;
+        for (let k = 0; k < nVerts; k++) {
+          const p3 = k * 3, u2 = k * 2, dst = (vCursor + k) * 8;
+          let px = g.pos[p3], py = g.pos[p3 + 1], pz = g.pos[p3 + 2];
+          let nx = g.norm[p3], ny = g.norm[p3 + 1], nz = g.norm[p3 + 2];
+          if (M) {
+            const tx = M[0]*px + M[4]*py + M[8]*pz  + M[12];
+            const ty = M[1]*px + M[5]*py + M[9]*pz  + M[13];
+            const tz = M[2]*px + M[6]*py + M[10]*pz + M[14];
+            px = tx; py = ty; pz = tz;
+            const rnx = N[0]*nx + N[4]*ny + N[8]*nz;
+            const rny = N[1]*nx + N[5]*ny + N[9]*nz;
+            const rnz = N[2]*nx + N[6]*ny + N[10]*nz;
+            const nl = Math.hypot(rnx, rny, rnz) || 1;
+            nx = rnx / nl; ny = rny / nl; nz = rnz / nl;
+          }
+          verts[dst]     = px; verts[dst + 1] = py; verts[dst + 2] = pz;
+          verts[dst + 3] = nx; verts[dst + 4] = ny; verts[dst + 5] = nz;
+          verts[dst + 6] = g.uv[u2]; verts[dst + 7] = g.uv[u2 + 1];
+        }
+        for (let k = 0; k < g.idx.length; k++) idx[iCursor + k] = g.idx[k] + vCursor;
+        vCursor += nVerts;
+        iCursor += g.idx.length;
+      }
+      return { verts, idx, tris: iTotal / 3 };
+    }
+
     function catmullRomSample(ctrl, segs) {
-      const n = ctrl.length;
-      const out = [];
+      const n = ctrl.length, out = [];
       for (let i = 0; i <= segs; i++) {
         const s = (i / segs) * (n - 1);
         const k = Math.min(n - 2, Math.floor(s));
-        const t = s - k;
-        const p0 = ctrl[Math.max(0, k - 1)];
-        const p1 = ctrl[k];
-        const p2 = ctrl[k + 1];
-        const p3 = ctrl[Math.min(n - 1, k + 2)];
-        const t2 = t * t, t3 = t2 * t;
-        const pt = [0, 0, 0];
-        for (let c = 0; c < 3; c++) {
-          pt[c] = 0.5 * (
-            (2 * p1[c]) +
-            (-p0[c] + p2[c]) * t +
-            (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 +
-            (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3
-          );
-        }
-        out.push(pt);
+        const t = s - k, t2 = t * t, t3 = t2 * t;
+        const p0 = ctrl[Math.max(0, k - 1)], p1 = ctrl[k], p2 = ctrl[k + 1], p3 = ctrl[Math.min(n - 1, k + 2)];
+        out.push([
+          0.5 * ((2*p1[0]) + (-p0[0]+p2[0])*t + (2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2 + (-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          0.5 * ((2*p1[1]) + (-p0[1]+p2[1])*t + (2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2 + (-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3),
+          0.5 * ((2*p1[2]) + (-p0[2]+p2[2])*t + (2*p0[2]-5*p1[2]+4*p2[2]-p3[2])*t2 + (-p0[2]+3*p1[2]-3*p2[2]+p3[2])*t3),
+        ]);
       }
       return out;
     }
@@ -1767,32 +1515,30 @@
         let rx, rz;
         if (v < 0.36) {
           const t = v / 0.36;
-          rx = lerp(0.258, 0.232, Math.sin(t * Math.PI * 0.5));
+          rx = lerp(0.256, 0.230, Math.sin(t * Math.PI * 0.5));
           rz = lerp(0.152, 0.140, t);
         } else if (v < 0.74) {
           const t = (v - 0.36) / 0.38;
-          rx = lerp(0.232, 0.252, smoothstep(0, 1, t));
+          rx = lerp(0.230, 0.248, smoothstep(0, 1, t));
           rz = lerp(0.140, 0.146, smoothstep(0, 1, t));
         } else if (v < 0.90) {
           const t = (v - 0.74) / 0.16;
-          rx = lerp(0.252, 0.188, smoothstep(0, 1, t));
+          rx = lerp(0.248, 0.184, smoothstep(0, 1, t));
           rz = lerp(0.146, 0.124, smoothstep(0, 1, t));
         } else {
           const t = (v - 0.90) / 0.10;
-          rx = lerp(0.188, 0.102, smoothstep(0, 1, t));
+          rx = lerp(0.184, 0.102, smoothstep(0, 1, t));
           rz = lerp(0.124, 0.098, smoothstep(0, 1, t));
         }
         return { yBase, rx: rx * scale, rz: rz * scale };
       };
-
       for (let iy = 0; iy <= heightSegs; iy++) {
         const v = iy / heightSegs;
         const { yBase, rx, rz } = profile(v);
         const hemInf = Math.pow(1 - v, 2.2);
         const chestInf = Math.exp(-Math.pow((v - 0.68) / 0.18, 2));
         for (let ix = 0; ix <= radialSegs; ix++) {
-          const u = ix / radialSegs;
-          const th = u * Math.PI * 2;
+          const u = ix / radialSegs, th = u * Math.PI * 2;
           const sinT = Math.sin(th), cosT = Math.cos(th);
           const drape = Math.cos(th * 5) * 0.004 * hemInf * scale;
           const chest = Math.max(0, cosT) * 0.009 * chestInf * scale;
@@ -1802,10 +1548,8 @@
           const xDir = Math.sign(sinT) * Math.pow(Math.abs(sinT), sq);
           const zDir = Math.sign(cosT) * Math.pow(Math.abs(cosT), sq);
           const rMod = 1 + drape * 3.5;
-          const x = xDir * rx * rMod;
-          const z = zDir * rz * rMod + chest + spine + groove;
           const rearDrop = Math.pow(Math.max(0, -cosT), 1.7) * 0.052 * hemInf * scale;
-          pos.push(x, yBase - rearDrop, z);
+          pos.push(xDir * rx * rMod, yBase - rearDrop, zDir * rz * rMod + chest + spine + groove);
           uv.push(u * 3.0, v * 2.4);
         }
       }
@@ -1820,18 +1564,18 @@
       return { pos: pf, norm: computeSmoothNormals(pf, ii), uv: new Float32Array(uv), idx: ii };
     }
 
+    // Tailored raglan sleeve curving organically along the shoulder slope with zero cap bulge
     function buildLoftedSleeve(side = 1, { tubularSegs = 26, radialSegs = 22 } = {}) {
       const pts = catmullRomSample([
-        [side * 0.132, 0.800, -0.008],
-        [side * 0.222, 0.768, -0.006],
-        [side * 0.278, 0.642, 0.012],
-        [side * 0.302, 0.495, 0.042],
-        [side * 0.312, 0.342, 0.070],
+        [side * 0.118, 0.812, -0.008],
+        [side * 0.205, 0.758, -0.005],
+        [side * 0.258, 0.632, 0.014],
+        [side * 0.284, 0.490, 0.044],
+        [side * 0.294, 0.340, 0.072],
       ], tubularSegs);
       const pos = [], uv = [], idx = [];
       for (let i = 0; i <= tubularSegs; i++) {
-        const t = i / tubularSegs;
-        const p = pts[i];
+        const t = i / tubularSegs, p = pts[i];
         const prev = pts[Math.max(0, i - 1)], next = pts[Math.min(tubularSegs, i + 1)];
         let tx = next[0] - prev[0], ty = next[1] - prev[1], tz = next[2] - prev[2];
         const tl = Math.hypot(tx, ty, tz) || 1; tx /= tl; ty /= tl; tz /= tl;
@@ -1840,15 +1584,14 @@
         const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
         const bx = ty * nz - tz * ny, by = tz * nx - tx * nz, bz = tx * ny - ty * nx;
 
-        const shoulderBlend = smoothstep(0.0, 0.22, t);
-        const bicepToWrist = lerp(0.080, 0.054, smoothstep(0.18, 1.0, t));
-        const elbow = Math.exp(-Math.pow((t - 0.62) / 0.13, 2)) * 0.0065;
-        const rad = lerp(0.068, bicepToWrist, shoulderBlend) + elbow;
+        const shoulderBlend = smoothstep(0.0, 0.26, t);
+        const bicepToWrist = lerp(0.072, 0.052, smoothstep(0.20, 1.0, t));
+        const elbow = Math.exp(-Math.pow((t - 0.62) / 0.13, 2)) * 0.006;
+        const rad = lerp(0.056, bicepToWrist, shoulderBlend) + elbow;
         const depthR = lerp(0.88, 0.98, t);
 
         for (let j = 0; j <= radialSegs; j++) {
-          const u = j / radialSegs;
-          const phi = u * Math.PI * 2;
+          const u = j / radialSegs, phi = u * Math.PI * 2;
           const ca = Math.cos(phi) * rad, sa = Math.sin(phi) * rad * depthR;
           pos.push(p[0] + nx * ca + bx * sa, p[1] + ny * ca + by * sa, p[2] + nz * ca + bz * sa);
           uv.push(u * 1.4, t * 2.2);
@@ -1861,9 +1604,7 @@
           idx.push(a, c, b, a, d, c);
         }
       }
-      const cuffStart = tubularSegs * stride;
-      const endP = pts[tubularSegs];
-      const capIdx = pos.length / 3;
+      const cuffStart = tubularSegs * stride, endP = pts[tubularSegs], capIdx = pos.length / 3;
       pos.push(endP[0], endP[1] + 0.015, endP[2] - 0.005);
       uv.push(0.5, 1);
       for (let j = 0; j < radialSegs; j++) idx.push(cuffStart + j, cuffStart + j + 1, capIdx);
@@ -1872,20 +1613,18 @@
       return { pos: pf, norm: computeSmoothNormals(pf, ii), uv: new Float32Array(uv), idx: ii };
     }
 
-    function buildStormHood({ segU = 30, segV = 22 } = {}) {
+    function buildStormHood({ scale = 1, segU = 30, segV = 22 } = {}) {
       const pos = [], uv = [], idx = [];
       for (let iv = 0; iv <= segV; iv++) {
         const v = iv / segV;
         const arch = Math.sin(v * Math.PI);
         const yBase = lerp(0.885, 1.115, Math.pow(v, 0.78));
-        const widthR = lerp(0.106, 0.094, v) * (1 + 0.14 * arch);
-        const backDepth = lerp(0.104, 0.142, Math.sin(v * Math.PI * 0.82));
-        const frontReach = lerp(0.068, 0.108, smoothstep(0.25, 1, v));
+        const widthR = lerp(0.106, 0.094, v) * (1 + 0.14 * arch) * scale;
+        const backDepth = lerp(0.104, 0.142, Math.sin(v * Math.PI * 0.82)) * scale;
+        const frontReach = lerp(0.068, 0.108, smoothstep(0.25, 1, v)) * scale;
         for (let iu = 0; iu <= segU; iu++) {
-          const u = iu / segU;
-          const alpha = lerp(-Math.PI * 0.70, Math.PI * 0.70, u);
-          const x = Math.sin(alpha) * widthR;
-          const cosA = Math.cos(alpha);
+          const u = iu / segU, alpha = lerp(-Math.PI * 0.70, Math.PI * 0.70, u);
+          const x = Math.sin(alpha) * widthR, cosA = Math.cos(alpha);
           const z = cosA >= 0 ? -cosA * backDepth - 0.016 : -cosA * frontReach - 0.016 + 0.024 * v;
           const dome = Math.max(0, Math.cos(alpha * 0.7)) * 0.026 * Math.sin(lerp(0.15, Math.PI * 0.88, v));
           const browDrop = v > 0.86 ? (v - 0.86) * 0.04 * Math.max(0, -cosA) : 0;
@@ -1906,11 +1645,9 @@
 
     function buildLathe(pts, segs = 40) {
       const pos = [], uv = [], idx = [];
-      const n = pts.length;
-      const yMin = pts[0][1], ySpan = (pts[n - 1][1] - yMin) || 1;
+      const n = pts.length, yMin = pts[0][1], ySpan = (pts[n - 1][1] - yMin) || 1;
       for (let i = 0; i <= segs; i++) {
-        const u = i / segs, phi = u * Math.PI * 2;
-        const s = Math.sin(phi), c = Math.cos(phi);
+        const u = i / segs, phi = u * Math.PI * 2, s = Math.sin(phi), c = Math.cos(phi);
         for (let j = 0; j < n; j++) {
           const [r, y] = pts[j];
           pos.push(r * s, y, r * c);
@@ -1929,8 +1666,7 @@
 
     function buildTube(ctrl, radius = 0.005, segs = 22, radial = 8, closed = false) {
       const pts = closed ? ctrl : catmullRomSample(ctrl, segs);
-      const n = pts.length;
-      const pos = [], uv = [], idx = [];
+      const n = pts.length, pos = [], uv = [], idx = [];
       for (let i = 0; i < n; i++) {
         const prev = pts[Math.max(0, i - 1)], next = pts[Math.min(n - 1, i + 1)];
         let tx = next[0] - prev[0], ty = next[1] - prev[1], tz = next[2] - prev[2];
@@ -1940,8 +1676,7 @@
         const bl = Math.hypot(bx, by, bz) || 1; bx /= bl; by /= bl; bz /= bl;
         const nx = by * tz - bz * ty, ny = bz * tx - bx * tz, nz = bx * ty - by * tx;
         for (let j = 0; j <= radial; j++) {
-          const a = (j / radial) * Math.PI * 2;
-          const ca = Math.cos(a), sa = Math.sin(a);
+          const a = (j / radial) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
           pos.push(
             pts[i][0] + (bx * ca + nx * sa) * radius,
             pts[i][1] + (by * ca + ny * sa) * radius,
@@ -1962,7 +1697,6 @@
     }
 
     function buildSculptedSlab(w, h, d) {
-      // Chamfered 3-ring extruded slab for crisp placket, pockets, flaps & label
       const hw = w / 2, hh = h / 2, hd = d / 2;
       const faces = [
         [[0,0,1], [[-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]]],
@@ -1986,26 +1720,17 @@
     }
 
     function buildVisorArch() {
-      const segs = 18;
-      const pos = [], uv = [], idx = [];
+      const segs = 18, pos = [], uv = [], idx = [];
       for (let i = 0; i <= segs; i++) {
-        const u = i / segs;
-        const a = lerp(-Math.PI * 0.48, Math.PI * 0.48, u);
-        const xIn = Math.sin(a) * 0.088;
-        const zIn = Math.cos(a) * 0.015 + 0.056;
-        const xOut = Math.sin(a) * 0.098;
-        const zOut = Math.cos(a) * 0.068 + 0.062;
+        const u = i / segs, a = lerp(-Math.PI * 0.48, Math.PI * 0.48, u);
+        const xIn = Math.sin(a) * 0.088, zIn = Math.cos(a) * 0.015 + 0.056;
+        const xOut = Math.sin(a) * 0.098, zOut = Math.cos(a) * 0.068 + 0.062;
         const yArch = 1.116 + Math.cos(a) * 0.012;
-        // Top inner, top outer, bottom outer, bottom inner
-        pos.push(xIn, yArch + 0.004, zIn);
-        pos.push(xOut, yArch - 0.010, zOut);
-        pos.push(xOut, yArch - 0.017, zOut);
-        pos.push(xIn, yArch - 0.003, zIn);
+        pos.push(xIn, yArch + 0.004, zIn, xOut, yArch - 0.010, zOut, xOut, yArch - 0.017, zOut, xIn, yArch - 0.003, zIn);
         uv.push(u, 0, u, 1, u, 1, u, 0);
       }
       for (let i = 0; i < segs; i++) {
         const b0 = i * 4, b1 = (i + 1) * 4;
-        // Top, front rim, bottom
         idx.push(b0, b0 + 1, b1 + 1, b0, b1 + 1, b1);
         idx.push(b0 + 1, b0 + 2, b1 + 2, b0 + 1, b1 + 2, b1 + 1);
         idx.push(b0 + 2, b0 + 3, b1 + 3, b0 + 2, b1 + 3, b1 + 2);
@@ -2018,10 +1743,8 @@
       const c = document.createElement('canvas');
       c.width = 512; c.height = 512;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#7b8580';
-      ctx.fillRect(0, 0, 512, 512);
-      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-      ctx.lineWidth = 1;
+      ctx.fillStyle = '#7b8580'; ctx.fillRect(0, 0, 512, 512);
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
       for (let i = 0; i < 512; i += 8) {
         ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
@@ -2029,12 +1752,10 @@
       ctx.fillStyle = '#2a3036';
       for (const x of [96, 256, 416]) {
         ctx.fillRect(x - 10, 0, 20, 512);
-        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-        ctx.strokeRect(x - 10, 0, 20, 512);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.strokeRect(x - 10, 0, 20, 512);
       }
       for (const y of [140, 340]) ctx.fillRect(0, y - 9, 512, 18);
-      ctx.fillStyle = 'rgba(20,24,26,0.52)';
-      ctx.font = '600 13px monospace';
+      ctx.fillStyle = 'rgba(20,24,26,0.52)'; ctx.font = '600 13px monospace';
       ctx.fillText('SURCO 3L · 20.000 MM · 18 MM SEAM TAPE', 18, 122);
       ctx.fillText('VALDIVIA · LOTE 04 · 18.000 G/M²', 18, 322);
       return c;
@@ -2044,26 +1765,18 @@
       const c = document.createElement('canvas');
       c.width = 512; c.height = 256;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#ede8dc';
-      ctx.fillRect(0, 0, 512, 256);
-      ctx.strokeStyle = '#222629';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(14, 14, 484, 228);
+      ctx.fillStyle = '#ede8dc'; ctx.fillRect(0, 0, 512, 256);
+      ctx.strokeStyle = '#222629'; ctx.lineWidth = 4; ctx.strokeRect(14, 14, 484, 228);
       ctx.fillStyle = '#9f2a22';
       ctx.fillRect(24, 24, 18, 5); ctx.fillRect(470, 24, 18, 5);
       ctx.fillRect(24, 227, 18, 5); ctx.fillRect(470, 227, 18, 5);
-      ctx.fillStyle = '#181a1c';
-      ctx.font = '700 34px Georgia, serif';
+      ctx.fillStyle = '#181a1c'; ctx.font = '700 34px Georgia, serif';
       ctx.fillText('SURCO · VALDIVIA', 36, 86);
-      ctx.font = '600 20px monospace';
-      ctx.fillStyle = '#474d54';
+      ctx.font = '600 20px monospace'; ctx.fillStyle = '#474d54';
       ctx.fillText(`AUSTRO 04 · ${finishCode} · LOTE 04/60`, 36, 134);
       ctx.fillText('3L NYLON RECICLADO · 20.000 MM', 36, 170);
-      ctx.fillStyle = '#181a1c';
-      ctx.fillRect(394, 152, 82, 66);
-      ctx.fillStyle = '#f6f3ec';
-      ctx.font = '700 34px monospace';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = '#181a1c'; ctx.fillRect(394, 152, 82, 66);
+      ctx.fillStyle = '#f6f3ec'; ctx.font = '700 34px monospace'; ctx.textAlign = 'center';
       ctx.fillText(sizeText, 435, 198);
       return c;
     }
@@ -2088,9 +1801,9 @@
       syncFallbackSvg();
     }
 
-    // Camera & animation state
+    // Camera state — starts with subtle 0.16 rad entrance glide (instant if reduced-motion)
     const cam = {
-      az: STEPS[0].az, azT: STEPS[0].az,
+      az: reducedMotion() ? STEPS[0].az : STEPS[0].az + 0.16, azT: STEPS[0].az,
       el: STEPS[0].el, elT: STEPS[0].el,
       zoom: STEPS[0].zoom, zoomT: STEPS[0].zoom,
       tx: STEPS[0].target[0], txT: STEPS[0].target[0],
@@ -2099,43 +1812,53 @@
       explode: 0, explodeT: 0,
     };
 
+    const glOpts = { antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'default', failIfMajorPerformanceCaveat: false };
     let gl = null;
+    let glVersion = 0;
     try {
-      gl = canvas.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'high-performance' });
+      gl = canvas.getContext('webgl2', glOpts);
+      if (gl) glVersion = 2;
+      else {
+        gl = canvas.getContext('webgl', glOpts) || canvas.getContext('experimental-webgl', glOpts);
+        if (gl) glVersion = 1;
+      }
     } catch { gl = null; }
 
     let requestRender = () => {};
     let refreshLabelTexture = () => {};
     let paused = false;
 
-    if (!gl) {
-      showFallback('webgl-unavailable');
-    } else {
-      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); showFallback('context-lost'); });
+    function initWebGL() {
+      if (!gl) return false;
 
-      const vsSrc = `#version 300 es
+      // Universal GLSL ES 1.00 — compiles identically on WebGL 1 & WebGL 2 across D3D11/Metal/Vulkan/Adreno/Mali
+      const vsSrc = `
         precision highp float;
-        layout(location=0) in vec3 aPos;
-        layout(location=1) in vec3 aNorm;
-        layout(location=2) in vec2 aUv;
+        attribute vec3 aPos;
+        attribute vec3 aNorm;
+        attribute vec2 aUv;
         uniform mat4 uVP;
-        uniform mat4 uModel;
-        out vec3 vWorld;
-        out vec3 vNorm;
-        out vec2 vUv;
+        uniform vec3 uOffset;
+        varying vec3 vWorld;
+        varying vec3 vNorm;
+        varying vec2 vUv;
         void main() {
-          vec4 wp = uModel * vec4(aPos, 1.0);
-          vWorld = wp.xyz;
-          vNorm = normalize(mat3(uModel) * aNorm);
+          vec3 wp = aPos + uOffset;
+          vWorld = wp;
+          vNorm = aNorm;
           vUv = aUv;
-          gl_Position = uVP * wp;
+          gl_Position = uVP * vec4(wp, 1.0);
         }`;
 
-      const fsSrc = `#version 300 es
+      const fsSrc = `
+        #ifdef GL_FRAGMENT_PRECISION_HIGH
         precision highp float;
-        in vec3 vWorld;
-        in vec3 vNorm;
-        in vec2 vUv;
+        #else
+        precision mediump float;
+        #endif
+        varying vec3 vWorld;
+        varying vec3 vNorm;
+        varying vec2 vUv;
         uniform vec3 uCamPos;
         uniform vec3 uColor;
         uniform float uRough;
@@ -2145,7 +1868,6 @@
         uniform float uHighlight;
         uniform float uShadowPlane;
         uniform sampler2D uTex;
-        out vec4 fragColor;
 
         vec3 studioEnv(vec3 R, float rough) {
           float y = clamp(R.y * 0.5 + 0.5, 0.0, 1.0);
@@ -2155,12 +1877,21 @@
           return base + vec3(1.15, 1.10, 1.02) * k1 + vec3(0.55, 0.64, 0.78) * k2;
         }
 
+        vec3 evalLight(vec3 N, vec3 V, vec3 L, vec3 lc, vec3 baseCol, vec3 F, float metal, float rough, float specPow) {
+          vec3 H = normalize(V + L);
+          float ndl = max(dot(N, L), 0.0);
+          float ndh = max(dot(N, H), 0.0);
+          float spec = pow(ndh, specPow) * (0.24 + 0.85 * (1.0 - rough));
+          vec3 diff = (1.0 - metal) * baseCol * 0.31831;
+          return (diff + F * spec) * lc * ndl;
+        }
+
         void main() {
           if (uShadowPlane > 0.5) {
             float d = length((vUv - 0.5) * 2.0);
             float umbra = smoothstep(0.46, 0.08, d) * 0.42;
             float penumbra = smoothstep(0.98, 0.22, d) * 0.22;
-            fragColor = vec4(0.05, 0.05, 0.04, clamp(umbra + penumbra, 0.0, 0.58));
+            gl_FragColor = vec4(0.05, 0.05, 0.04, clamp(umbra + penumbra, 0.0, 0.58));
             return;
           }
 
@@ -2168,14 +1899,10 @@
           if (!gl_FrontFacing) N = -N;
           vec3 V = normalize(uCamPos - vWorld);
 
-          vec3 baseCol = uColor;
-          if (uUseTex > 0.5) {
-            baseCol = pow(texture(uTex, vUv).rgb, vec3(2.2));
-          } else {
-            baseCol = pow(baseCol, vec3(2.2));
-          }
+          vec3 baseCol = uUseTex > 0.5
+            ? pow(max(texture2D(uTex, vUv).rgb, vec3(0.0001)), vec3(2.2))
+            : pow(max(uColor, vec3(0.0001)), vec3(2.2));
 
-          // Procedural ripstop 40D weave micro-relief & subtle technical fabric sheen
           float rough = clamp(uRough, 0.10, 0.95);
           if (uWeave > 0.5) {
             float gx = abs(fract(vUv.x * 32.0) - 0.5);
@@ -2190,31 +1917,19 @@
           vec3 F0 = mix(vec3(0.04), baseCol, metal);
           float NdotV = max(dot(N, V), 0.001);
           vec3 F = F0 + (1.0 - F0) * pow(1.0 - NdotV, 5.0);
-
-          vec3 L1 = normalize(vec3(2.4, 3.3, 3.0));
-          vec3 L2 = normalize(vec3(-2.8, 1.7, 1.8));
-          vec3 L3 = normalize(vec3(-0.9, 2.2, -3.1));
-          vec3 C1 = vec3(1.52, 1.46, 1.38);
-          vec3 C2 = vec3(0.56, 0.64, 0.78);
-          vec3 C3 = vec3(0.68, 0.66, 0.62);
-
-          vec3 Lo = vec3(0.0);
-          vec3 dirs[3] = vec3[3](L1, L2, L3);
-          vec3 cols[3] = vec3[3](C1, C2, C3);
           float specPow = mix(120.0, 12.0, rough * rough);
-          for (int i = 0; i < 3; i++) {
-            vec3 L = dirs[i];
-            vec3 H = normalize(V + L);
-            float ndl = max(dot(N, L), 0.0);
-            float spec = pow(max(dot(N, H), 0.0), specPow) * (0.24 + 0.85 * (1.0 - rough));
-            vec3 diff = (1.0 - metal) * baseCol / 3.14159;
-            Lo += (diff + F * spec) * cols[i] * ndl;
-          }
 
+          // Unrolled 3-point studio lighting (zero dynamic array constructors)
+          vec3 Lo = vec3(0.0);
+          Lo += evalLight(N, V, normalize(vec3(2.4, 3.3, 3.0)),  vec3(1.52, 1.46, 1.38), baseCol, F, metal, rough, specPow);
+          Lo += evalLight(N, V, normalize(vec3(-2.8, 1.7, 1.8)), vec3(0.58, 0.66, 0.80), baseCol, F, metal, rough, specPow);
+          Lo += evalLight(N, V, normalize(vec3(-0.9, 2.2, -3.1)), vec3(0.70, 0.68, 0.64), baseCol, F, metal, rough, specPow);
+
+          // Subtle studio vertical AO for realistic garment volume
+          float ao = mix(0.84, 1.0, smoothstep(0.20, 0.62, vWorld.y));
           vec3 R = reflect(-V, N);
           vec3 envSpec = studioEnv(R, rough) * F * mix(0.85, 0.20, rough);
-          vec3 envDiff = studioEnv(N, 0.9) * baseCol * (1.0 - metal) * 0.36;
-          // Soft technical textile grazing sheen
+          vec3 envDiff = studioEnv(N, 0.9) * baseCol * (1.0 - metal) * 0.36 * ao;
           vec3 sheen = uWeave > 0.5 ? (baseCol * 0.45 + vec3(0.06)) * pow(1.0 - NdotV, 3.2) * 0.34 : vec3(0.0);
 
           vec3 col = Lo + envSpec + envDiff + sheen;
@@ -2222,49 +1937,50 @@
             float rim = pow(1.0 - NdotV, 2.0);
             col += vec3(0.41, 0.77, 0.58) * (0.14 + rim * 0.42) * uHighlight;
           }
-          // ACES Filmic curve + sRGB
           col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
           col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
-          fragColor = vec4(col, 1.0);
+          gl_FragColor = vec4(col, 1.0);
         }`;
 
       const compile = (type, src) => {
         const s = gl.createShader(type);
-        gl.shaderSource(s, src); gl.compileShader(s);
+        if (!s) return null;
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          gl.deleteShader(s);
+          return null;
+        }
         return s;
       };
+
+      const vs = compile(gl.VERTEX_SHADER, vsSrc);
+      const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return false;
+
       const prog = gl.createProgram();
-      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
-      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.bindAttribLocation(prog, 0, 'aPos');
+      gl.bindAttribLocation(prog, 1, 'aNorm');
+      gl.bindAttribLocation(prog, 2, 'aUv');
       gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
       gl.useProgram(prog);
 
       const U = {};
-      ['uVP','uModel','uCamPos','uColor','uRough','uMetal','uWeave','uUseTex','uHighlight','uShadowPlane','uTex'].forEach((k) => {
+      ['uVP','uOffset','uCamPos','uColor','uRough','uMetal','uWeave','uUseTex','uHighlight','uShadowPlane','uTex'].forEach((k) => {
         U[k] = gl.getUniformLocation(prog, k);
       });
 
-      let triTotal = 0;
-      function uploadMesh(g) {
-        const vao = gl.createVertexArray();
-        gl.bindVertexArray(vao);
-        const bind = (loc, data, size) => {
-          const b = gl.createBuffer();
-          gl.bindBuffer(gl.ARRAY_BUFFER, b);
-          gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-          gl.enableVertexAttribArray(loc);
-          gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
-        };
-        bind(0, g.pos, 3);
-        bind(1, g.norm, 3);
-        bind(2, g.uv, 2);
-        const ib = gl.createBuffer();
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
-        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, g.idx, gl.STATIC_DRAW);
-        gl.bindVertexArray(null);
-        triTotal += g.idx.length / 3;
-        return { vao, count: g.idx.length };
-      }
+      // Always keep a valid 1x1 white texture bound on unit 0 so strict WebGL validation never warns
+      const dummyTex = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, dummyTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.uniform1i(U.uTex, 0);
 
       function makeTextureFromCanvas(c, repeat = false) {
         const tex = gl.createTexture();
@@ -2279,7 +1995,7 @@
       }
 
       const seamTapeTex = makeTextureFromCanvas(drawSeamTapeCanvas(), true);
-      let labelTex = makeTextureFromCanvas(drawWovenLabelCanvas(appState.size, FINISHES[appState.finish].code), false);
+      const labelTex = makeTextureFromCanvas(drawWovenLabelCanvas(appState.size, FINISHES[appState.finish].code), false);
       refreshLabelTexture = () => {
         const c = drawWovenLabelCanvas(appState.size, FINISHES[appState.finish].code);
         gl.bindTexture(gl.TEXTURE_2D, labelTex);
@@ -2287,140 +2003,208 @@
         gl.generateMipmap(gl.TEXTURE_2D);
       };
 
-      // Build complete sculpted Parka Austro 04 scene graph
+      let triTotal = 0;
+      function uploadBatch(entries) {
+        const merged = mergeTransformedGeos(entries);
+        const vb = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+        gl.bufferData(gl.ARRAY_BUFFER, merged.verts, gl.STATIC_DRAW);
+        const ib = gl.createBuffer();
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, merged.idx, gl.STATIC_DRAW);
+        triTotal += merged.tris;
+        return { vb, ib, count: merged.idx.length };
+      }
+
+      // Build sculpted garment primitives & merge by (part, explodeGroup, material) -> 18 optimized draw calls!
       const hemPts = [];
       for (let i = 0; i <= 44; i++) {
-        const th = (i / 44) * Math.PI * 2;
-        const s = Math.sin(th), c = Math.cos(th);
+        const th = (i / 44) * Math.PI * 2, s = Math.sin(th), c = Math.cos(th);
         hemPts.push([
-          Math.sign(s) * Math.pow(Math.abs(s), 0.87) * 0.259,
+          Math.sign(s) * Math.pow(Math.abs(s), 0.87) * 0.257,
           0.24 - Math.pow(Math.max(0, -c), 1.7) * 0.052,
           Math.sign(c) * Math.pow(Math.abs(c), 0.87) * 0.153,
         ]);
       }
 
-      const snapGpu = uploadMesh(buildLathe([
-        [0.0, 0.0], [0.0112, 0.0], [0.0112, 0.0042], [0.0088, 0.0068], [0.0045, 0.0064], [0.0, 0.0064],
-      ], 22));
-      const cuffRivetGpu = uploadMesh(buildLathe([[0,0],[0.007,0],[0.007,0.004],[0.004,0.006],[0,0.006]], 16));
-      const pocketBodyGpu = uploadMesh(buildSculptedSlab(0.122, 0.138, 0.034));
-      const pocketFlapGpu = uploadMesh(buildSculptedSlab(0.128, 0.040, 0.040));
-      const flapTrimGpu = uploadMesh(buildSculptedSlab(0.120, 0.008, 0.008));
-      const cuffTabGpu = uploadMesh(buildSculptedSlab(0.032, 0.022, 0.082));
+      const snapGeo = buildLathe([[0,0],[0.0112,0],[0.0112,0.0042],[0.0088,0.0068],[0.0045,0.0064],[0,0.0064]], 22);
+      const cuffRivetGeo = buildLathe([[0,0],[0.007,0],[0.007,0.004],[0.004,0.006],[0,0.006]], 16);
+      const pocketBodyGeo = buildSculptedSlab(0.122, 0.138, 0.034);
+      const pocketFlapGeo = buildSculptedSlab(0.128, 0.040, 0.040);
+      const flapTrimGeo = buildSculptedSlab(0.120, 0.008, 0.008);
+      const cuffTabGeo = buildSculptedSlab(0.032, 0.022, 0.082);
 
-      const drawList = [
-        // Contact shadow quad
+      const batches = [
+        // 1. Contact shadow
         {
-          part: '_shadow', shadow: true,
-          gpu: uploadMesh({
-            pos: new Float32Array([-0.46, 0.0005, -0.46, 0.46, 0.0005, -0.46, 0.46, 0.0005, 0.46, -0.46, 0.0005, 0.46]),
-            norm: new Float32Array([0,1,0, 0,1,0, 0,1,0, 0,1,0]),
-            uv: new Float32Array([0,0, 1,0, 1,1, 0,1]),
-            idx: new Uint16Array([0,1,2, 0,2,3]),
-          }),
+          part: '_shadow', shadow: true, explode: [0, 0, 0],
+          gpu: uploadBatch([{
+            geo: {
+              pos: new Float32Array([-0.46, 0.0005, -0.46, 0.46, 0.0005, -0.46, 0.46, 0.0005, 0.46, -0.46, 0.0005, 0.46]),
+              norm: new Float32Array([0,1,0, 0,1,0, 0,1,0, 0,1,0]),
+              uv: new Float32Array([0,0, 1,0, 1,1, 0,1]),
+              idx: new Uint16Array([0,1,2, 0,2,3]),
+            },
+          }]),
         },
-        // Atelier stand base, pole & Patagonian lenga wood yoke
+        // 2-3. Atelier display stand (merged steel base+pole, lenga wood yoke)
         {
-          part: '_stand', role: 'standMetal',
-          gpu: uploadMesh(buildLathe([[0,0],[0.178,0],[0.178,0.013],[0.165,0.020],[0.034,0.024],[0.020,0.034],[0.014,0.038],[0,0.038]], 44)),
+          part: '_stand', role: 'standMetal', explode: [0, 0, 0],
+          gpu: uploadBatch([
+            { geo: buildLathe([[0,0],[0.178,0],[0.178,0.013],[0.165,0.020],[0.034,0.024],[0.020,0.034],[0.014,0.038],[0,0.038]], 44) },
+            { geo: buildLathe([[0.012,0.034],[0.012,0.825],[0.022,0.838],[0,0.844]], 24) },
+          ]),
         },
         {
-          part: '_stand', role: 'standMetal',
-          gpu: uploadMesh(buildLathe([[0.012,0.034],[0.012,0.825],[0.022,0.838],[0,0.844]], 24)),
+          part: '_stand', role: 'wood', explode: [0, 0, 0],
+          gpu: uploadBatch([
+            { geo: buildTube([[-0.145,0.795,-0.010],[-0.08,0.832,-0.005],[0,0.846,0],[0.08,0.832,-0.005],[0.145,0.795,-0.010]], 0.012, 20, 10) },
+          ]),
+        },
+        // 4-5. Outer torso shell + merged hem & raglan seam piping
+        {
+          part: 'cierre', role: 'shell', explode: [0, 0, 0],
+          gpu: uploadBatch([{ geo: buildLoftedTorso({ scale: 1.0 }) }]),
         },
         {
-          part: '_stand', role: 'wood',
-          gpu: uploadMesh(buildTube([[-0.145,0.795,-0.010],[-0.08,0.832,-0.005],[0,0.846,0],[0.08,0.832,-0.005],[0.145,0.795,-0.010]], 0.012, 20, 10)),
+          part: 'cierre', role: 'trim', explode: [0, 0, 0],
+          gpu: uploadBatch([
+            { geo: buildTube(hemPts, 0.005, 44, 8, true) },
+            ...[-1, 1].map((side) => ({
+              geo: buildTube([
+                [side * 0.088, 0.876, 0.066], [side * 0.144, 0.816, 0.105],
+                [side * 0.198, 0.732, 0.109], [side * 0.232, 0.652, 0.086],
+              ], 0.0032, 16, 8),
+            })),
+          ]),
         },
-        // Outer torso shell + hem piping + raglan seam piping
-        { part: 'cierre', role: 'shell', gpu: uploadMesh(buildLoftedTorso({ scale: 1.0 })) },
-        { part: 'cierre', role: 'trim', gpu: uploadMesh(buildTube(hemPts, 0.005, 44, 8, true)) },
-        ...[-1, 1].map((side) => ({
-          part: 'cierre', role: 'trim',
-          gpu: uploadMesh(buildTube([
-            [side * 0.088, 0.876, 0.066], [side * 0.148, 0.818, 0.106],
-            [side * 0.206, 0.735, 0.110], [side * 0.238, 0.655, 0.088],
-          ], 0.0032, 16, 8)),
-        })),
-        // Internal 3L membrane + dynamic Valdivia woven label
+        // 6-7. Internal 3L seam-taped membrane + dynamic woven lot/size label
         {
           part: 'membrana', role: 'lining', tex: () => seamTapeTex, explode: [0, 0, -0.18],
-          gpu: uploadMesh(buildLoftedTorso({ scale: 0.945, yShift: 0.004 })),
+          gpu: uploadBatch([{ geo: buildLoftedTorso({ scale: 0.945, yShift: 0.004 }) }]),
         },
         {
           part: 'membrana', role: 'label', tex: () => labelTex, explode: [0, 0, -0.18],
-          pos: [0, 0.805, -0.092], gpu: uploadMesh(buildSculptedSlab(0.090, 0.045, 0.004)),
+          gpu: uploadBatch([{ geo: buildSculptedSlab(0.090, 0.045, 0.004), pos: [0, 0.805, -0.092] }]),
         },
-        // Articulated raglan sleeves + cuff adjusters + rivets
+        // 8-13. Left & Right articulated raglan sleeves (shell, cuff adjuster, anodized rivet)
         ...[-1, 1].flatMap((side) => [
-          { part: 'mangas', role: 'shell', explode: [side * 0.095, 0.01, 0], gpu: uploadMesh(buildLoftedSleeve(side)) },
-          { part: 'mangas', role: 'trim', explode: [side * 0.095, 0.01, 0], pos: [side * 0.318, 0.365, 0.068], rot: [0, 0, side * -0.08], gpu: cuffTabGpu },
-          { part: 'mangas', role: 'hardware', explode: [side * 0.095, 0.01, 0], pos: [side * 0.335, 0.365, 0.084], rot: [0, 0, side * -Math.PI / 2], gpu: cuffRivetGpu },
+          {
+            part: 'mangas', role: 'shell', explode: [side * 0.095, 0.01, 0],
+            gpu: uploadBatch([{ geo: buildLoftedSleeve(side) }]),
+          },
+          {
+            part: 'mangas', role: 'trim', explode: [side * 0.095, 0.01, 0],
+            gpu: uploadBatch([{ geo: cuffTabGeo, pos: [side * 0.300, 0.362, 0.070], rot: [0, 0, side * -0.08] }]),
+          },
+          {
+            part: 'mangas', role: 'hardware', explode: [side * 0.095, 0.01, 0],
+            gpu: uploadBatch([{ geo: cuffRivetGeo, pos: [side * 0.317, 0.362, 0.086], rot: [0, 0, side * -Math.PI / 2] }]),
+          },
         ]),
-        // High storm collar + chin guard + 3-panel hood + center seam + arched visor + drawcords
+        // 14-15. Storm collar + 3-panel hood (shell merged) & dark inner liner + chin guard + seam + visor + drawcords (trim merged)
         {
           part: 'capucha', role: 'shell', explode: [0, 0.11, -0.03],
-          gpu: uploadMesh(buildLathe([[0.102,0.858],[0.108,0.892],[0.112,0.942],[0.108,0.962],[0.099,0.962],[0.095,0.868]], 40)),
+          gpu: uploadBatch([
+            { geo: buildLathe([[0.102,0.858],[0.108,0.892],[0.112,0.942],[0.108,0.962],[0.099,0.962],[0.095,0.868]], 40) },
+            { geo: buildStormHood({ scale: 1.0 }) },
+          ]),
         },
         {
           part: 'capucha', role: 'trim', explode: [0, 0.11, -0.03],
-          gpu: uploadMesh(buildLathe([[0.096,0.878],[0.100,0.958],[0.092,0.958],[0.090,0.878]], 32)),
+          gpu: uploadBatch([
+            { geo: buildLathe([[0.096,0.878],[0.100,0.958],[0.092,0.958],[0.090,0.878]], 32) },
+            { geo: buildStormHood({ scale: 0.965, segU: 22, segV: 16 }) },
+            { geo: buildTube([[0,0.905,-0.120],[0,1.015,-0.154],[0,1.114,-0.095],[0,1.124,0.008],[0,1.115,0.068]], 0.0034, 20, 8) },
+            { geo: buildVisorArch() },
+            ...[-1, 1].map((side) => ({
+              geo: buildTube([[side*0.058,0.945,0.105],[side*0.066,0.865,0.142],[side*0.062,0.790,0.162]], 0.0036, 12, 8),
+            })),
+          ]),
         },
-        { part: 'capucha', role: 'shell', explode: [0, 0.11, -0.03], gpu: uploadMesh(buildStormHood()) },
+        // 16-18. Front storm placket (shell), waterproof AquaGuard zip track (trim), and merged zip pull + 6 snaps + 2 drawcord locks (1 hardware batch!)
         {
-          part: 'capucha', role: 'trim', explode: [0, 0.11, -0.03],
-          gpu: uploadMesh(buildTube([[0,0.905,-0.120],[0,1.015,-0.154],[0,1.114,-0.095],[0,1.124,0.008],[0,1.115,0.068]], 0.0034, 20, 8)),
+          part: 'cierre', role: 'shell', explode: [0, 0, 0.12],
+          gpu: uploadBatch([{ geo: buildSculptedSlab(0.048, 0.695, 0.016), pos: [0.005, 0.592, 0.156], rot: [-0.018, 0, 0] }]),
         },
-        { part: 'capucha', role: 'trim', explode: [0, 0.11, -0.03], gpu: uploadMesh(buildVisorArch()) },
-        ...[-1, 1].map((side) => ({
-          part: 'capucha', role: 'trim', explode: [0, 0.11, -0.03],
-          gpu: uploadMesh(buildTube([[side*0.058,0.945,0.105],[side*0.066,0.865,0.142],[side*0.062,0.790,0.162]], 0.0036, 12, 8)),
-        })),
-        // Front storm placket + waterproof zip + pull + 6 proud anodized snaps + 2 drawcord locks
-        { part: 'cierre', role: 'shell', explode: [0, 0, 0.12], pos: [0.005, 0.592, 0.156], rot: [-0.018, 0, 0], gpu: uploadMesh(buildSculptedSlab(0.048, 0.695, 0.016)) },
-        { part: 'cierre', role: 'trim', explode: [0, 0, 0.12], pos: [-0.022, 0.592, 0.156], rot: [-0.018, 0, 0], gpu: uploadMesh(buildSculptedSlab(0.015, 0.705, 0.012)) },
-        { part: 'cierre', role: 'hardware', explode: [0, 0, 0.12], pos: [-0.022, 0.905, 0.164], rot: [0.22, 0, 0], gpu: uploadMesh(buildSculptedSlab(0.013, 0.038, 0.006)) },
-        ...[
-          { pos: [0.006, 0.910, 0.161], rot: [Math.PI / 2 - 0.04, 0, 0] },
-          { pos: [0.006, 0.790, 0.164], rot: [Math.PI / 2 - 0.02, 0, 0] },
-          { pos: [0.006, 0.665, 0.167], rot: [Math.PI / 2 - 0.01, 0, 0] },
-          { pos: [0.006, 0.540, 0.169], rot: [Math.PI / 2, 0, 0] },
-          { pos: [0.006, 0.415, 0.171], rot: [Math.PI / 2 + 0.01, 0, 0] },
-          { pos: [0.006, 0.295, 0.173], rot: [Math.PI / 2 + 0.02, 0, 0] },
-          { pos: [-0.062, 0.812, 0.164], rot: [Math.PI / 2, 0, 0], scl: [0.76, 1.35, 0.76] },
-          { pos: [0.062, 0.812, 0.164], rot: [Math.PI / 2, 0, 0], scl: [0.76, 1.35, 0.76] },
-        ].map((sn) => ({ part: 'cierre', role: 'hardware', explode: [0, 0, 0.12], ...sn, gpu: snapGpu })),
-        // Chest welded zip + twin gusseted cargo pockets
-        { part: 'bolsillos', role: 'trim', explode: [0, 0, 0.11], pos: [0.118, 0.692, 0.141], rot: [0, 0.44, -0.05], gpu: uploadMesh(buildSculptedSlab(0.026, 0.138, 0.012)) },
-        { part: 'bolsillos', role: 'hardware', explode: [0, 0, 0.11], pos: [0.124, 0.740, 0.149], rot: [0, 0.44, 0], gpu: uploadMesh(buildSculptedSlab(0.010, 0.028, 0.006)) },
-        ...[-1, 1].flatMap((side) => [
-          { part: 'bolsillos', role: 'shell', explode: [0, 0, 0.11], pos: [side * 0.140, 0.412, 0.138], rot: [0, side * 0.46, 0], gpu: pocketBodyGpu },
-          { part: 'bolsillos', role: 'shell', explode: [0, 0, 0.11], pos: [side * 0.144, 0.470, 0.144], rot: [0.08, side * 0.46, 0], gpu: pocketFlapGpu },
-          { part: 'bolsillos', role: 'trim', explode: [0, 0, 0.11], pos: [side * 0.150, 0.452, 0.161], rot: [0, side * 0.46, 0], gpu: flapTrimGpu },
-        ]),
+        {
+          part: 'cierre', role: 'trim', explode: [0, 0, 0.12],
+          gpu: uploadBatch([{ geo: buildSculptedSlab(0.015, 0.705, 0.012), pos: [-0.022, 0.592, 0.156], rot: [-0.018, 0, 0] }]),
+        },
+        {
+          part: 'cierre', role: 'hardware', explode: [0, 0, 0.12],
+          gpu: uploadBatch([
+            { geo: buildSculptedSlab(0.013, 0.038, 0.006), pos: [-0.022, 0.905, 0.164], rot: [0.22, 0, 0] },
+            { geo: snapGeo, pos: [0.006, 0.910, 0.161], rot: [Math.PI / 2 - 0.04, 0, 0] },
+            { geo: snapGeo, pos: [0.006, 0.790, 0.164], rot: [Math.PI / 2 - 0.02, 0, 0] },
+            { geo: snapGeo, pos: [0.006, 0.665, 0.167], rot: [Math.PI / 2 - 0.01, 0, 0] },
+            { geo: snapGeo, pos: [0.006, 0.540, 0.169], rot: [Math.PI / 2, 0, 0] },
+            { geo: snapGeo, pos: [0.006, 0.415, 0.171], rot: [Math.PI / 2 + 0.01, 0, 0] },
+            { geo: snapGeo, pos: [0.006, 0.295, 0.173], rot: [Math.PI / 2 + 0.02, 0, 0] },
+            { geo: snapGeo, pos: [-0.062, 0.812, 0.164], rot: [Math.PI / 2, 0, 0], scl: [0.76, 1.35, 0.76] },
+            { geo: snapGeo, pos: [0.062, 0.812, 0.164], rot: [Math.PI / 2, 0, 0], scl: [0.76, 1.35, 0.76] },
+          ]),
+        },
+        // 19-21. Merged cargo pockets (shell), chest laser zip + pocket trims (trim), and chest zip pull (hardware)
+        {
+          part: 'bolsillos', role: 'shell', explode: [0, 0, 0.11],
+          gpu: uploadBatch([-1, 1].flatMap((side) => [
+            { geo: pocketBodyGeo, pos: [side * 0.138, 0.412, 0.138], rot: [0, side * 0.46, 0] },
+            { geo: pocketFlapGeo, pos: [side * 0.142, 0.470, 0.144], rot: [0.08, side * 0.46, 0] },
+          ])),
+        },
+        {
+          part: 'bolsillos', role: 'trim', explode: [0, 0, 0.11],
+          gpu: uploadBatch([
+            { geo: buildSculptedSlab(0.026, 0.138, 0.012), pos: [0.116, 0.692, 0.141], rot: [0, 0.44, -0.05] },
+            ...[-1, 1].map((side) => ({
+              geo: flapTrimGeo, pos: [side * 0.148, 0.452, 0.161], rot: [0, side * 0.46, 0],
+            })),
+          ]),
+        },
+        {
+          part: 'bolsillos', role: 'hardware', explode: [0, 0, 0.11],
+          gpu: uploadBatch([{ geo: buildSculptedSlab(0.010, 0.028, 0.006), pos: [0.122, 0.740, 0.149], rot: [0, 0.44, 0] }]),
+        },
       ];
 
-      stageTelemetry.textContent = `3D PBR · ${drawList.length} mallas`;
-      auditBadge.textContent = `WebGL2 PBR · ${drawList.length} mallas esculpidas · ${Math.round(triTotal).toLocaleString('es-CL')} tris`;
+      stageTelemetry.textContent = `3D PBR · ${batches.length} lotes`;
+      auditBadge.textContent = `WebGL${glVersion} PBR · ${batches.length} draw calls · ${Math.round(triTotal).toLocaleString('es-CL')} tris`;
+
+      // Pre-allocated scratch buffers for zero-GC 60fps loop
+      const matProj = new Float32Array(16);
+      const matView = new Float32Array(16);
+      const matVP = new Float32Array(16);
+      const eyeVec = new Float32Array(3);
+      const tgtVec = new Float32Array(3);
+      const offVec = new Float32Array(3);
+      const standMetalRgb = new Float32Array([0.13, 0.15, 0.17]);
+      const woodRgb = new Float32Array([0.54, 0.37, 0.24]);
+      const whiteRgb = new Float32Array([1, 1, 1]);
 
       function getMatParams(role, fin) {
         if (role === 'shell') return { col: fin.rgb, rough: 0.78, metal: 0.03, weave: 1 };
-        if (role === 'trim') return { col: fin.trimRgb, rough: 0.48, metal: 0.08, weave: 0 };
+        if (role === 'trim') return { col: fin.trimRgb, rough: 0.50, metal: 0.08, weave: 0 };
         if (role === 'lining') return { col: fin.liningRgb, rough: 0.68, metal: 0.10, weave: 0 };
         if (role === 'hardware') return { col: fin.hwRgb, rough: fin.hwRough, metal: fin.hwMetal, weave: 0 };
-        if (role === 'standMetal') return { col: [0.13, 0.15, 0.17], rough: 0.34, metal: 0.84, weave: 0 };
-        if (role === 'wood') return { col: [0.54, 0.37, 0.24], rough: 0.56, metal: 0.02, weave: 0 };
-        return { col: [1, 1, 1], rough: 0.88, metal: 0.0, weave: 0 };
+        if (role === 'standMetal') return { col: standMetalRgb, rough: 0.34, metal: 0.84, weave: 0 };
+        if (role === 'wood') return { col: woodRgb, rough: 0.56, metal: 0.02, weave: 0 };
+        return { col: whiteRgb, rough: 0.88, metal: 0.0, weave: 0 };
       }
 
       function resizeGL() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-        const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+        const rect = canvas.getBoundingClientRect();
+        const cw = Math.max(1, Math.round(rect.width || stageFrame.clientWidth || 500));
+        const ch = Math.max(1, Math.round(rect.height || stageFrame.clientHeight || 500));
+        const w = Math.max(1, Math.floor(cw * dpr));
+        const h = Math.max(1, Math.floor(ch * dpr));
         if (canvas.width !== w || canvas.height !== h) {
-          canvas.width = w; canvas.height = h;
+          canvas.width = w;
+          canvas.height = h;
         }
         gl.viewport(0, 0, canvas.width, canvas.height);
+        return { cw, ch };
       }
 
       function isSettled() {
@@ -2435,12 +2219,23 @@
         );
       }
 
-      let rafId = 0;
-      let lastTs = 0;
+      const STRIDE = 32; // 8 floats * 4 bytes
+      let rafId = 0, lastTs = 0, dragging = false;
+
+      function bindBatch(gpu) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, gpu.vb);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 3, gl.FLOAT, false, STRIDE, 0);
+        gl.enableVertexAttribArray(1);
+        gl.vertexAttribPointer(1, 3, gl.FLOAT, false, STRIDE, 12);
+        gl.enableVertexAttribArray(2);
+        gl.vertexAttribPointer(2, 2, gl.FLOAT, false, STRIDE, 24);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gpu.ib);
+      }
 
       function renderScene(ts) {
         rafId = 0;
-        if (paused || canvas.hidden) { lastTs = 0; return; }
+        if (paused || canvas.hidden || gl.isContextLost?.()) { lastTs = 0; return; }
         const now = typeof ts === 'number' ? ts : performance.now();
         const dt = lastTs ? clamp((now - lastTs) / 1000, 0.001, 0.05) : 1 / 60;
         lastTs = now;
@@ -2460,71 +2255,74 @@
           cam.explode += (cam.explodeT - cam.explode) * k;
         }
 
-        resizeGL();
+        const { cw, ch } = resizeGL();
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.enable(gl.DEPTH_TEST);
         gl.disable(gl.CULL_FACE);
 
         const aspect = canvas.width / Math.max(1, canvas.height);
-        const baseDist = aspect < 0.9 ? 2.98 : 2.76;
+        const baseDist = aspect < 0.9 ? 2.95 : 2.74;
         const dist = baseDist * clamp(cam.zoom, 0.42, 1.48);
-        const eye = [
-          cam.tx + dist * Math.cos(cam.el) * Math.sin(cam.az),
-          cam.ty + dist * Math.sin(cam.el),
-          cam.tz + dist * Math.cos(cam.el) * Math.cos(cam.az),
-        ];
-        const vp = m4.mul(m4.persp((32 * Math.PI) / 180, aspect, 0.05, 40), m4.lookAt(eye, [cam.tx, cam.ty, cam.tz]));
-        gl.uniformMatrix4fv(U.uVP, false, vp);
-        gl.uniform3fv(U.uCamPos, eye);
+        eyeVec[0] = cam.tx + dist * Math.cos(cam.el) * Math.sin(cam.az);
+        eyeVec[1] = cam.ty + dist * Math.sin(cam.el);
+        eyeVec[2] = cam.tz + dist * Math.cos(cam.el) * Math.cos(cam.az);
+        tgtVec[0] = cam.tx; tgtVec[1] = cam.ty; tgtVec[2] = cam.tz;
+
+        m4.perspInto(matProj, (32 * Math.PI) / 180, aspect, 0.05, 40);
+        m4.lookAtInto(matView, eyeVec, tgtVec);
+        m4.mulInto(matVP, matProj, matView);
+
+        gl.useProgram(prog);
+        gl.uniformMatrix4fv(U.uVP, false, matVP);
+        gl.uniform3fv(U.uCamPos, eyeVec);
 
         const fin = FINISHES[appState.finish];
-        for (const item of drawList) {
-          const ex = item.explode || [0, 0, 0];
-          const bp = item.pos || [0, 0, 0];
-          const model = m4.compose(
-            [bp[0] + ex[0] * cam.explode, bp[1] + ex[1] * cam.explode, bp[2] + ex[2] * cam.explode],
-            item.rot || [0, 0, 0],
-            item.scl || [1, 1, 1],
-          );
-          gl.uniformMatrix4fv(U.uModel, false, model);
-          if (item.shadow) {
+        for (let i = 0; i < batches.length; i++) {
+          const b = batches[i];
+          offVec[0] = b.explode[0] * cam.explode;
+          offVec[1] = b.explode[1] * cam.explode;
+          offVec[2] = b.explode[2] * cam.explode;
+          gl.uniform3fv(U.uOffset, offVec);
+          bindBatch(b.gpu);
+
+          if (b.shadow) {
             gl.enable(gl.BLEND);
             gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
             gl.depthMask(false);
             gl.uniform1f(U.uShadowPlane, 1.0);
-            gl.bindVertexArray(item.gpu.vao);
-            gl.drawElements(gl.TRIANGLES, item.gpu.count, gl.UNSIGNED_SHORT, 0);
+            gl.uniform1f(U.uUseTex, 0.0);
+            gl.bindTexture(gl.TEXTURE_2D, dummyTex);
+            gl.drawElements(gl.TRIANGLES, b.gpu.count, gl.UNSIGNED_SHORT, 0);
             gl.depthMask(true);
             gl.disable(gl.BLEND);
             continue;
           }
-          const mp = getMatParams(item.role, fin);
+
+          const mp = getMatParams(b.role, fin);
           gl.uniform1f(U.uShadowPlane, 0.0);
           gl.uniform3fv(U.uColor, mp.col);
           gl.uniform1f(U.uRough, mp.rough);
           gl.uniform1f(U.uMetal, mp.metal);
           gl.uniform1f(U.uWeave, mp.weave);
-          gl.uniform1f(U.uHighlight, appState.inspectPart && item.part === appState.inspectPart ? 1.0 : 0.0);
-          if (item.tex) {
-            gl.activeTexture(gl.TEXTURE0);
-            gl.bindTexture(gl.TEXTURE_2D, item.tex());
-            gl.uniform1i(U.uTex, 0);
+          gl.uniform1f(U.uHighlight, appState.inspectPart && b.part === appState.inspectPart ? 1.0 : 0.0);
+          if (b.tex) {
+            gl.bindTexture(gl.TEXTURE_2D, b.tex());
             gl.uniform1f(U.uUseTex, 1.0);
           } else {
+            gl.bindTexture(gl.TEXTURE_2D, dummyTex);
             gl.uniform1f(U.uUseTex, 0.0);
           }
-          gl.bindVertexArray(item.gpu.vao);
-          gl.drawElements(gl.TRIANGLES, item.gpu.count, gl.UNSIGNED_SHORT, 0);
+          gl.drawElements(gl.TRIANGLES, b.gpu.count, gl.UNSIGNED_SHORT, 0);
         }
 
         // Project 5 3D->2D HTML pins cleanly inside upper stage frame
-        const cw = canvas.clientWidth || 500;
-        const ch = canvas.clientHeight || 500;
-        for (const btn of anchorEls) {
+        const topClear = cw < 440 ? 78 : 58;
+        for (let i = 0; i < anchorEls.length; i++) {
+          const btn = anchorEls[i];
           const spec = PART_SPECS[btn.dataset.part];
-          const p = m4.project(vp, spec.anchor, cw, ch);
-          const safe = p.visible && p.x > 26 && p.x < cw - 26 && p.y > 58 && p.y < ch - 96;
+          const p = m4.project(matVP, spec.anchor, cw, ch);
+          const safe = p.visible && p.x > 26 && p.x < cw - 26 && p.y > topClear && p.y < ch - 96;
           if (!safe) {
             btn.hidden = true;
           } else {
@@ -2546,7 +2344,7 @@
       };
 
       // Orbit pointer & keyboard interaction (touch-action: pan-y safe)
-      let dragging = false, ptrId = null, dragMode = 'idle', sx = 0, sy = 0, lx = 0, ly = 0;
+      let ptrId = null, dragMode = 'idle', sx = 0, sy = 0, lx = 0, ly = 0;
       canvas.addEventListener('pointerdown', (e) => {
         if (e.isPrimary === false || e.button !== 0) return;
         dragging = true; ptrId = e.pointerId;
@@ -2597,16 +2395,29 @@
         else if (e.key === ' ') { e.preventDefault(); toggleSpin(); }
       });
 
+      // Keep canvas crisp and visible across resizes, Safari layout settles & tab restores
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => requestRender()).observe(stageFrame);
+      }
       window.addEventListener('resize', () => requestRender(), { passive: true });
+      window.addEventListener('load', () => requestRender(), { passive: true });
+      window.addEventListener('pageshow', () => requestRender(), { passive: true });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) requestRender(); });
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); showFallback('context-lost'); });
+
       renderScene(performance.now());
+      requestRender();
+      return true;
+    }
+
+    if (!initWebGL()) {
+      showFallback('webgl-unavailable');
     }
 
     // 4. Step Tour 1->4 & Part Inspection
     function applyCameraPose(pose, instant = false) {
       if (!pose) return;
-      cam.azT = pose.az;
-      cam.elT = pose.el;
-      cam.zoomT = pose.zoom;
+      cam.azT = pose.az; cam.elT = pose.el; cam.zoomT = pose.zoom;
       if (pose.target) { cam.txT = pose.target[0]; cam.tyT = pose.target[1]; cam.tzT = pose.target[2]; }
       cam.explodeT = pose.explode ?? 0;
       if (instant || reducedMotion()) {
@@ -2766,12 +2577,8 @@
     syncProductUI();
 
     // 6. Accessible Before/After Membrane Proof Comparator
-    const baRoot = $('#ba-membrane');
-    const baHandle = $('#ba-handle');
-    const baSlider = $('#ba-slider');
-    const baPercent = $('#ba-percent');
-    let baPos = 54;
-
+    const baRoot = $('#ba-membrane'), baHandle = $('#ba-handle'), baSlider = $('#ba-slider'), baPercent = $('#ba-percent');
+    let baPos = 54, baDrag = false;
     function setBaPos(next) {
       baPos = clamp(Number(next) || 0, 0, 100);
       baRoot.style.setProperty('--ba-pos', `${baPos}%`);
@@ -2780,11 +2587,7 @@
       baPercent.textContent = `${Math.round(baPos)}%`;
     }
     baSlider.addEventListener('input', () => setBaPos(baSlider.value));
-    let baDrag = false;
-    const baFromX = (clientX) => {
-      const r = baRoot.getBoundingClientRect();
-      if (r.width > 0) setBaPos(((clientX - r.left) / r.width) * 100);
-    };
+    const baFromX = (clientX) => { const r = baRoot.getBoundingClientRect(); if (r.width > 0) setBaPos(((clientX - r.left) / r.width) * 100); };
     baRoot.addEventListener('pointerdown', (e) => {
       if (e.target === baSlider) return;
       baDrag = true; baFromX(e.clientX);
@@ -2802,14 +2605,9 @@
     });
 
     // 7. Interactive Fit & Layering Calculator
-    const fitHeight = $('#fit-height');
-    const fitWeight = $('#fit-weight');
-    const fitLayer = $('#fit-layer');
-    const fitRecTitle = $('#fit-rec-title');
-    const fitRecNote = $('#fit-rec-note');
-    const applyFitBtn = $('#apply-fit-btn');
+    const fitHeight = $('#fit-height'), fitWeight = $('#fit-weight'), fitLayer = $('#fit-layer');
+    const fitRecTitle = $('#fit-rec-title'), fitRecNote = $('#fit-rec-note'), applyFitBtn = $('#apply-fit-btn');
     let recommendedSize = 'M';
-
     function computeFit() {
       const h = clamp(Number(fitHeight.value) || 176, 145, 205);
       const w = clamp(Number(fitWeight.value) || 74, 45, 125);
@@ -2838,9 +2636,8 @@
     });
 
     // 8. Local Bag (localStorage + undo + .txt summary + foldSend demo folio)
-    const BAG_KEY = 'surco-austro04-artifact-bag-v1';
-    let bagItems = [];
-    let undoSnap = null;
+    const BAG_KEY = 'surco-austro04-bag-v2';
+    let bagItems = [], undoSnap = null;
     try { bagItems = JSON.parse(localStorage.getItem(BAG_KEY) || '[]'); } catch { bagItems = []; }
     if (!Array.isArray(bagItems)) bagItems = [];
 
@@ -2848,7 +2645,6 @@
       try { localStorage.setItem(BAG_KEY, JSON.stringify(bagItems)); } catch {}
       renderBag();
     }
-
     function addBagItem(item) {
       undoSnap = null;
       const hit = bagItems.find((r) => r.variant === item.variant);
@@ -2856,19 +2652,13 @@
       else bagItems.push({ ...item, qty: 1 });
       saveBag();
     }
-
     function setBagQty(variant, qty) {
       const idx = bagItems.findIndex((r) => r.variant === variant);
       if (idx < 0) return;
-      if (qty <= 0) {
-        undoSnap = bagItems.map((r) => ({ ...r }));
-        bagItems.splice(idx, 1);
-      } else {
-        bagItems[idx].qty = qty;
-      }
+      if (qty <= 0) { undoSnap = bagItems.map((r) => ({ ...r })); bagItems.splice(idx, 1); }
+      else bagItems[idx].qty = qty;
       saveBag();
     }
-
     function renderBag() {
       const count = bagItems.reduce((a, r) => a + r.qty, 0);
       const total = bagItems.reduce((a, r) => a + r.priceClp * r.qty, 0);
@@ -2876,7 +2666,6 @@
       bagTotalEl.textContent = formatClp(total);
       bagUndoRow.hidden = !undoSnap;
       bagUndoRow.style.display = undoSnap ? 'flex' : 'none';
-
       if (!bagItems.length) {
         bagItemsEl.innerHTML = '<p data-craft-prose style="color:var(--craft-muted); margin:0;">Tu bolsa está vacía. Selecciona color y talla de la Parka Austro 04 para generar un resumen de taller.</p>';
         return;
