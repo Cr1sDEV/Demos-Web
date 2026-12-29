@@ -27,6 +27,7 @@ Demos-Web/
 ├── styles.css
 ├── app.js
 ├── .nojekyll
+├── portada/                   # Ilustración, monograma y fuentes locales del catálogo
 ├── panaderia-venecia/        # Demo pública con vitrina 3D y bolsa local
 ├── panaderia-venecia-src/    # HTML, CSS y JavaScript. Ejecutar npm ci y npm run build aquí
 ├── farmacia-gaete/            # Demo pública con maqueta 3D y lista de consulta
@@ -128,8 +129,12 @@ La vitrina 3D de Panadería Freire (`panaderia-freire/scene3d.js`) carga de form
 
 ---
 
+## Portada del catálogo
+
+La [portada](https://cr1sdev.github.io/Demos-Web/) usa HTML, CSS y JavaScript sin compilación. La ilustración generada para el sitio tiene tres accesos directos a Panadería Venecia, Farmacia Gaete y Fuego Rosa. Las fuentes locales DM Sans y Newsreader conservan sus licencias en `portada/`. La selección del rubro y la presentación se pueden compartir con un enlace, por ejemplo [servicios en lista](https://cr1sdev.github.io/Demos-Web/?rubro=Servicios&vista=lista#demos).
+
 ## Cómo agregar una nueva muestra
 
 1. Crea una carpeta `<nombre-negocio>/` con su `index.html`, estilos, lógica y recursos en `./assets/`.
-2. Registra la nueva entrada dentro de `DEMOS` en [`app.js`](./app.js).
+2. Registra la entrada en `DEMOS` en [`app.js`](./app.js) y añade su enlace en el bloque `noscript` de [`index.html`](./index.html).
 3. Haz `git push` a `main` para publicarla automáticamente en GitHub Pages.

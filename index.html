@@ -1,98 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-CL">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sitios de muestra · Cristóbal Soto (@Cr1sDEV)</title>
-  <meta
-    name="description"
-    content="Ejemplos de sitios web interactivos, vitrinas 3D y pedidos directos por WhatsApp desarrollados por Cristóbal Soto Valenzuela para comercios locales de Chile."
-  />
-
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231D1815'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='600' font-size='30' fill='%23FBF8F3'%3EC%3C/text%3E%3C/svg%3E"
-  />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="./styles.css?v=20261218-5" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demos web para negocios locales · Cristóbal Soto</title>
+  <meta name="description" content="Explora las demos de Cristóbal Soto para negocios de Chile. Prueba vitrinas 3D, pedidos por WhatsApp y reservas desde el celular.">
+  <meta name="theme-color" content="#fcfaf6">
+  <meta property="og:image" content="https://cr1sdev.github.io/Demos-Web/portada/barrio-1536.webp">
+  <link rel="icon" href="./portada/cs.svg" type="image/svg+xml">
+  <link rel="preload" href="./portada/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./portada/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=barrio-1">
+  <script type="module" src="./app.js?v=barrio-1"></script>
 </head>
-<body>
-  <header class="hub-header">
-    <div class="container hub-header-inner">
-      <a href="./" class="hub-brand">
-        <strong>Cristóbal Soto · Demos Web</strong>
-        <small>Región del Maule, Chile</small>
-      </a>
-
-      <div class="hub-header-links">
-        <a href="https://cr1sdev.github.io/" target="_blank" rel="noopener noreferrer" class="link-quiet">
-          Portafolio
-        </a>
-        <a
-          href="https://wa.me/56941298173"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-dark-sm"
-          id="hub-whatsapp-btn"
-        >
-          WhatsApp +56 9 4129 8173
-        </a>
-      </div>
+<body data-craft-page data-craft-preset="estudio">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="whatsapp" viewBox="0 0 24 24">
+      <path d="M4 17.3A9.6 9.6 0 1 1 7 20.2L2 21.7Z"/>
+      <path fill="currentColor" stroke="none" d="M8.8 6.7c.6-.1.9.1 1.1.8l.9 2.1c.2.5-.4 1.1-1 1.7.7 1.5 1.9 2.7 3.6 3.4.8-.8 1-1.8 1.8-1.4l2.1 1c.5.2.6.5.4 1.1-.2 1.5-1.8 2.4-3.5 1.9-3.3-.9-6-3.2-7.3-6.4-.7-2 .6-4 1.9-4.2Z"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.75M3 12h.75M3 18h.75"/></symbol>
+    <symbol id="food" viewBox="0 0 24 24"><path d="M3 2v6c0 4 7 4 7 0V2M6.5 2v20M20 2c-4 2-5 7-5 12h5m0-12v20"/></symbol>
+    <symbol id="shop" viewBox="0 0 24 24"><path d="M4 12v9h16v-9M2 9l2-6h16l2 6c0 4-5 4-5 0 0 4-5 4-5 0 0 4-5 4-5 0 0 4-5 4-5 0ZM9.5 21v-6h5v6"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3"/></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+  </svg>
+  <a class="skip" href="#demos">Saltar al catálogo</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="./" aria-label="Cristóbal Soto, inicio"><img width="40" height="40" alt="" src="./portada/cs.svg">Cristóbal Soto</a>
+      <nav id="links" aria-label="Principal">
+        <a href="#demos" aria-current="page">Demos web</a>
+        <a href="https://cr1sdev.github.io/" target="_blank" rel="noopener noreferrer">Portafolio <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+        <a href="https://github.com/Cr1sDEV/Demos-Web" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+      </nav>
+      <a id="hub-whatsapp-btn" class="button contact" href="https://wa.me/56941298173" target="_blank" rel="noopener noreferrer" aria-label="Hablemos por WhatsApp"><svg class="icon" aria-hidden="true"><use href="#whatsapp"/></svg>Hablemos</a>
+      <button class="menu" aria-controls="links" aria-expanded="false" aria-label="Menú"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
     </div>
   </header>
-
   <main>
-    <section class="hub-hero">
-      <div class="container">
-        <p class="eyebrow">Muestras funcionales por rubro</p>
-        <h1>Sitios de muestra para negocios locales.</h1>
-        <p class="hub-lead">
-          Prototipos pensados para mostrar productos con calma desde el teléfono o computador, con
-          vitrina 3D y pedidos que llegan armados directo al WhatsApp de cada negocio.
-        </p>
-
-        <div class="hub-toolbar">
-          <div class="hub-filters" id="hub-filters" role="group" aria-label="Filtrar demos por rubro">
-            <button type="button" class="filter-chip is-active" id="hub-filter-all" data-category="all">
-              Todas
-            </button>
-            <button type="button" class="filter-chip" id="hub-filter-gastronomia" data-category="Gastronomía">
-              Gastronomía
-            </button>
-            <button type="button" class="filter-chip" id="hub-filter-comercio" data-category="Comercio">
-              Comercio
-            </button>
-            <button type="button" class="filter-chip" id="hub-filter-servicios" data-category="Servicios">
-              Servicios
-            </button>
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap opening">
+        <div class="intro">
+          <p class="eyebrow">Diseño y desarrollo web</p>
+          <h1 id="titulo">Sitios web para <em>negocios locales.</em></h1>
+          <p class="lead">Gira productos en 3D, arma pedidos por WhatsApp y explora cómo reservar una hora desde el celular.</p>
+          <div class="actions">
+            <a class="button primary" href="#demos">Explorar demos <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <span><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Maule, Chile</span>
           </div>
-          <span class="hub-counter" id="hub-counter">10 demos publicadas</span>
         </div>
-
-        <div class="demos-grid" id="demos-grid"></div>
+        <div class="street" role="group" aria-label="Accesos directos a tres tiendas de muestra">
+          <img width="1536" height="1024" src="./portada/barrio-1536.webp" srcset="./portada/barrio-768.webp 768w, ./portada/barrio-1536.webp 1536w" sizes="(max-width: 760px) 96vw, (max-width: 1460px) 49vw, 720px" fetchpriority="high" alt="Miniatura de una panadería, una farmacia y una tienda de cosméticos">
+          <a class="spot" href="./panaderia-venecia/" aria-label="Abrir demo de Panadería Venecia"><i aria-hidden="true"></i><span>Panadería Venecia <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span></a>
+          <a class="spot" href="./farmacia-gaete/" aria-label="Abrir demo de Farmacia Gaete"><i aria-hidden="true"></i><span>Farmacia Gaete <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span></a>
+          <a class="spot" href="./fuego-rosa/" aria-label="Abrir demo de Fuego Rosa"><i aria-hidden="true"></i><span>Fuego Rosa <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span></a>
+        </div>
       </div>
     </section>
+    <section class="catalog wrap" id="demos" aria-label="Catálogo de demos" tabindex="-1">
+      <div class="toolbar">
+        <div class="filters" id="hub-filters" role="group" aria-label="Filtrar demos por rubro">
+          <button type="button" id="hub-filter-all" class="filter-chip" data-category="all" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#tiles"/></svg>Todas</button>
+          <button type="button" id="hub-filter-gastronomia" class="filter-chip" data-category="Gastronomía" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#food"/></svg>Gastronomía</button>
+          <button type="button" id="hub-filter-comercio" class="filter-chip" data-category="Comercio" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#shop"/></svg>Comercio</button>
+          <button type="button" id="hub-filter-servicios" class="filter-chip" data-category="Servicios" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#case"/></svg>Servicios</button>
+        </div>
+        <span id="hub-counter" role="status">10 demos</span>
+        <div class="views" role="group" aria-label="Presentación del catálogo">
+          <button aria-pressed="true" aria-label="Ver en cuadrícula" data-view="grid" title="Cuadrícula"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg></button>
+          <button aria-pressed="false" aria-label="Ver en lista" data-view="list" title="Lista"><svg class="icon" aria-hidden="true"><use href="#list"/></svg></button>
+        </div>
+      </div>
+      <div id="demos-grid" class="demos-grid"></div>
+      <noscript>
+        <p>Abre una demo</p>
+        <ul>
+          <li><a href="./panaderia-venecia/">Panadería Venecia</a></li>
+          <li><a href="./farmacia-gaete/">Farmacia Gaete</a></li>
+          <li><a href="./fuego-rosa/">Fuego Rosa</a></li>
+          <li><a href="./panaderia-barcelona/">Panadería Barcelona</a></li>
+          <li><a href="./panaderia-freire/">Panadería Freire</a></li>
+          <li><a href="./detalles-y-delicias/">Detalles y Delicias</a></li>
+          <li><a href="./espacio-alma-curico/">Espacio Alma Curicó</a></li>
+          <li><a href="./veterinaria-tolwaka/">Clínica Veterinaria Tolwaka</a></li>
+          <li><a href="./almendra-san-javier/">Almendra</a></li>
+          <li><a href="./surco-valdivia/">SURCO</a></li>
+        </ul>
+      </noscript>
+    </section>
   </main>
-
-  <footer class="hub-footer">
-    <div class="container hub-footer-inner">
-      <p>
-        Cristóbal Soto Valenzuela (@Cr1sDEV) ·
-        <a href="https://cr1sdev.github.io/" target="_blank" rel="noopener noreferrer">Portafolio</a>
-        ·
-        <a href="https://github.com/Cr1sDEV/Demos-Web" target="_blank" rel="noopener noreferrer">Código en GitHub</a>
-      </p>
-      <a href="https://wa.me/56941298173" target="_blank" rel="noopener noreferrer">+56 9 4129 8173</a>
+  <footer>
+    <div class="wrap bottom">
+      <p><strong>Cristóbal Soto Valenzuela</strong> <span>@Cr1sDEV</span></p>
+      <a class="phone" href="https://wa.me/56941298173" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#whatsapp"/></svg> +56 9 4129 8173</a>
+      <a class="up" href="#top" aria-label="Volver arriba"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
     </div>
   </footer>
-
-  <script type="module" src="./app.js?v=panaderia-venecia-1"></script>
 </body>
 </html>
