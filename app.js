@@ -1,4 +1,4 @@
-import { createRoom } from './sala.js?v=6';
+import { createRoom } from './sala.js?v=7';
 
 export const DEMOS = [
   {
@@ -101,17 +101,6 @@ export const DEMOS = [
     alt: 'Portada oficial de Almendra en San Javier y Linares',
     summary: 'Explora los artículos del bazar y consulta precios y horarios de sus dos sucursales.',
     highlights: 'Vitrina 3D · Tarifas para cursos · Horarios',
-  },
-  {
-    id: 'surco-valdivia',
-    title: 'SURCO · Parka Austro 04',
-    city: 'Valdivia, Los Ríos',
-    category: 'Comercio',
-    path: './surco-valdivia/?v=20261227-1',
-    image: './surco-valdivia/assets/hub-cover.webp?v=20261227-1',
-    alt: 'Fotografía editorial de la Parka Austro 04 Obsidiana Carbón bajo lluvia en Valdivia',
-    summary: 'Examina las capas de la parka, compara materiales y calcula tu talla antes de elegir.',
-    highlights: 'Estudio 3D · Comparador de materiales · Guía de tallas',
   },
 ];
 

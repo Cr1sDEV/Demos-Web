@@ -14,7 +14,6 @@ Catálogo público de sitios de muestra para comercios y empresas de la Región 
 - **Espacio Alma Curicó:** https://cr1sdev.github.io/Demos-Web/espacio-alma-curico/
 - **Clínica Veterinaria Tolwaka (Curicó):** https://cr1sdev.github.io/Demos-Web/veterinaria-tolwaka/
 - **Almendra (San Javier y Linares):** https://cr1sdev.github.io/Demos-Web/almendra-san-javier/
-- **SURCO · Parka Austro 04 (Valdivia):** https://cr1sdev.github.io/Demos-Web/surco-valdivia/
 - **Portafolio principal:** https://cr1sdev.github.io/
 
 ---
@@ -76,22 +75,13 @@ Demos-Web/
 │   └── assets/
 │       ├── hero-scene.webp     # Fotografía editorial del Hero
 │       └── hub-cover.webp      # Portada para el catálogo de muestras
-├── almendra-san-javier/
-│   ├── index.html
-│   ├── styles.css
-│   ├── scene3d.js              # Vitrina 3D Meshy (camión mixer, tren spray y olla a presión)
-│   ├── app.js                  # Catálogo con fotos reales, filtros Cursos, lista y horarios en vivo
-│   ├── models/                 # Modelos .glb PBR optimizados (Meshy)
-│   └── assets/                 # Fotos reales recortadas del catálogo (.webp) y portada
-└── surco-valdivia/
-    ├── index.html              # Flagship editorial + estudio 3D oscuro (caliza mineral, obsidiana y bermellón)
-    ├── styles.css              # Dirección de arte sobre craft.css y motion.css (inversión claro/oscuro)
-    ├── app.mjs                 # Orquestación con ui-kit.mjs y step-scene.mjs (3DWEB)
-    ├── parka-gl.mjs            # Motor WebGL 1 + WebGL 2 PBR batcheado (22 draw calls, despiece 3L y pines)
-    └── assets/
-        ├── 3dweb/              # Módulos craft.css, motion.css, step-scene.mjs y ui-kit.mjs
-        ├── *.webp              # Fotografía editorial de campo, macros DWR/cinta 18 mm y portada 4:3
-        └── hub-cover.webp      # Portada editorial 4:3 para el catálogo de Demos Web
+└── almendra-san-javier/
+    ├── index.html
+    ├── styles.css
+    ├── scene3d.js              # Vitrina 3D Meshy (camión mixer, tren spray y olla a presión)
+    ├── app.js                  # Catálogo con fotos reales, filtros Cursos, lista y horarios en vivo
+    ├── models/                 # Modelos .glb PBR optimizados (Meshy)
+    └── assets/                 # Fotos reales recortadas del catálogo (.webp) y portada
 ```
 
 ---
@@ -134,7 +124,7 @@ La vitrina 3D de Panadería Freire (`panaderia-freire/scene3d.js`) carga de form
 
 ## Portada del catálogo
 
-La [portada](https://cr1sdev.github.io/Demos-Web/) usa HTML, CSS y JavaScript sin compilación. Al entrar, una galería de pantallas curvas en WebGL 2 presenta las demos de `DEMOS`. Cada seis segundos se presenta la siguiente demo y la última da paso a la primera. La cámara se aleja al girar y vuelve a acercarse mientras aparecen el título y el botón. Las flechas y miniaturas usan una transición más corta. Al mover el puntero, tocar o arrastrar, la cuenta se reinicia desde la última interacción. El botón entre las flechas pausa o reanuda el avance. La reproducción empieza en pausa con movimiento reducido y se suspende al ocultar la pestaña o salir de la galería. Se puede arrastrar, deslizar el dedo, usar la rueda o las flechas y elegir una miniatura. «Abrir demo» acerca la cámara hasta cubrir la ventana con la pantalla elegida. El sitio solicita la precarga del documento en paralelo. Al volver con Atrás, la cámara recorre el mismo camino en sentido inverso y deja la demo seleccionada en el centro. El avance automático vuelve a contar seis segundos al terminar el recorrido y respeta la pausa manual. Escape permite omitir la animación de vuelta o cancelar el acercamiento. En navegadores con transiciones entre documentos, `entrada.css` funde el último fotograma con la demo. Los diez documentos públicos y sus fuentes de compilación incluyen la regla `@view-transition` en la cabecera. «Ver catálogo» y el enlace directo [#demos](https://cr1sdev.github.io/Demos-Web/#demos) permiten saltarse el recorrido. Con movimiento reducido la selección cambia al instante. Sin WebGL se conserva la navegación en dos dimensiones. Las imágenes provienen de las propias demos. Los saltos de línea y colores de cada pantalla se ajustan en `sala.js`.
+La [portada](https://cr1sdev.github.io/Demos-Web/) usa HTML, CSS y JavaScript sin compilación. Al entrar, una galería de pantallas curvas en WebGL 2 presenta las demos de `DEMOS`. Cada seis segundos se presenta la siguiente demo y la última da paso a la primera. La cámara se aleja al girar y vuelve a acercarse mientras aparecen el título y el botón. Las flechas y miniaturas usan una transición más corta. Al mover el puntero, tocar o arrastrar, la cuenta se reinicia desde la última interacción. El botón entre las flechas pausa o reanuda el avance. La reproducción empieza en pausa con movimiento reducido y se suspende al ocultar la pestaña o salir de la galería. Se puede arrastrar, deslizar el dedo, usar la rueda o las flechas y elegir una miniatura. «Abrir demo» acerca la cámara hasta cubrir la ventana con la pantalla elegida. El sitio solicita la precarga del documento en paralelo. Al volver con Atrás, la cámara recorre el mismo camino en sentido inverso y deja la demo seleccionada en el centro. El avance automático vuelve a contar seis segundos al terminar el recorrido y respeta la pausa manual. Escape permite omitir la animación de vuelta o cancelar el acercamiento. En navegadores con transiciones entre documentos, `entrada.css` funde el último fotograma con la demo. Los nueve documentos públicos y sus fuentes de compilación incluyen la regla `@view-transition` en la cabecera. «Ver catálogo» y el enlace directo [#demos](https://cr1sdev.github.io/Demos-Web/#demos) permiten saltarse el recorrido. Con movimiento reducido la selección cambia al instante. Sin WebGL se conserva la navegación en dos dimensiones. Las imágenes provienen de las propias demos. Los saltos de línea y colores de cada pantalla se ajustan en `sala.js`.
 
 La ilustración generada para el sitio tiene tres accesos directos a Panadería Venecia, Farmacia Gaete y Fuego Rosa. Las fuentes locales DM Sans y Newsreader conservan sus licencias en `portada/`. La selección del rubro y la presentación se pueden compartir con un enlace, por ejemplo [servicios en lista](https://cr1sdev.github.io/Demos-Web/?rubro=Servicios&vista=lista#demos).
 

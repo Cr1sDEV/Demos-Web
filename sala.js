@@ -11,7 +11,6 @@ const art = {
   'espacio-alma-curico': ['Espacio', 'Alma', 10, '#b1997f'],
   'veterinaria-tolwaka': ['Veterinaria', 'Tolwaka', 9, '#977867'],
   'almendra-san-javier': ['Bazar', 'Almendra', 9, '#8a699f'],
-  'surco-valdivia': ['SURCO', 'Austro 04', 9, '#517688'],
 };
 const number = (n) => String(n).padStart(2, '0');
 const clamp = (n, max = 1) => Math.max(-max, Math.min(max, n));
@@ -43,7 +42,7 @@ export function createRoom(demos) {
     const img = new Image();
     img.alt = '';
     img.dataset.focus =
-      { 'veterinaria-tolwaka': 0.33, 'surco-valdivia': -0.05, 'panaderia-venecia': -0.09 }[demo.id] || 0;
+      { 'veterinaria-tolwaka': 0.33, 'panaderia-venecia': -0.09 }[demo.id] || 0;
     img.draggable = false;
     img.fetchPriority = i === initial ? 'high' : 'low';
     img.src =
