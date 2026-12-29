@@ -111,6 +111,46 @@
   height: 122%;
   pointer-events: none;
 }
+/* El encuadre deja de estar recortado por la galería al cruzar la pantalla. */
+.room.opening-site {
+  z-index: 20;
+  touch-action: none;
+}
+.opening-site::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 30%, #0c0b0c);
+}
+.opening-site .stage canvas {
+  position: fixed;
+  inset: 0;
+  transform: none;
+  height: 100%;
+  pointer-events: auto;
+  cursor: progress;
+}
+.opening-site .room-top,
+.opening-site .deck,
+.opening-site .feature {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease-out, transform 380ms ease-out;
+}
+.opening-site .room-top {
+  transform: translateY(-18px);
+}
+.opening-site .deck {
+  transform: translateY(22px);
+}
+.opening-site .feature {
+  transform: translate(-50%, -50%) scale(1.12);
+  outline: none;
+}
+.opening-site .enter {
+  pointer-events: none;
+}
 .poster {
   background-position: center;
   background-size: cover;
@@ -480,5 +520,13 @@
 @media (prefers-reduced-motion: reduce) {
   .room::before {
     transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

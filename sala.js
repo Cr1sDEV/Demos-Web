@@ -1,4 +1,4 @@
-import { screens } from './pantallas.js?v=3';
+import { screens } from './pantallas.js?v=4';
 
 // Corte de línea, tamaño óptico y luz ambiente de cada portada.
 const art = {
@@ -135,6 +135,8 @@ export function createRoom(demos) {
     visible = false,
     drag = null,
     opening = 0;
+  const approachMs = 830;
+  let navigateTimer, restoreTimer, prefetch;
   let start = 0,
     entering = !!renderer && !motion.matches && !location.hash && !restored;
   room.classList.toggle('arriving', entering);
@@ -184,7 +186,8 @@ export function createRoom(demos) {
   function resize() {
     width = feature.offsetWidth;
     height = feature.offsetHeight;
-    renderer?.resize(width, height);
+    const center = opening ? stage.getBoundingClientRect().top + stage.offsetHeight / 2 : null;
+    renderer?.resize(width, height, center);
     wake();
   }
   new ResizeObserver(resize).observe(feature);
@@ -230,6 +233,7 @@ export function createRoom(demos) {
     if (visible && !document.hidden && !frame) frame = requestAnimationFrame(render);
   }
   function move(n, duration = 790) {
+    if (opening) return;
     entering = false;
     target = n;
     schedule();
@@ -287,9 +291,11 @@ export function createRoom(demos) {
     // No presentar títulos fugaces al saltar varias miniaturas.
     const passing = travel && focus !== target && focus !== Math.round(travel.from);
     if (!passing) label(wrap(focus), Math.sign(step));
-    const zoom = opening ? ease(Math.min(1, (now - opening) / 360)) : 0;
+    const elapsed = opening ? Math.max(0, (now - opening) / approachMs) : 0;
+    const zoom = smooth(Math.min(1, elapsed));
     const traveling = travel && !drag;
-    renderer?.draw(position - entry * 0.71, entry, speed, x, y, zoom);
+    const steady = 1 - zoom;
+    renderer?.draw(position - entry * 0.71, entry, speed * steady, x * steady, y * steady, zoom);
     room.classList.toggle(
       'rendered',
       !!renderer && images[current].complete && !!images[current].naturalWidth,
@@ -313,6 +319,11 @@ export function createRoom(demos) {
   get('.step button:first-child').onclick = () => move(target - 1);
   get('.step button:last-child').onclick = () => move(target + 1);
   document.addEventListener('keydown', (e) => {
+    if (opening) {
+      if (e.key === 'Escape') resetEntry();
+      if (['Tab', ' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(e.key)) e.preventDefault();
+      return;
+    }
     if (!visible || e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return;
     if (!room.contains(e.target) && (e.target !== document.body || scrollY > 5)) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -328,6 +339,10 @@ export function createRoom(demos) {
   stage.addEventListener(
     'wheel',
     (e) => {
+      if (opening) {
+        e.preventDefault();
+        return;
+      }
       if (e.ctrlKey || scrollY > 3 || drag) return;
       const vertical = Math.abs(e.deltaY) > Math.abs(e.deltaX);
       const delta = vertical ? e.deltaY : e.deltaX;
@@ -352,7 +367,7 @@ export function createRoom(demos) {
   let suppress = false,
     touch = false;
   stage.addEventListener('pointerdown', (e) => {
-    if (!e.isPrimary || e.button !== 0) return;
+    if (opening || !e.isPrimary || e.button !== 0) return;
     suppress = false;
     touch = e.pointerType === 'touch';
     clearTimeout(timer);
@@ -368,7 +383,7 @@ export function createRoom(demos) {
     };
   });
   stage.addEventListener('pointermove', (e) => {
-    if (!e.isPrimary) return;
+    if (opening || !e.isPrimary) return;
     if (e.pointerType === 'mouse') {
       const rect = stage.getBoundingClientRect();
       mouseX = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1);
@@ -416,7 +431,48 @@ export function createRoom(demos) {
     mouseX = mouseY = 0;
     wake();
   });
+  function resetEntry() {
+    clearTimeout(navigateTimer);
+    clearTimeout(restoreTimer);
+    prefetch?.remove();
+    if (opening) {
+      opening = 0;
+      position = lastPosition = target;
+      speed = 0;
+      travel = null;
+      room.classList.remove('opening-site');
+      resize();
+    }
+    schedule();
+    wake();
+  }
+
+  function enterSite(href) {
+    // El viaje y la carga del documento empiezan en paralelo.
+    prefetch = document.createElement('link');
+    prefetch.rel = 'prefetch';
+    prefetch.href = href;
+    prefetch.as = 'document';
+    document.head.append(prefetch);
+
+    move(Math.round(position), 360);
+    opening = performance.now();
+    clearTimeout(timer);
+    mouseX = mouseY = 0;
+    room.classList.add('opening-site');
+    resize();
+    navigateTimer = setTimeout(() => {
+      location.assign(href);
+      // Recuperar los controles si se cancela la navegación en el navegador.
+      restoreTimer = setTimeout(resetEntry, 8000);
+    }, approachMs);
+  }
+
   stage.addEventListener('click', (e) => {
+    if (opening) {
+      e.preventDefault();
+      return;
+    }
     // Tocar la foto deja tiempo para mirarla. El botón sigue abriendo la demo.
     if (e.detail && (suppress || (touch && e.target === feature))) {
       e.preventDefault();
@@ -434,18 +490,9 @@ export function createRoom(demos) {
     history.replaceState({ ...history.state, demo: demos[current].id }, '');
     if (motion.matches || !renderer) return;
     e.preventDefault();
-    if (opening) return;
-    move(Math.round(position));
-    const href = feature.href;
-    opening = performance.now();
-    clearTimeout(timer);
-    wake();
-    setTimeout(() => location.assign(href), 310);
+    enterSite(feature.href);
   });
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted && opening) position = target;
-    opening = 0;
-    schedule();
-    wake();
+    if (event.persisted) resetEntry();
   });
 }

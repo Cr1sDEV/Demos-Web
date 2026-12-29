@@ -5,7 +5,7 @@ in vec2 uv;
 out vec2 st;
 out float light;
 uniform float offset, arrival, speed, zoom;
-uniform vec2 frame, pointer;
+uniform vec2 frame, pointer, origin;
 void main(){
   st = uv;
   float center = offset * .62831853;
@@ -14,14 +14,18 @@ void main(){
   float x = sin(angle) + .071 * sin(center);
   float y = uv.y * 2. - 1.;
   float z = 1. - cos(angle) + .145 * side;
-  z += .154 * abs(speed) + .45 * arrival - .21 * zoom;
+  z += .154 * abs(speed) + .45 * arrival;
   z += .014 * pointer.y * y - .04 * x * pointer.x;
-  float w = 1. + z / .77;
+  // Al entrar, la cámara recorre la distancia necesaria para rebasar los
+  // cuatro bordes del panel, tanto en vertical como en horizontal.
+  float distanceToScreen = mix(1., .88 * min(frame.x, frame.y), zoom);
+  float w = distanceToScreen + z / .77;
   float tilt = x * (speed * .21 + arrival * .21);
   gl_Position = vec4(
     frame.x * x / .2714 + .008 * pointer.x,
     frame.y * (y + tilt - .16 * arrival) + .012 * pointer.y,
     0., w);
+  gl_Position.xy += origin * w * (1. - zoom);
   light = 1. - .36 * side - .12 * abs(sin(angle));
 }`;
 
@@ -86,6 +90,7 @@ export function screens(canvas, images) {
   const pipeline = program(gl);
   const uniform = (name) => gl.getUniformLocation(pipeline, name);
   const focusX = uniform('focusX');
+  const origin = uniform('origin');
   const { offset, arrival, speed, zoom, pointer, size, frame, crop } = Object.fromEntries(
     ['offset', 'arrival', 'speed', 'zoom', 'pointer', 'size', 'frame', 'crop'].map((key) => [
       key,
@@ -117,7 +122,7 @@ export function screens(canvas, images) {
   }
   let ratio;
   return {
-    resize(w, h) {
+    resize(w, h, center) {
       const width = canvas.clientWidth,
         height = canvas.clientHeight;
       const dpi = Math.min(devicePixelRatio, 2, Math.sqrt(3200000 / (width * height)));
@@ -126,6 +131,7 @@ export function screens(canvas, images) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(size, w, h);
       gl.uniform2f(frame, w / width, h / height);
+      gl.uniform2f(origin, 0, center == null ? 0 : 1 - (2 * center) / height);
       ratio = w / h;
     },
     draw(position, entry, velocity, x, y, opening) {

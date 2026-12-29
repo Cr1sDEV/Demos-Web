@@ -1,0 +1,44 @@
+/* El navegador conserva el último fotograma 3D hasta que se puede dibujar
+   el documento de destino. Las visitas directas no tienen fotograma previo. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: cruzar-pantalla 580ms cubic-bezier(0.22, 0.64, 0.33, 1) both;
+    mix-blend-mode: normal;
+    z-index: 1;
+  }
+  ::view-transition-new(root) {
+    animation: enfocar-demo 620ms cubic-bezier(0.18, 0.8, 0.23, 1) both;
+    mix-blend-mode: normal;
+  }
+  @keyframes cruzar-pantalla {
+    from {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+    20% {
+      opacity: 0.96;
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.16);
+      filter: blur(6px);
+    }
+  }
+  @keyframes enfocar-demo {
+    from {
+      transform: scale(0.97);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
