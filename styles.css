@@ -237,15 +237,15 @@ nav .icon {
   height: 2px;
   background: currentColor;
 }
-h1 {
+#titulo {
   font-weight: 720;
   letter-spacing: -0.061em;
   line-height: 1.04;
   font-size: clamp(48px, 5.63vw, 85px);
   text-wrap: balance;
-  margin-left: -0.04em;
+  margin: 0 0 0 -0.04em;
 }
-h1 em {
+#titulo em {
   display: block;
   margin-top: 0.04em;
   font:
@@ -698,7 +698,7 @@ footer {
   .wrap {
     width: 91%;
   }
-  h1 {
+  #titulo {
     font-size: 5.93vw;
   }
   .opening {
@@ -842,7 +842,7 @@ footer {
     padding-block: 40px 14px;
     gap: 24px;
   }
-  h1 {
+  #titulo {
     font-size: clamp(40px, 12.15vw, 68px);
   }
   .eyebrow {

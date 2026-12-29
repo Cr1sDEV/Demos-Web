@@ -1,3 +1,5 @@
+import { createRoom } from './sala.js?v=1';
+
 export const DEMOS = [
   {
     id: 'panaderia-venecia',
@@ -182,6 +184,8 @@ views.forEach(
 );
 window.addEventListener('popstate', updateGallery);
 updateGallery();
+
+createRoom(DEMOS);
 
 const header = document.querySelector('header');
 const menu = document.querySelector('.menu');

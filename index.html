@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Demos web para negocios locales · Cristóbal Soto</title>
   <meta name="description" content="Explora las demos de Cristóbal Soto para negocios de Chile. Prueba vitrinas 3D, pedidos por WhatsApp y reservas desde el celular.">
-  <meta name="theme-color" content="#fcfaf6">
+  <meta name="theme-color" content="#0c0b0c">
   <meta property="og:image" content="https://cr1sdev.github.io/Demos-Web/portada/barrio-1536.webp">
   <link rel="icon" href="./portada/cs.svg" type="image/svg+xml">
   <link rel="preload" href="./portada/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./portada/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=barrio-1">
-  <script type="module" src="./app.js?v=barrio-1"></script>
+  <link rel="stylesheet" href="./styles.css?v=sala-1">
+  <link rel="stylesheet" href="./sala.css?v=1">
+  <script type="module" src="./app.js?v=sala-1"></script>
 </head>
 <body data-craft-page data-craft-preset="estudio">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -32,6 +33,35 @@
     <symbol id="tiles" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
   </svg>
   <a class="skip" href="#demos">Saltar al catálogo</a>
+  <section class="room" aria-label="Demos web en 3D" aria-roledescription="carrusel" hidden>
+    <div class="room-top">
+      <a class="signature" href="https://cr1sdev.github.io/" aria-label="Portafolio de Cristóbal Soto">
+        <img width="42" height="42" alt="" src="./portada/cs.svg">
+        <span>Cristóbal Soto<small>Diseño y desarrollo web</small></span>
+      </a>
+      <a class="to-grid" href="#demos"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Ver catálogo</a>
+    </div>
+    <div class="stage">
+      <div class="poster" aria-hidden="true"></div>
+      <canvas aria-hidden="true"></canvas>
+      <a class="feature" draggable="false">
+        <div class="lettering" aria-live="polite" aria-atomic="true">
+          <span class="location"></span>
+          <h1 class="name"></h1>
+          <span class="enter">Abrir demo <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+        </div>
+      </a>
+    </div>
+    <div class="deck">
+      <div class="index" aria-hidden="true"><strong></strong><i></i><span></span></div>
+      <div class="film" role="group" aria-label="Seleccionar demo"></div>
+      <div class="step">
+        <button aria-label="Demo anterior"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+        <button aria-label="Demo siguiente"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+      </div>
+      <div class="gesture" aria-hidden="true"><svg class="icon" viewBox="0 0 28 20"><path d="m5 6-4 4 4 4m18-8 4 4-4 4M1 10h6m14 0h6"/><rect x="10" y="2" width="8" height="16" rx="4"/></svg>Arrastra para explorar</div>
+    </div>
+  </section>
   <header>
     <div class="wrap top">
       <a class="brand" href="./" aria-label="Cristóbal Soto, inicio"><img width="40" height="40" alt="" src="./portada/cs.svg">Cristóbal Soto</a>
@@ -49,7 +79,7 @@
       <div class="wrap opening">
         <div class="intro">
           <p class="eyebrow">Diseño y desarrollo web</p>
-          <h1 id="titulo">Sitios web para <em>negocios locales.</em></h1>
+          <h2 id="titulo">Sitios web para <em>negocios locales.</em></h2>
           <p class="lead">Gira productos en 3D, arma pedidos por WhatsApp y explora cómo reservar una hora desde el celular.</p>
           <div class="actions">
             <a class="button primary" href="#demos">Explorar demos <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
@@ -57,7 +87,7 @@
           </div>
         </div>
         <div class="street" role="group" aria-label="Accesos directos a tres tiendas de muestra">
-          <img width="1536" height="1024" src="./portada/barrio-1536.webp" srcset="./portada/barrio-768.webp 768w, ./portada/barrio-1536.webp 1536w" sizes="(max-width: 760px) 96vw, (max-width: 1460px) 49vw, 720px" fetchpriority="high" alt="Miniatura de una panadería, una farmacia y una tienda de cosméticos">
+          <img width="1536" height="1024" src="./portada/barrio-1536.webp" srcset="./portada/barrio-768.webp 768w, ./portada/barrio-1536.webp 1536w" sizes="(max-width: 760px) 96vw, (max-width: 1460px) 49vw, 720px" fetchpriority="low" alt="Miniatura de una panadería, una farmacia y una tienda de cosméticos">
           <a class="spot" href="./panaderia-venecia/" aria-label="Abrir demo de Panadería Venecia"><i aria-hidden="true"></i><span>Panadería Venecia <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span></a>
           <a class="spot" href="./farmacia-gaete/" aria-label="Abrir demo de Farmacia Gaete"><i aria-hidden="true"></i><span>Farmacia Gaete <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span></a>
           <a class="spot" href="./fuego-rosa/" aria-label="Abrir demo de Fuego Rosa"><i aria-hidden="true"></i><span>Fuego Rosa <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span></a>

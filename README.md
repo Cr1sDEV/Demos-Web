@@ -26,6 +26,9 @@ Demos-Web/
 ├── index.html
 ├── styles.css
 ├── app.js
+├── sala.js                    # Interacción y cámara de la galería
+├── sala.css
+├── pantallas.js               # Renderizado WebGL 2
 ├── .nojekyll
 ├── portada/                   # Ilustración, monograma y fuentes locales del catálogo
 ├── panaderia-venecia/        # Demo pública con vitrina 3D y bolsa local
@@ -131,7 +134,9 @@ La vitrina 3D de Panadería Freire (`panaderia-freire/scene3d.js`) carga de form
 
 ## Portada del catálogo
 
-La [portada](https://cr1sdev.github.io/Demos-Web/) usa HTML, CSS y JavaScript sin compilación. La ilustración generada para el sitio tiene tres accesos directos a Panadería Venecia, Farmacia Gaete y Fuego Rosa. Las fuentes locales DM Sans y Newsreader conservan sus licencias en `portada/`. La selección del rubro y la presentación se pueden compartir con un enlace, por ejemplo [servicios en lista](https://cr1sdev.github.io/Demos-Web/?rubro=Servicios&vista=lista#demos).
+La [portada](https://cr1sdev.github.io/Demos-Web/) usa HTML, CSS y JavaScript sin compilación. Al entrar, una galería de pantallas curvas en WebGL 2 presenta las demos de `DEMOS`. Se puede arrastrar, deslizar el dedo, usar la rueda o las flechas y elegir una miniatura. «Abrir demo» lleva al sitio seleccionado. «Ver catálogo» y el enlace directo [#demos](https://cr1sdev.github.io/Demos-Web/#demos) permiten saltarse el recorrido. Con movimiento reducido la selección cambia al instante. Sin WebGL se conserva la navegación en dos dimensiones. Las imágenes provienen de las propias demos. Los saltos de línea y colores de cada pantalla se ajustan en `sala.js`.
+
+La ilustración generada para el sitio tiene tres accesos directos a Panadería Venecia, Farmacia Gaete y Fuego Rosa. Las fuentes locales DM Sans y Newsreader conservan sus licencias en `portada/`. La selección del rubro y la presentación se pueden compartir con un enlace, por ejemplo [servicios en lista](https://cr1sdev.github.io/Demos-Web/?rubro=Servicios&vista=lista#demos).
 
 ## Cómo agregar una nueva muestra
 

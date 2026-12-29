@@ -1,0 +1,156 @@
+// Las pantallas comparten una malla. Cada vértice se proyecta desde un arco
+// del anillo, con una pequeña separación en profundidad entre proyectos.
+const vertex = `#version 300 es
+in vec2 uv;
+out vec2 st;
+out float light;
+uniform float offset, arrival, speed, zoom;
+uniform vec2 frame, pointer;
+void main(){
+  st = uv;
+  float center = offset * .62831853;
+  float angle = center + (uv.x - .5) * .58;
+  float side = smoothstep(.03, 1., abs(offset));
+  float x = sin(angle) + .071 * sin(center);
+  float y = uv.y * 2. - 1.;
+  float z = 1. - cos(angle) + .145 * side;
+  z += .20 * abs(speed) + .45 * arrival - .21 * zoom;
+  z += .014 * pointer.y * y - .04 * x * pointer.x;
+  float w = 1. + z / .77;
+  float tilt = x * (speed * .15 + arrival * .21);
+  gl_Position = vec4(
+    frame.x * x / .2714 + .008 * pointer.x,
+    frame.y * (y + tilt - .16 * arrival) + .012 * pointer.y,
+    0., w);
+  light = 1. - .36 * side - .12 * abs(sin(angle));
+}`;
+
+const fragment = `#version 300 es
+precision highp float;
+in vec2 st;
+in float light;
+out vec4 color;
+uniform sampler2D picture;
+uniform vec2 size, crop, pointer;
+uniform float focusX;
+uniform float speed, arrival, zoom;
+void main(){
+  // Recorte redondeado con un borde fino iluminado.
+  float r = clamp(size.x * .016, 7., 22.);
+  vec2 d = abs((st - .5) * size) - .5 * size + r;
+  float sdf = length(max(d,0.)) + min(max(d.x,d.y),0.) - r;
+  float aa = max(.35, fwidth(sdf));
+  float mask = 1. - smoothstep(-aa, aa, sdf);
+  if(mask <= 0.) discard;
+  vec2 p = (st - .5) * (.96 - .045 * abs(speed) - .06 * zoom);
+  vec2 uv = .5 + (p - pointer * .016) * crop;
+  uv.x += (1. - crop.x) * focusX;
+  vec3 photo = texture(picture, uv).rgb;
+  float horizontal = 1. - smoothstep(.0,.78,st.x);
+  float bottom = 1. - smoothstep(.0,.72,st.y);
+  float portrait = smoothstep(.67,1.15,size.y / size.x);
+  float shadow = mix(.52 * horizontal + .31 * bottom,.71 * bottom + .14 * horizontal,portrait);
+  vec3 ink = vec3(.046,.023,.02);
+  vec3 rgb = mix(photo * light, ink, shadow * (1. - zoom));
+  float beam = max(0.,1. - abs(st.x + .24*st.y - arrival*2.2 + .4));
+  rgb += .16 * pow(beam, 6.) * smoothstep(.0,.12,arrival);
+  rgb += .105 * smoothstep(-1.3 * aa,-.3 * aa,sdf);
+  color = vec4(rgb * mask,mask);
+}`;
+
+function program(gl) {
+  const result = gl.createProgram();
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(result, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(result);
+  if (!gl.getProgramParameter(result, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(result));
+  gl.useProgram(result);
+  return result;
+}
+
+export function screens(canvas, images) {
+  const gl = canvas.getContext('webgl2', { alpha: true, depth: false, antialias: false });
+  if (!gl) return null;
+  const pipeline = program(gl);
+  const uniform = (name) => gl.getUniformLocation(pipeline, name);
+  const focusX = uniform('focusX');
+  const { offset, arrival, speed, zoom, pointer, size, frame, crop } = Object.fromEntries(
+    ['offset', 'arrival', 'speed', 'zoom', 'pointer', 'size', 'frame', 'crop'].map((key) => [
+      key,
+      uniform(key),
+    ]),
+  );
+  const coords = [];
+  for (let i = 0; i <= 80; i++) coords.push(i / 80, 0, i / 80, 1);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(coords), gl.STATIC_DRAW);
+  const uv = gl.getAttribLocation(pipeline, 'uv');
+  gl.enableVertexAttribArray(uv);
+  gl.vertexAttribPointer(uv, 2, gl.FLOAT, false, 0, 0);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+  // Sólo se suben a la GPU las imágenes del tramo visible del carrusel.
+  const textures = new Map();
+  function bind(img) {
+    if (!textures.has(img)) {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      textures.set(img, tex);
+    } else gl.bindTexture(gl.TEXTURE_2D, textures.get(img));
+  }
+  let ratio;
+  return {
+    resize(w, h) {
+      const width = canvas.clientWidth,
+        height = canvas.clientHeight;
+      const dpi = Math.min(devicePixelRatio, 2, Math.sqrt(3200000 / (width * height)));
+      canvas.width = Math.round(width * dpi);
+      canvas.height = Math.round(height * dpi);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(size, w, h);
+      gl.uniform2f(frame, w / width, h / height);
+      ratio = w / h;
+    },
+    draw(position, entry, velocity, x, y, opening) {
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(arrival, entry);
+      gl.uniform1f(speed, velocity);
+      gl.uniform1f(zoom, opening);
+      gl.uniform2f(pointer, x, y);
+      const center = Math.round(position);
+      const keep = new Set();
+      for (const rel of [-2, 2, -1, 1, 0]) {
+        const i = center + rel;
+        const img = images[((i % images.length) + images.length) % images.length];
+        if (!img.naturalWidth) continue;
+        keep.add(img);
+        if (Math.abs(i - position) > 1.63) continue;
+        bind(img);
+        const scale = (ratio * img.naturalHeight) / img.naturalWidth;
+        gl.uniform1f(focusX, Number(img.dataset.focus));
+        gl.uniform2f(crop, Math.min(scale, 1), Math.min(1 / scale, 1));
+        gl.uniform1f(offset, i - position);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, coords.length / 2);
+      }
+      for (const [img, tex] of textures) {
+        if (!keep.has(img)) {
+          gl.deleteTexture(tex);
+          textures.delete(img);
+        }
+      }
+    },
+  };
+}
