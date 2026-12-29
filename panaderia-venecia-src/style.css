@@ -1118,7 +1118,30 @@ textarea {
 .seal {
   pointer-events: none;
 }
-.turn-label {
+.turn-controls,
+.auto-turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.auto-turn {
+  width: 44px;
+  height: 44px;
+  background: #211007ce;
+  color: var(--gold);
+  border-radius: 50%;
+}
+.auto-turn .icon {
+  fill: currentColor;
+  stroke: none;
+  width: 18px;
+}
+.auto-turn:not(.paused) path:last-child,
+.auto-turn.paused path:first-child {
+  display: none;
+}
+.turn-controls {
   position: absolute;
   left: 50%;
   bottom: -22px;
@@ -1196,7 +1219,7 @@ textarea {
     bottom: 11%;
     right: -2%;
   }
-  .turn-label {
+  .turn-controls {
     bottom: -33px;
     font-size: 13px;
   }

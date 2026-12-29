@@ -4,6 +4,8 @@ const { sin, cos, exp, PI } = Math
 const { clamp, smoothstep } = THREE.MathUtils
 const startAngle = -0.26
 const startTilt = 1.01
+const turnDuration = 40000
+const resumeDelay = 2500
 
 // Un solo atlas polar. La espiga no se repite en la pared lateral ni al dar una vuelta.
 function crust(top, side) {
@@ -184,7 +186,9 @@ export function assemble(map, compact) {
 export async function mount(stage) {
   const canvas = stage.querySelector('canvas')
   const hero = stage.closest('.hero')
-  const reset = stage.querySelector('button')
+  const reset = stage.querySelector('.turn-label button')
+  const toggle = stage.querySelector('.auto-turn')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const source = async (name) => {
     const img = new Image()
     img.src = import.meta.env.BASE_URL + 'assets/' + name + '.webp'
@@ -205,8 +209,73 @@ export async function mount(stage) {
     drag = null,
     lastW = 0,
     lastH = 0
+  // El giro automático y el arrastre comparten el mismo ángulo. Al soltar,
+  // la velocidad vuelve progresivamente sin corregir la posición elegida.
+  let enabled = !reduced.matches
+  let visible = false
+  let timer = 0
+  let animation = 0
+  let previous = 0
+  let started = 0
+
+  function stop() {
+    cancelAnimationFrame(animation)
+    animation = 0
+  }
+  function tick(now) {
+    const elapsed = now - previous
+    // Limitar los dibujos para no gastar GPU en pantallas de alta frecuencia.
+    if (elapsed >= 32) {
+      const speed = smoothstep(now - started, 0, 600)
+      angle += (2 * PI * Math.min(elapsed, 100) * speed) / turnDuration
+      previous = now
+      render()
+    }
+    animation = requestAnimationFrame(tick)
+  }
+  function sync() {
+    if (
+      !enabled ||
+      !visible ||
+      drag ||
+      timer ||
+      document.hidden ||
+      context.isContextLost() ||
+      document.querySelector('dialog[open]')
+    ) {
+      stop()
+    } else if (!animation) {
+      started = previous = performance.now()
+      animation = requestAnimationFrame(tick)
+    }
+  }
+  function rest() {
+    stop()
+    clearTimeout(timer)
+    timer = 0
+    if (enabled && !drag) {
+      timer = setTimeout(() => {
+        timer = 0
+        sync()
+      }, resumeDelay)
+    }
+  }
+  function setEnabled(value) {
+    enabled = value
+    clearTimeout(timer)
+    timer = 0
+    const label = enabled ? 'Pausar giro automático' : 'Activar giro automático'
+    toggle.setAttribute('aria-label', label)
+    toggle.title = label
+    toggle.classList.toggle('paused', !enabled)
+    sync()
+  }
+  toggle.onclick = () => setEnabled(!enabled)
+  const preferenceChanged = () => setEnabled(!reduced.matches)
+  reduced.addEventListener('change', preferenceChanged)
+  setEnabled(enabled)
+
   function render() {
-    frame = 0
     const w = canvas.clientWidth,
       h = canvas.clientHeight
     if (!w || !h || context.isContextLost()) return
@@ -232,13 +301,20 @@ export async function mount(stage) {
     camera.lookAt(0, y, 0)
     bread.rotation.y = angle
     renderer.render(scene, camera)
-    hero.classList.add('interactive')
-    canvas.tabIndex = 0
+    if (canvas.tabIndex < 0) {
+      hero.classList.add('interactive')
+      canvas.tabIndex = 0
+    }
   }
   function draw() {
-    if (!frame) frame = requestAnimationFrame(render)
+    if (!frame)
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        render()
+      })
   }
   function rotate(a, t) {
+    rest()
     angle = a
     tilt = clamp(t, 0.16, 1.51)
     stage.classList.toggle('turned', angle !== startAngle || tilt !== startTilt)
@@ -254,8 +330,10 @@ export async function mount(stage) {
     if (!e.isPrimary || e.button !== 0) return
     canvas.setPointerCapture(e.pointerId)
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, angle, tilt }
+    rest()
   }
   canvas.onpointermove = (e) => {
+    if (!drag && e.pointerType === 'mouse') rest()
     if (drag?.id !== e.pointerId) return
     const scale = (PI * 1.48) / Math.min(canvas.clientWidth, canvas.clientHeight * 1.25)
     rotate(
@@ -263,9 +341,12 @@ export async function mount(stage) {
       drag.tilt + (e.clientY - drag.y) * scale * 0.49,
     )
   }
-  canvas.onlostpointercapture = () => {
+  function release(e) {
+    if (e.pointerId !== drag?.id) return
     drag = null
+    rest()
   }
+  canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = release
   canvas.onkeydown = (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return
     switch (e.key) {
@@ -292,14 +373,35 @@ export async function mount(stage) {
   }
   const observer = new ResizeObserver(draw)
   observer.observe(canvas)
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    sync()
+  })
+  visibility.observe(canvas)
+  const dialogs = new MutationObserver(sync)
+  for (const dialog of document.querySelectorAll('dialog')) {
+    dialogs.observe(dialog, { attributes: true, attributeFilter: ['open'] })
+  }
+  document.addEventListener('visibilitychange', sync)
   function fallback() {
+    stop()
+    drag = null
     hero.classList.remove('interactive')
     canvas.tabIndex = -1
   }
   canvas.addEventListener('webglcontextlost', fallback)
-  canvas.addEventListener('webglcontextrestored', draw)
+  canvas.addEventListener('webglcontextrestored', () => {
+    draw()
+    sync()
+  })
   window.addEventListener('pagehide', (e) => {
     if (e.persisted) return
+    stop()
+    clearTimeout(timer)
+    reduced.removeEventListener('change', preferenceChanged)
+    document.removeEventListener('visibilitychange', sync)
+    visibility.disconnect()
+    dialogs.disconnect()
     observer.disconnect()
     cancelAnimationFrame(frame)
     map.dispose()
