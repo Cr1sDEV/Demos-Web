@@ -293,3 +293,8 @@ tools[3].onclick = () => {
   tools[3].textContent = spinning ? 'Pausar' : 'Girar'
   tools[3].setAttribute('aria-pressed', spinning)
 }
+
+// La portada sigue siendo navegable aunque no se puedan cargar Three o las texturas.
+import('./loaf.js')
+  .then(({ mount }) => mount($('.loaf')))
+  .catch(() => $('.hero').classList.remove('interactive'))

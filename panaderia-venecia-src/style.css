@@ -254,7 +254,7 @@ nav [aria-current]:after {
   background:
     linear-gradient(180deg, #140b05da, transparent 33%),
     linear-gradient(90deg, #160c0699, #1a0a045c 34%, transparent 63%),
-    url(/assets/horneado.webp) center center / cover no-repeat,
+    var(--table, url(/assets/horneado.webp)) center center / cover no-repeat,
     #190e07;
   position: relative;
 }
@@ -894,7 +894,7 @@ textarea {
   .hero {
     background:
       linear-gradient(180deg, #170c05 2%, #1d0e06 41%, #1d0e06bc 57%, transparent 76%),
-      url(/assets/horneado.webp) 85% bottom/auto 59% no-repeat,
+      var(--table, url(/assets/horneado.webp)) 85% bottom/auto 59% no-repeat,
       #1b0d06;
   }
   .intro {
@@ -1060,7 +1060,8 @@ textarea {
   .hero {
     background-image:
       linear-gradient(180deg, #140b05da, transparent 33%),
-      linear-gradient(90deg, #160c06ac, #190a0475 54%, transparent 82%), url(/assets/horneado.webp);
+      linear-gradient(90deg, #160c06ac, #190a0475 54%, transparent 82%),
+      var(--table, url(/assets/horneado.webp));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1085,5 +1086,123 @@ textarea {
   }
   .photo {
     pointer-events: none;
+  }
+}
+
+/* El mesón reemplaza la foto original solo después del primer fotograma del pan. */
+.hero.interactive {
+  --table: url(/assets/meson.webp);
+}
+.loaf {
+  visibility: hidden;
+  position: absolute;
+  width: 60%;
+  right: -5%;
+  top: calc(var(--bar) - 12px);
+  bottom: 54px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.interactive .loaf {
+  visibility: visible;
+}
+.loaf canvas {
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 44%;
+}
+.loaf canvas:active {
+  cursor: grabbing;
+}
+.seal {
+  pointer-events: none;
+}
+.turn-label {
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  transform: translateX(-50%);
+  color: var(--paper);
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+.turn-label span,
+.turn-label button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: #211007ce;
+  border-radius: 28px;
+}
+.turn-label .icon {
+  color: var(--gold);
+  width: 22px;
+}
+.turn-label span {
+  pointer-events: none;
+}
+.turn-label button,
+.turned .turn-label span {
+  display: none;
+}
+.turned .turn-label button {
+  display: flex;
+}
+@media (min-width: 681px) and (max-width: 1050px) {
+  .loaf {
+    width: 55%;
+    right: -4%;
+  }
+  .interactive .seal {
+    bottom: 17%;
+    width: 96px;
+  }
+}
+@media (min-width: 681px) and (max-width: 840px) {
+  .loaf {
+    width: 51%;
+    right: -4%;
+  }
+  .actions {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .actions .cta {
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .lead {
+    max-width: 18em;
+  }
+}
+@media (max-width: 680px) {
+  .intro {
+    padding-bottom: clamp(338px, 93vw, 444px);
+  }
+  .loaf {
+    top: auto;
+    bottom: 57px;
+    right: -5%;
+    width: 110%;
+    height: clamp(282px, 75vw, 380px);
+  }
+  .interactive .seal {
+    width: clamp(70px, 20vw, 100px);
+    bottom: 11%;
+    right: -2%;
+  }
+  .turn-label {
+    bottom: -33px;
+    font-size: 13px;
+  }
+  .hero.interactive {
+    background-size:
+      auto,
+      auto 65%;
   }
 }
