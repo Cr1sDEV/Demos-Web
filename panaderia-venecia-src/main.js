@@ -341,9 +341,8 @@ viewer.onclose = () => {
 function advance(step) {
   openViewer(group[(group.indexOf(selected) + step + group.length) % group.length])
 }
-$('.show3d').onclick = () => {
-  openViewer(products[0], true)
-}
+let featured = products[0]
+$('.show3d').onclick = () => openViewer(featured, true)
 $('.prev').onclick = () => advance(-1)
 $('.next').onclick = () => advance(1)
 function zoom(factor) {
@@ -357,5 +356,10 @@ tools[3].onclick = () => setAutoTurn(!autoTurn)
 
 // La portada sigue siendo navegable aunque no se puedan cargar Three o las texturas.
 import('./loaf.js')
-  .then(({ mount }) => mount($('.loaf')))
+  .then(({ mount }) =>
+    mount($('.loaf'), products, (product) => {
+      featured = product
+      $('.show3d').setAttribute('aria-label', 'Explorar en 3D: ' + product.name)
+    }),
+  )
   .catch(() => $('.hero').classList.remove('interactive'))

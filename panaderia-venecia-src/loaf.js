@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { showcase } from './showcase'
 import { turnDuration, resumeDelay, rampDuration } from './rotation'
 
 const { sin, cos, exp, PI } = Math
@@ -182,7 +183,7 @@ export function assemble(map, compact) {
   return { scene, bread, shadow }
 }
 
-export async function mount(stage) {
+export async function mount(stage, products, onProduct) {
   const canvas = stage.querySelector('canvas')
   const hero = stage.closest('.hero')
   const reset = stage.querySelector('.turn-label button')
@@ -202,9 +203,28 @@ export async function mount(stage) {
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 16)
   const map = crust(top, side)
   const { scene, bread, shadow } = assemble(map, canvas.clientWidth < 530)
-  let angle = startAngle,
-    tilt = startTilt,
-    frame = 0,
+  const intro = {
+    scene,
+    bread,
+    index: -1,
+    angle: startAngle,
+    tilt: startTilt,
+    initialAngle: startAngle,
+    initialTilt: startTilt,
+  }
+  const caption = stage.querySelector('.turn-label span')
+  const gallery = showcase(renderer, camera, intro, products, (product) => {
+    stage.classList.remove('turned')
+    stage.dataset.product = product.id
+    caption.textContent = product.name
+    canvas.setAttribute(
+      'aria-label',
+      product.name +
+        ' en 3D. Arrastra o usa las flechas para girar. Pulsa cero para volver a la vista inicial.',
+    )
+    onProduct(product)
+  })
+  let frame = 0,
     drag = null,
     lastW = 0,
     lastH = 0
@@ -220,13 +240,15 @@ export async function mount(stage) {
   function stop() {
     cancelAnimationFrame(animation)
     animation = 0
+    if (gallery.interrupt()) draw()
   }
   function tick(now) {
     const elapsed = now - previous
     // Limitar los dibujos para no gastar GPU en pantallas de alta frecuencia.
     if (elapsed >= 32) {
       const speed = smoothstep(now - started, 0, rampDuration)
-      angle += (2 * PI * Math.min(elapsed, 100) * speed) / turnDuration
+      const delta = (2 * PI * Math.min(elapsed, 100) * speed) / turnDuration
+      gallery.advance(elapsed, delta, !reduced.matches)
       previous = now
       render()
     }
@@ -263,13 +285,24 @@ export async function mount(stage) {
     enabled = value
     clearTimeout(timer)
     timer = 0
-    const label = enabled ? 'Pausar giro automático' : 'Activar giro automático'
+    const label = enabled ? 'Pausar presentación' : 'Reproducir presentación'
     toggle.setAttribute('aria-label', label)
     toggle.title = label
     toggle.classList.toggle('paused', !enabled)
     sync()
   }
   toggle.onclick = () => setEnabled(!enabled)
+  for (const button of stage.querySelectorAll('[data-step]')) {
+    button.onclick = async () => {
+      if (drag) return
+      clearTimeout(timer)
+      timer = 0
+      stop()
+      await gallery.select(Number(button.dataset.step))
+      draw()
+      sync()
+    }
+  }
   const preferenceChanged = () => setEnabled(!reduced.matches)
   reduced.addEventListener('change', preferenceChanged)
   setEnabled(enabled)
@@ -285,21 +318,7 @@ export async function mount(stage) {
       renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8, 1350 / Math.max(w, h)))
       renderer.setSize(w, h, false)
     }
-    // En proyección ortográfica, los límites de la miga cambian con la inclinación.
-    // La cámara sigue el centro del perfil sin cambiar de escala durante el giro.
-    const y = 0.484
-    const middle = 0.025 - 0.055 * sin(tilt * 2)
-    const width = Math.max(2.25, aspect * (1.54 + 0.75 * sin(tilt)))
-    camera.left = -width / 2
-    camera.right = width / 2
-    camera.top = (width * h) / w / 2 + middle
-    camera.bottom = middle - (width * h) / w / 2
-    camera.updateProjectionMatrix()
-
-    camera.position.set(0, y + 5 * sin(tilt), 5 * cos(tilt))
-    camera.lookAt(0, y, 0)
-    bread.rotation.y = angle
-    renderer.render(scene, camera)
+    gallery.render(aspect)
     if (canvas.tabIndex < 0) {
       hero.classList.add('interactive')
       canvas.tabIndex = 0
@@ -314,13 +333,14 @@ export async function mount(stage) {
   }
   function rotate(a, t) {
     rest()
-    angle = a
-    tilt = clamp(t, 0.16, 1.51)
-    stage.classList.toggle('turned', angle !== startAngle || tilt !== startTilt)
+    const shot = gallery.current
+    shot.angle = a
+    shot.tilt = clamp(t, 0.16, 1.51)
+    stage.classList.toggle('turned', a !== shot.initialAngle || shot.tilt !== shot.initialTilt)
     draw()
   }
   function restore() {
-    rotate(startAngle, startTilt)
+    rotate(gallery.current.initialAngle, gallery.current.initialTilt)
     canvas.focus({ preventScroll: true })
   }
   reset.onclick = restore
@@ -328,6 +348,7 @@ export async function mount(stage) {
   canvas.onpointerdown = (e) => {
     if (!e.isPrimary || e.button !== 0) return
     canvas.setPointerCapture(e.pointerId)
+    const { angle, tilt } = gallery.current
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, angle, tilt }
     rest()
   }
@@ -348,6 +369,7 @@ export async function mount(stage) {
   canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = release
   canvas.onkeydown = (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return
+    const { angle, tilt } = gallery.current
     switch (e.key) {
       case 'ArrowLeft':
         rotate(angle - 0.26, tilt)
@@ -403,6 +425,7 @@ export async function mount(stage) {
     dialogs.disconnect()
     observer.disconnect()
     cancelAnimationFrame(frame)
+    gallery.dispose()
     map.dispose()
     shadow.material.map.dispose()
     for (const mesh of [bread, shadow]) {

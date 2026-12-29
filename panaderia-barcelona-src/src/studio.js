@@ -190,7 +190,9 @@ function envelope(root, angle, distance) {
 
 const heroDistance = 6.5
 
-async function buildShot(id, grainMap, inline) {
+// The Venecia cover reuses these scenes with its own camera and renderer.
+export { grainUrl }
+export async function buildShot(id, grainMap, inline) {
   const root = await getObject(id)
   const bounds = new THREE.Box3().setFromObject(root, true)
   const size = bounds.getSize(new THREE.Vector3())
@@ -242,6 +244,7 @@ async function buildShot(id, grainMap, inline) {
     scene,
     shadow,
     angle,
+    model,
     profile: inline ? envelope(model, angle, heroDistance) : null,
     dispose() {
       release(scene)

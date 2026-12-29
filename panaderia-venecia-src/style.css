@@ -1119,13 +1119,19 @@ textarea {
   pointer-events: none;
 }
 .turn-controls,
+.cover-step,
 .auto-turn {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
 }
+.cover-step[data-step='-1'] .icon {
+  transform: rotate(180deg);
+}
+.cover-step,
 .auto-turn {
+  flex-shrink: 0;
   width: 44px;
   height: 44px;
   background: #211007ce;
@@ -1142,6 +1148,11 @@ textarea {
   display: none;
 }
 .turn-controls {
+  background: #211007eb;
+  border: 1px solid #f7dcad47;
+  border-radius: 32px;
+  gap: 0;
+  max-width: 96%;
   position: absolute;
   left: 50%;
   bottom: -22px;
@@ -1151,16 +1162,33 @@ textarea {
   font-size: 14px;
   font-weight: 600;
 }
+.turn-label {
+  width: clamp(164px, 15vw, 205px);
+  min-width: 0;
+}
 .turn-label span,
 .turn-label button {
+  width: 100%;
   display: flex;
   gap: 8px;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 16px;
-  background: #211007ce;
+  padding: 0 3px;
+  background: transparent;
   border-radius: 28px;
+}
+.turn-controls .cover-step,
+.turn-controls .auto-turn {
+  background: transparent;
+}
+.turn-controls .cover-step .icon {
+  width: 18px;
+}
+@media (hover: hover) {
+  .turn-controls button:hover {
+    background: #ffd0882b;
+  }
 }
 .turn-label .icon {
   color: var(--gold);
@@ -1222,6 +1250,9 @@ textarea {
   .turn-controls {
     bottom: -33px;
     font-size: 13px;
+  }
+  .turn-label {
+    width: 178px;
   }
   .hero.interactive {
     background-size:

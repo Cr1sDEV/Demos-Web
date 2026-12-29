@@ -9,8 +9,8 @@
   <meta property="og:image" content="https://cr1sdev.github.io/Demos-Web/panaderia-venecia/assets/portada.webp">
   <link rel="icon" href="./trigo.svg">
   <link rel="preload" href="./assets/horneado.webp" as="image" fetchpriority="high">
-  <script type="module" crossorigin src="./assets/index-B1tVURIR.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CZDjo64F.css">
+  <script type="module" crossorigin src="./assets/index-BmsBlrs0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BqplcxCC.css">
 </head>
 <body data-craft-page data-craft-preset="boutique">
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -48,12 +48,14 @@
         </div>
         <div class="loaf">
           <canvas tabindex="-1" aria-label="Pan de campo en 3D. Arrastra o usa las flechas para girar. Pulsa cero para volver a la vista inicial."></canvas>
-          <div class="turn-controls">
+          <div class="turn-controls" role="group" aria-label="Productos destacados">
+            <button type="button" class="cover-step" data-step="-1" aria-label="Destacado anterior"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
             <div class="turn-label">
-            <span><svg class="icon" viewBox="0 0 28 24" aria-hidden="true"><path d="M8 17c-4-1-6-3-6-5 0-3 5-5 12-5s12 2 12 5-5 5-12 5m3-3-3 3 3 3"/></svg>Arrastra para girar</span>
-            <button type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Vista inicial</button>
+              <span><svg class="icon" viewBox="0 0 28 24" aria-hidden="true"><path d="M8 17c-4-1-6-3-6-5 0-3 5-5 12-5s12 2 12 5-5 5-12 5m3-3-3 3 3 3"/></svg>Arrastra para girar</span>
+              <button type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Vista inicial</button>
             </div>
-            <button type="button" class="auto-turn" aria-label="Pausar giro automático">
+            <button type="button" class="cover-step" data-step="1" aria-label="Destacado siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" class="auto-turn" aria-label="Pausar presentación">
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/><path d="M6 3l15 9-15 9z"/></svg>
             </button>
           </div>
