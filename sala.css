@@ -264,6 +264,10 @@
 .step button {
   width: 46px;
 }
+.autoplay svg {
+  width: 18px;
+  height: 18px;
+}
 .step button:first-child svg {
   transform: rotate(90deg);
 }
@@ -374,7 +378,7 @@
     font-size: 11px;
     align-self: center;
     justify-self: center;
-    margin-right: 26px;
+    margin-right: 82px;
     gap: 6px;
   }
   .gesture svg {
@@ -399,10 +403,12 @@
     margin-top: 8cqw;
   }
 }
-@media (max-width: 370px) {
+@media (max-width: 435px) {
   .gesture {
     display: none;
   }
+}
+@media (max-width: 370px) {
   .room {
     --edge: 14px;
   }
@@ -444,6 +450,9 @@
   .step button,
   .signature img {
     width: 36px;
+  }
+  .step {
+    gap: 5px;
   }
   .index {
     gap: 7px;

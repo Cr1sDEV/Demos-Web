@@ -103,6 +103,41 @@ export function createRoom(demos) {
   let start = 0,
     entering = !!renderer && !motion.matches && !location.hash && !restored;
   room.classList.toggle('arriving', entering);
+
+  // Un único plazo de seis segundos desde el último cambio o gesto.
+  const interval = 6000;
+  const autoplay = get('.autoplay');
+  let timer,
+    inView = false,
+    paused = motion.matches;
+  function schedule() {
+    clearTimeout(timer);
+    if (
+      paused ||
+      !start ||
+      !inView ||
+      document.hidden ||
+      drag ||
+      opening ||
+      feature.matches(':focus-visible')
+    )
+      return;
+    timer = setTimeout(() => move(target + 1), interval);
+  }
+  function setPaused(value) {
+    paused = value;
+    autoplay.title = paused ? 'Reanudar avance automático' : 'Pausar avance automático';
+    autoplay.setAttribute('aria-label', autoplay.title);
+    autoplay.querySelector('path').setAttribute('d', paused ? 'M7 5l11 7-11 7Z' : 'M8 5v14m8-14v14');
+    lettering.setAttribute('aria-live', paused ? 'polite' : 'off');
+    schedule();
+  }
+  setPaused(paused);
+  autoplay.onclick = () => setPaused(!paused);
+  feature.addEventListener('focus', schedule);
+  feature.addEventListener('blur', schedule);
+  room.addEventListener('pointermove', schedule, { passive: true });
+  room.addEventListener('wheel', schedule, { passive: true });
   function resize() {
     width = feature.offsetWidth;
     height = feature.offsetHeight;
@@ -123,22 +158,34 @@ export function createRoom(demos) {
     init();
     resize();
   });
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (!visible) {
-      entering = false;
-      mouseX = mouseY = 0;
-    }
+  new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting;
+      inView = entry.intersectionRatio >= 0.5;
+      schedule();
+      if (!visible) {
+        entering = false;
+        mouseX = mouseY = 0;
+      }
+      wake();
+    },
+    { threshold: [0, 0.5] },
+  ).observe(room);
+  document.addEventListener('visibilitychange', () => {
+    schedule();
     wake();
-  }).observe(room);
-  document.addEventListener('visibilitychange', wake);
-  motion.addEventListener('change', () => move(target));
+  });
+  motion.addEventListener('change', () => {
+    if (motion.matches) setPaused(true);
+    move(target);
+  });
   function wake() {
     if (visible && !document.hidden && !frame) frame = requestAnimationFrame(render);
   }
   function move(n) {
     entering = false;
     target = n;
+    schedule();
     if (!renderer || motion.matches) {
       position = n;
       label(wrap(n));
@@ -153,7 +200,10 @@ export function createRoom(demos) {
     if (entering && !images[0].complete) return;
     room.classList.remove('arriving');
     if (!images[initial].naturalWidth) entering = false;
-    if (!start) start = now;
+    if (!start) {
+      start = now;
+      schedule();
+    }
     const entry = entering ? 1 - ease(Math.min(1, (now - start) / 1450)) : 0;
     if (entry === 0) entering = false;
     const still = motion.matches || !renderer;
@@ -225,15 +275,19 @@ export function createRoom(demos) {
     },
     { passive: false },
   );
-  let suppress = false;
+  let suppress = false,
+    touch = false;
   stage.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;
     suppress = false;
+    touch = e.pointerType === 'touch';
+    clearTimeout(timer);
     e.target.setPointerCapture(e.pointerId);
     drag = {
       id: e.pointerId,
       start: e.clientX,
       origin: position,
+      pressed: e.timeStamp,
       last: e.clientX,
       time: e.timeStamp,
       velocity: 0,
@@ -273,7 +327,10 @@ export function createRoom(demos) {
       if (end === Math.round(drag.origin) && Math.abs(distance) > 0.18) end += Math.sign(distance);
       move(e.type === 'pointercancel' ? Math.round(position) : end);
     }
+    if (e.timeStamp - drag.pressed > 500) suppress = true;
     drag = null;
+    schedule();
+    wake();
     room.classList.remove('dragging');
   }
   stage.addEventListener('pointerup', finish);
@@ -284,7 +341,8 @@ export function createRoom(demos) {
     wake();
   });
   stage.addEventListener('click', (e) => {
-    if (e.detail && suppress) {
+    // Tocar la foto deja tiempo para mirarla. El botón sigue abriendo la demo.
+    if (e.detail && (suppress || (touch && e.target === feature))) {
       e.preventDefault();
       return;
     }
@@ -300,12 +358,14 @@ export function createRoom(demos) {
     move(Math.round(position));
     const href = feature.href;
     opening = performance.now();
+    clearTimeout(timer);
     wake();
     setTimeout(() => location.assign(href), 310);
   });
   window.addEventListener('pageshow', (event) => {
     if (event.persisted && opening) position = target;
     opening = 0;
+    schedule();
     wake();
   });
 }
