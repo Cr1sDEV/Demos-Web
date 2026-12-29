@@ -135,7 +135,7 @@ export function screens(canvas, images) {
       for (const rel of [-2, 2, -1, 1, 0]) {
         const i = center + rel;
         const img = images[((i % images.length) + images.length) % images.length];
-        if (!img.naturalWidth) continue;
+        if (!img.complete || !img.naturalWidth) continue;
         keep.add(img);
         if (Math.abs(i - position) > 1.63) continue;
         bind(img);

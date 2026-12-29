@@ -1,4 +1,4 @@
-import { screens } from './pantallas.js?v=1';
+import { screens } from './pantallas.js?v=2';
 
 // Corte de línea, tamaño óptico y luz ambiente de cada portada.
 const art = {
@@ -109,7 +109,8 @@ export function createRoom(demos) {
   const autoplay = get('.autoplay');
   let timer,
     inView = false,
-    paused = motion.matches;
+    paused = motion.matches,
+    manualPlay = false;
   function schedule() {
     clearTimeout(timer);
     if (
@@ -122,7 +123,11 @@ export function createRoom(demos) {
       feature.matches(':focus-visible')
     )
       return;
-    timer = setTimeout(() => move(target + 1), interval);
+    timer = setTimeout(() => {
+      // Algunos navegadores aplican la preferencia antes de emitir el evento de cambio.
+      if (motion.matches && !manualPlay) setPaused(true);
+      else move(target + 1);
+    }, interval);
   }
   function setPaused(value) {
     paused = value;
@@ -133,7 +138,10 @@ export function createRoom(demos) {
     schedule();
   }
   setPaused(paused);
-  autoplay.onclick = () => setPaused(!paused);
+  autoplay.onclick = () => {
+    manualPlay = paused && motion.matches;
+    setPaused(!paused);
+  };
   feature.addEventListener('focus', schedule);
   feature.addEventListener('blur', schedule);
   room.addEventListener('pointermove', schedule, { passive: true });
@@ -176,6 +184,7 @@ export function createRoom(demos) {
     wake();
   });
   motion.addEventListener('change', () => {
+    manualPlay = false;
     if (motion.matches) setPaused(true);
     move(target);
   });
@@ -221,7 +230,10 @@ export function createRoom(demos) {
     const zoom = opening ? ease(Math.min(1, (now - opening) / 360)) : 0;
     const traveling = position !== target && !drag;
     renderer?.draw(position - entry * 0.71, entry, speed, x, y, zoom);
-    room.classList.toggle('rendered', !!renderer && !!images[current].naturalWidth);
+    room.classList.toggle(
+      'rendered',
+      !!renderer && images[current].complete && !!images[current].naturalWidth,
+    );
     const fade = Math.max(0, 1 - Math.abs(delta) * 3);
     lettering.style.opacity = still ? 1 : fade * Math.max(0, 1 - entry * 3) * (1 - zoom);
     lettering.style.transform = still
