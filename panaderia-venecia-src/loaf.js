@@ -1,11 +1,10 @@
 import * as THREE from 'three'
+import { turnDuration, resumeDelay, rampDuration } from './rotation'
 
 const { sin, cos, exp, PI } = Math
 const { clamp, smoothstep } = THREE.MathUtils
 const startAngle = -0.26
 const startTilt = 1.01
-const turnDuration = 40000
-const resumeDelay = 2500
 
 // Un solo atlas polar. La espiga no se repite en la pared lateral ni al dar una vuelta.
 function crust(top, side) {
@@ -226,7 +225,7 @@ export async function mount(stage) {
     const elapsed = now - previous
     // Limitar los dibujos para no gastar GPU en pantallas de alta frecuencia.
     if (elapsed >= 32) {
-      const speed = smoothstep(now - started, 0, 600)
+      const speed = smoothstep(now - started, 0, rampDuration)
       angle += (2 * PI * Math.min(elapsed, 100) * speed) / turnDuration
       previous = now
       render()

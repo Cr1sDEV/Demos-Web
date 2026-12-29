@@ -274,6 +274,7 @@ export function createStudio(
   controls.enableDamping = true
   controls.dampingFactor = 0.12
   controls.autoRotateSpeed = inline ? 0.84 : 1.35
+  let timedSpin = null
   // Let page scrolling pass over the hero until the visitor engages the model.
   function wheel(event) {
     if (document.activeElement !== canvas) event.stopImmediatePropagation()
@@ -314,6 +315,12 @@ export function createStudio(
         orbit.phi = targetPhi
       }
       camera.position.setFromSpherical(orbit)
+    }
+    // Optional timed rotation leaves the camera's zoom and tilt untouched.
+    if (controls.autoRotate && timedSpin) {
+      const { start, duration, ramp } = timedSpin
+      controls.autoRotateSpeed =
+        (60000 / duration) * THREE.MathUtils.smoothstep(time - start, 0, ramp)
     }
     const moving = controls.update(dt)
     const percent = Math.round((100 * baseDistance) / controls.getDistance())
@@ -570,7 +577,12 @@ export function createStudio(
       }
     },
     reset,
-    spin(enabled) {
+    spin(enabled, timing) {
+      if (timing) {
+        // The ramp replaces damping so a press stops the turn immediately.
+        controls.enableDamping = false
+        timedSpin = enabled ? { ...timing, start: performance.now() } : null
+      }
       restoring = enabled && inline && !reduced.matches
       controls.autoRotate = enabled
       invalidate()

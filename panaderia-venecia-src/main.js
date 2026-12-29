@@ -1,3 +1,5 @@
+import { turnDuration, resumeDelay, rampDuration } from './rotation'
+
 const $ = (query, root = document) => root.querySelector(query)
 const all = (query, root = document) => [...root.querySelectorAll(query)]
 const header = $('header')
@@ -193,29 +195,84 @@ for (const dialog of [viewer, list]) {
   }
 }
 
-// Three.js solo se solicita al abrir una ficha. Una foto sustituye al modelo sin WebGL.
+// Una foto sustituye al modelo sin WebGL.
 const area = $('.canvas-area')
 const tools = all('.tools button')
 const status = $('.stage [role=status]')
 let selected,
   studio,
-  spinning,
   request = 0,
   group = products
-function paused() {
-  spinning = false
-  $('.spin').textContent = 'Girar'
-  $('.spin').setAttribute('aria-pressed', false)
+
+const timing = { duration: turnDuration, ramp: rampDuration }
+const pointers = new Set()
+let autoTurn = !reduced.matches
+let ready = false
+let running = false
+let resumeTimer = 0
+
+// La pausa manual persiste al cambiar de producto. La pausa de un gesto
+// termina al soltar el último dedo y esperar el mismo intervalo que en la portada.
+function syncTurn() {
+  const shouldRun =
+    viewer.open && ready && autoTurn && !document.hidden && !pointers.size && !resumeTimer
+  if (running === shouldRun) return
+  running = shouldRun
+  studio?.spin(running, timing)
 }
+function clearResume() {
+  clearTimeout(resumeTimer)
+  resumeTimer = 0
+}
+function rest() {
+  clearResume()
+  if (autoTurn && ready && !pointers.size) {
+    resumeTimer = setTimeout(() => {
+      resumeTimer = 0
+      syncTurn()
+    }, resumeDelay)
+  }
+  syncTurn()
+}
+function setAutoTurn(value) {
+  autoTurn = value
+  clearResume()
+  tools[3].textContent = value ? 'Pausar' : 'Girar'
+  tools[3].setAttribute('aria-pressed', value)
+  syncTurn()
+}
+function release(e) {
+  if (pointers.delete(e.pointerId)) rest()
+}
+function bindInteraction(canvas) {
+  canvas.addEventListener(
+    'pointerdown',
+    (e) => {
+      pointers.add(e.pointerId)
+      rest()
+    },
+    { capture: true },
+  )
+  canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = release
+  canvas.onpointermove = (e) => {
+    if (e.pointerType === 'mouse' && !pointers.size) rest()
+  }
+}
+document.addEventListener('visibilitychange', syncTurn)
+reduced.addEventListener('change', () => setAutoTurn(!reduced.matches))
 function report(state) {
   if (!viewer.open) return
-  status.textContent = state === 'ready' ? '' : 'Cargando vista 3D…'
+  ready = state === 'ready'
+  if (!ready) clearResume()
+  syncTurn()
+  status.textContent = ready ? '' : 'Cargando vista 3D…'
   if (state === 'error') {
     const photo = new Image()
     photo.src = selected.photo
     photo.alt = selected.name
     area.replaceChildren(photo)
     status.textContent = 'Vista 3D no disponible. Mostrando foto.'
+    pointers.clear()
     studio?.dispose()
     studio = null
   }
@@ -224,6 +281,7 @@ async function openViewer(p, showAll = false) {
   const version = ++request
   selected = p
   if (!viewer.open) {
+    setAutoTurn(!reduced.matches)
     group = showAll ? products : products.filter((q) => !q.article.hidden)
     $('.prev').hidden = $('.next').hidden = group.length < 2
   }
@@ -244,7 +302,8 @@ async function openViewer(p, showAll = false) {
         'Vista 3D. Gira con las flechas, acerca con +, aleja con − y restablece con 0.',
       )
       area.replaceChildren(canvas)
-      studio = createStudio(canvas, report, (n) => (tools[1].textContent = n + '%'), paused)
+      studio = createStudio(canvas, report, (n) => (tools[1].textContent = n + '%'), rest)
+      bindInteraction(canvas)
       canvas.onkeydown = (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey) return
         const action = {
@@ -270,11 +329,14 @@ async function openViewer(p, showAll = false) {
 }
 viewer.onclose = () => {
   request++
+  ready = false
+  clearResume()
+  pointers.clear()
+  syncTurn()
   studio?.dispose()
   studio = null
   area.replaceChildren()
   tools[1].textContent = '100%'
-  paused()
 }
 function advance(step) {
   openViewer(group[(group.indexOf(selected) + step + group.length) % group.length])
@@ -284,15 +346,14 @@ $('.show3d').onclick = () => {
 }
 $('.prev').onclick = () => advance(-1)
 $('.next').onclick = () => advance(1)
-tools[0].onclick = () => studio?.zoomBy(1 / 1.2)
-tools[1].onclick = () => studio?.reset()
-tools[2].onclick = () => studio?.zoomBy(1.2)
-tools[3].onclick = () => {
-  spinning = !spinning
-  studio?.spin(spinning)
-  tools[3].textContent = spinning ? 'Pausar' : 'Girar'
-  tools[3].setAttribute('aria-pressed', spinning)
+function zoom(factor) {
+  rest()
+  studio?.zoomBy(factor)
 }
+tools[0].onclick = () => zoom(1 / 1.2)
+tools[1].onclick = () => studio?.reset()
+tools[2].onclick = () => zoom(1.2)
+tools[3].onclick = () => setAutoTurn(!autoTurn)
 
 // La portada sigue siendo navegable aunque no se puedan cargar Three o las texturas.
 import('./loaf.js')
