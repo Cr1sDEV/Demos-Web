@@ -28,7 +28,7 @@
   filter: blur(14vw);
   opacity: 0.28;
   border-radius: 50%;
-  transition: background-color .85s var(--ease);
+  transition: background-color 0.85s var(--ease);
 }
 .room :focus-visible {
   outline-color: white;
@@ -112,18 +112,18 @@
   pointer-events: none;
 }
 /* El encuadre deja de estar recortado por la galería al cruzar la pantalla. */
-.room.opening-site {
+.room:is(.opening-site, .returning-site) {
   z-index: 20;
   touch-action: none;
 }
-.opening-site::after {
+:is(.opening-site, .returning-site)::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   background: linear-gradient(transparent 30%, #0c0b0c);
 }
-.opening-site .stage canvas {
+:is(.opening-site, .returning-site) .stage canvas {
   position: fixed;
   inset: 0;
   transform: none;
@@ -136,7 +136,9 @@
 .opening-site .feature {
   pointer-events: none;
   opacity: 0;
-  transition: opacity 240ms ease-out, transform 380ms ease-out;
+  transition:
+    opacity 240ms ease-out,
+    transform 380ms ease-out;
 }
 .opening-site .room-top {
   transform: translateY(-18px);
@@ -148,8 +150,71 @@
   transform: translate(-50%, -50%) scale(1.12);
   outline: none;
 }
-.opening-site .enter {
+:is(.opening-site, .returning-site) .enter {
   pointer-events: none;
+}
+.returning-site {
+  --settle: 0;
+}
+.returning-site::after {
+  opacity: calc(1 - var(--settle));
+}
+.returning-site :is(.room-top, .deck, .feature) {
+  pointer-events: none;
+  opacity: var(--settle);
+  transition: none;
+  outline: none;
+}
+.returning-site .room-top {
+  transform: translateY(calc((var(--settle) - 1) * 18px));
+}
+.returning-site .deck {
+  transform: translateY(calc((1 - var(--settle)) * 22px));
+}
+.returning-site .feature {
+  transform: translate(-50%, -50%) scale(calc(1.12 - var(--settle) * 0.12));
+}
+.returning-site .poster {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+/* La página se disuelve sobre el primer fotograma del viaje de vuelta. */
+@media (prefers-reduced-motion: no-preference) {
+  .from-demo::view-transition-old(root) {
+    animation: salir-de-demo 520ms cubic-bezier(0.45, 0, 0.3, 1) both;
+    mix-blend-mode: normal;
+    z-index: 1;
+  }
+  .from-demo::view-transition-new(root) {
+    animation: recuperar-pantalla 580ms cubic-bezier(0.2, 0.65, 0.25, 1) both;
+    mix-blend-mode: normal;
+  }
+  @keyframes salir-de-demo {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    20% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  @keyframes recuperar-pantalla {
+    from {
+      transform: scale(1.16);
+      filter: blur(6px);
+    }
+    to {
+      transform: scale(1);
+      filter: blur(0);
+    }
+  }
 }
 .poster {
   background-position: center;

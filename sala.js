@@ -134,7 +134,7 @@ export function createRoom(demos) {
     previous = 0,
     visible = false,
     drag = null,
-    opening = 0;
+    camera = null;
   const approachMs = 830;
   let navigateTimer, restoreTimer, prefetch;
   let start = 0,
@@ -146,7 +146,7 @@ export function createRoom(demos) {
   const autoplay = get('.autoplay');
   let timer,
     inView = false,
-    paused = motion.matches,
+    paused = motion.matches || (restored && history.state?.galleryPaused === true),
     manualPlay = false;
   function schedule() {
     clearTimeout(timer);
@@ -156,7 +156,7 @@ export function createRoom(demos) {
       !inView ||
       document.hidden ||
       drag ||
-      opening ||
+      camera ||
       feature.matches(':focus-visible')
     )
       return;
@@ -186,7 +186,7 @@ export function createRoom(demos) {
   function resize() {
     width = feature.offsetWidth;
     height = feature.offsetHeight;
-    const center = opening ? stage.getBoundingClientRect().top + stage.offsetHeight / 2 : null;
+    const center = camera ? stage.getBoundingClientRect().top + stage.offsetHeight / 2 : null;
     renderer?.resize(width, height, center);
     wake();
   }
@@ -233,7 +233,7 @@ export function createRoom(demos) {
     if (visible && !document.hidden && !frame) frame = requestAnimationFrame(render);
   }
   function move(n, duration = 790) {
-    if (opening) return;
+    if (camera) return;
     entering = false;
     target = n;
     schedule();
@@ -259,6 +259,13 @@ export function createRoom(demos) {
     const dt = Math.min(50, now - previous);
     previous = now;
     if (entering && !images[0].complete) return;
+    if (camera?.returning) {
+      // Esperar a la textura antes de iniciar el movimiento de la cámara.
+      const cover = images[current];
+      if (!cover.complete) return;
+      if (!cover.naturalWidth || motion.matches || !renderer) resetEntry();
+      else if (camera.start === null) camera.start = now + camera.delay;
+    }
     room.classList.remove('arriving');
     if (!images[initial].naturalWidth) entering = false;
     if (!start) {
@@ -291,8 +298,13 @@ export function createRoom(demos) {
     // No presentar títulos fugaces al saltar varias miniaturas.
     const passing = travel && focus !== target && focus !== Math.round(travel.from);
     if (!passing) label(wrap(focus), Math.sign(step));
-    const elapsed = opening ? Math.max(0, (now - opening) / approachMs) : 0;
-    const zoom = smooth(Math.min(1, elapsed));
+    const progress = camera ? Math.max(0, Math.min(1, (now - camera.start) / approachMs)) : 0;
+    // El mismo recorrido y la misma curva de aceleración en sentido inverso.
+    const zoom = smooth(camera?.returning ? 1 - progress : progress);
+    if (camera?.returning) {
+      if (progress === 1) resetEntry();
+      else room.style.setProperty('--settle', smooth(Math.max(0, (progress - 0.42) / 0.58)));
+    }
     const traveling = travel && !drag;
     const steady = 1 - zoom;
     renderer?.draw(position - entry * 0.71, entry, speed * steady, x * steady, y * steady, zoom);
@@ -310,7 +322,7 @@ export function createRoom(demos) {
     if (
       entering ||
       traveling ||
-      (opening && zoom < 1) ||
+      (camera && progress < 1) ||
       speed ||
       (!still && Math.abs(x - mouseX) + Math.abs(y - mouseY) > 0.002)
     )
@@ -319,7 +331,7 @@ export function createRoom(demos) {
   get('.step button:first-child').onclick = () => move(target - 1);
   get('.step button:last-child').onclick = () => move(target + 1);
   document.addEventListener('keydown', (e) => {
-    if (opening) {
+    if (camera) {
       if (e.key === 'Escape') resetEntry();
       if (['Tab', ' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(e.key)) e.preventDefault();
       return;
@@ -339,7 +351,7 @@ export function createRoom(demos) {
   stage.addEventListener(
     'wheel',
     (e) => {
-      if (opening) {
+      if (camera) {
         e.preventDefault();
         return;
       }
@@ -367,7 +379,7 @@ export function createRoom(demos) {
   let suppress = false,
     touch = false;
   stage.addEventListener('pointerdown', (e) => {
-    if (opening || !e.isPrimary || e.button !== 0) return;
+    if (camera || !e.isPrimary || e.button !== 0) return;
     suppress = false;
     touch = e.pointerType === 'touch';
     clearTimeout(timer);
@@ -383,7 +395,7 @@ export function createRoom(demos) {
     };
   });
   stage.addEventListener('pointermove', (e) => {
-    if (opening || !e.isPrimary) return;
+    if (camera || !e.isPrimary) return;
     if (e.pointerType === 'mouse') {
       const rect = stage.getBoundingClientRect();
       mouseX = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1);
@@ -435,16 +447,50 @@ export function createRoom(demos) {
     clearTimeout(navigateTimer);
     clearTimeout(restoreTimer);
     prefetch?.remove();
-    if (opening) {
-      opening = 0;
+    if (camera) {
+      camera = null;
       position = lastPosition = target;
       speed = 0;
       travel = null;
-      room.classList.remove('opening-site');
+      room.classList.remove('opening-site', 'returning-site');
+      document.documentElement.classList.remove('from-demo');
+      room.style.removeProperty('--settle');
       resize();
     }
     schedule();
     wake();
+  }
+
+  function returnToGallery() {
+    const from = window.navigation?.activation?.from?.url;
+    const index = demos.findIndex((demo) => demo.id === history.state?.demo);
+    if (
+      index < 0 ||
+      motion.matches ||
+      !renderer ||
+      (from && new URL(from).pathname !== new URL(demos[index].path, location.href).pathname)
+    ) {
+      resetEntry();
+      return;
+    }
+
+    // En una restauración desde caché siguen vivos los temporizadores de salida.
+    clearTimeout(navigateTimer);
+    clearTimeout(restoreTimer);
+    clearTimeout(timer);
+    prefetch?.remove();
+    entering = false;
+    travel = drag = null;
+    position = lastPosition = target = index;
+    speed = x = y = mouseX = mouseY = 0;
+    label(index);
+    camera = { returning: true, start: null, delay: 0 };
+    document.documentElement.classList.add('from-demo');
+    room.classList.remove('opening-site', 'arriving');
+    room.classList.add('returning-site');
+    resize();
+    // Una textura que no termine de cargar no debe bloquear los controles.
+    restoreTimer = setTimeout(resetEntry, 3500);
   }
 
   function enterSite(href) {
@@ -456,7 +502,7 @@ export function createRoom(demos) {
     document.head.append(prefetch);
 
     move(Math.round(position), 360);
-    opening = performance.now();
+    camera = { start: performance.now(), returning: false };
     clearTimeout(timer);
     mouseX = mouseY = 0;
     room.classList.add('opening-site');
@@ -469,7 +515,7 @@ export function createRoom(demos) {
   }
 
   stage.addEventListener('click', (e) => {
-    if (opening) {
+    if (camera) {
       e.preventDefault();
       return;
     }
@@ -487,12 +533,18 @@ export function createRoom(demos) {
       return;
     }
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    history.replaceState({ ...history.state, demo: demos[current].id }, '');
+    history.replaceState({ ...history.state, demo: demos[current].id, galleryPaused: paused }, '');
     if (motion.matches || !renderer) return;
     e.preventDefault();
     enterSite(feature.href);
   });
+  // Un historial reconstruido ejecuta el módulo de nuevo. La caché de páginas
+  // conserva la escena anterior y la recuperamos al recibir pageshow.
+  if (restored && history.state?.demo) returnToGallery();
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted) resetEntry();
+    if (event.persisted && camera) returnToGallery();
+  });
+  window.addEventListener('pagereveal', (event) => {
+    if (camera?.returning && event.viewTransition) camera.delay = 360;
   });
 }
