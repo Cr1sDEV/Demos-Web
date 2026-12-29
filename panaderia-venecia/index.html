@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Panadería Venecia · San Javier de Loncomilla</title>
+  <meta name="description" content="Demo independiente de Panadería Venecia en San Javier de Loncomilla. Explora panes, empanadas y pasteles en 3D y arma una lista para la once.">
+  <meta name="theme-color" content="#201108">
+  <meta property="og:image" content="https://cr1sdev.github.io/Demos-Web/panaderia-venecia/assets/portada.webp">
+  <link rel="icon" href="./trigo.svg">
+  <link rel="preload" href="./assets/horneado.webp" as="image" fetchpriority="high">
+  <script type="module" crossorigin src="./assets/index-BgdShaJq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B4VuFx07.css">
+</head>
+<body data-craft-page data-craft-preset="boutique">
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4.5 7h15L21 20q0 1.5-2 1.5H5q-2 0-2-1.5ZM8.5 10V6a3.5 3.5 0 1 1 7 0v4"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 1 9.5 5.5v11L12 23l-9.5-5.5v-11L12 1ZM2.5 6.5 12 12l9.5-5.5M12 12v11M7.25 3.75l9.5 5.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="lines" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M4 16q-2 0-2-2V4q0-2 2-2h10q2 0 2 2"/></symbol>
+  </svg>
+  <a class="skip" href="#vitrina">Saltar a la vitrina</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#inicio" aria-label="Panadería Venecia, inicio"><img src="./trigo.svg" alt="" width="46" height="51"><span><small>Panadería</small>Venecia</span></a>
+      <nav id="nav" aria-label="Principal">
+        <a href="#inicio" aria-current="location">Inicio</a>
+        <a href="#vitrina">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+      <button class="bag" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#bag"/></svg><span>Mi bolsa</span><b>0</b></button>
+      <button class="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#lines"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="inicio" class="hero">
+      <div class="wrap intro">
+        <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>San Javier de Loncomilla</p>
+        <h1>Panadería <em>Venecia</em></h1>
+        <p class="lead">Pan recién horneado y pasteles artesanales para compartir a la hora de la once.</p>
+        <div class="actions">
+          <a class="cta" href="#vitrina">Ver productos <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="show3d" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>Explorar en 3D</button>
+        </div>
+        <img class="seal" src="./sello.svg" alt="Panadería artesanal" width="150" height="150">
+      </div>
+    </section>
+    <section id="vitrina" class="wrap shelf">
+      <div class="section-title">
+        <h2>Nuestra <em>vitrina</em></h2>
+        <div class="filters" role="group" aria-label="Filtrar productos">
+          <button aria-pressed="true">Todos</button>
+          <button aria-pressed="false">Panes</button>
+          <button aria-pressed="false">Salados</button>
+          <button aria-pressed="false">Pastelería</button>
+        </div>
+      </div>
+      <div class="products">
+        <article data-id="marraqueta-pan" data-category="Panes" data-price="1100" data-description="Cuatro gajos de corteza crujiente. Un poco de mantequilla en la miga tibia y ya está lista la once.">
+          <button class="photo" aria-label="Ver Marraqueta en 3D" aria-haspopup="dialog">
+            <img src="./assets/marraqueta-pan-D7T78Dx_.webp" width="800" height="600" loading="lazy" alt="Marraqueta">
+            <span><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>3D</span>
+          </button>
+          <h3>Marraqueta</h3>
+          <div class="row">
+            <p>$1.100 <span>/ ½ kg</span></p>
+            <div class="quantity"></div>
+          </div>
+        </article>
+        <article data-id="empanada-pino" data-category="Salados" data-price="2200" data-description="Masa dorada al horno con pino de carne y cebolla, huevo duro y aceituna.">
+          <button class="photo" aria-label="Ver Empanada de pino en 3D" aria-haspopup="dialog">
+            <img src="./assets/empanada-pino-BWIDgiZI.webp" width="800" height="600" loading="lazy" alt="Empanada de pino">
+            <span><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>3D</span>
+          </button>
+          <h3>Empanada de pino</h3>
+          <div class="row">
+            <p>$2.200 <span>/ unidad</span></p>
+            <div class="quantity"></div>
+          </div>
+        </article>
+        <article data-id="kuchen-frambuesa" data-category="Pastelería" data-price="2400" data-description="Frambuesas ácidas sobre crema suave, con migas doradas y una base de masa dulce.">
+          <button class="photo" aria-label="Ver Kuchen de frambuesa en 3D" aria-haspopup="dialog">
+            <img src="./assets/kuchen-frambuesa-e6Q_pFv8.webp" width="800" height="600" loading="lazy" alt="Kuchen de frambuesa">
+            <span><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>3D</span>
+          </button>
+          <h3>Kuchen de frambuesa</h3>
+          <div class="row">
+            <p>$2.400 <span>/ porción</span></p>
+            <div class="quantity"></div>
+          </div>
+        </article>
+        <article data-id="hallulla-pan" data-category="Panes" data-price="1100" data-description="Redonda y bajita, con una miga compacta que aguanta una buena capa de palta.">
+          <button class="photo" aria-label="Ver Hallulla en 3D" aria-haspopup="dialog">
+            <img src="./assets/hallulla-pan-BTINiBsM.webp" width="800" height="600" loading="lazy" alt="Hallulla">
+            <span><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>3D</span>
+          </button>
+          <h3>Hallulla</h3>
+          <div class="row">
+            <p>$1.100 <span>/ ½ kg</span></p>
+            <div class="quantity"></div>
+          </div>
+        </article>
+        <article data-id="torta-pasteleria" data-category="Pastelería" data-price="2600" data-description="Hojas finas y crujientes, una sobre otra, con manjar entre cada capa.">
+          <button class="photo" aria-label="Ver Torta de mil hojas en 3D" aria-haspopup="dialog">
+            <img src="./assets/torta-pasteleria-B4kIVx0-.webp" width="800" height="600" loading="lazy" alt="Torta de mil hojas">
+            <span><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>3D</span>
+          </button>
+          <h3>Torta de mil hojas</h3>
+          <div class="row">
+            <p>$2.600 <span>/ porción</span></p>
+            <div class="quantity"></div>
+          </div>
+        </article>
+        <article data-id="pan-amasado" data-category="Panes" data-price="1800" data-description="De corteza suave y miga firme. Pártelo por la mitad y tuéstalo con una lámina de queso.">
+          <button class="photo" aria-label="Ver Pan amasado en 3D" aria-haspopup="dialog">
+            <img src="./assets/pan-amasado-1BSMLD8i.webp" width="800" height="600" loading="lazy" alt="Pan amasado">
+            <span><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>3D</span>
+          </button>
+          <h3>Pan amasado</h3>
+          <div class="row">
+            <p>$1.800 <span>/ 4 unidades</span></p>
+            <div class="quantity"></div>
+          </div>
+        </article>
+      </div>
+      <p class="note">Vitrina de demostración. Imágenes, productos y precios de referencia en pesos chilenos.</p>
+    </section>
+    <section id="nosotros">
+      <div class="wrap story">
+        <img src="./assets/amasado.webp" alt="Manos dando forma a una masa sobre el mesón enharinado" width="1080" height="720" loading="lazy">
+        <div>
+          <p class="kicker">La panadería</p>
+          <h2>La once en <em>San Javier</em></h2>
+          <p>Hay quienes prefieren la marraqueta bien crujiente y quienes guardan la hallulla para tostarla. En Venecia hay espacio para los dos en la misma mesa.</p>
+          <p>Y si la familia se queda conversando un rato más, siempre se puede partir otra porción de mil hojas.</p>
+        </div>
+      </div>
+    </section>
+    <section id="ubicacion">
+      <div class="wrap address">
+        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+        <div><h2>Chorrillos 1327</h2><p>San Javier de Loncomilla, Región del Maule</p></div>
+        <a class="cta" href="https://www.google.com/maps/search/?api=1&amp;query=Panader%C3%ADa+Venecia+Chorrillos+1327+San+Javier+de+Loncomilla+Chile" rel="noopener noreferrer" target="_blank">Cómo llegar <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><a class="brand" href="#inicio" aria-label="Panadería Venecia, inicio"><img src="./trigo.svg" alt="" width="46" height="51"><span><small>Panadería</small>Venecia</span></a><p>Demo independiente de <a href="https://cr1sdev.github.io/">Cristóbal Soto</a>. Sitio no oficial.<br>Confirma la atención del local antes de ir.</p><a href="#inicio" class="circle" aria-label="Volver arriba"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="product-name" closedby="any">
+    <button type="button" class="circle close" aria-label="Cerrar" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+    <div class="stage">
+      <span class="mode"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>Vitrina 3D</span>
+      <div class="canvas-area"></div>
+      <button class="circle prev" aria-label="Producto anterior"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="circle next" aria-label="Producto siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div class="tools">
+        <button aria-label="Alejar">−</button><button aria-label="Restablecer vista">100%</button><button aria-label="Acercar">+</button>
+        <button aria-pressed="false" class="spin">Girar</button>
+      </div>
+      <p role="status"></p>
+    </div>
+    <div class="detail">
+      <div aria-live="polite"><h2 id="product-name"></h2><p></p></div>
+      <div class="row"><p></p><div class="quantity"></div></div>
+      <button class="go-bag">Ver mi bolsa <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+  <dialog id="list" aria-labelledby="list-title" closedby="any">
+    <button type="button" class="circle close" aria-label="Cerrar" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+    <h2 id="list-title">Mi bolsa</h2>
+    <div class="items"></div>
+    <div class="summary">
+      <p class="row">Total estimado <strong></strong></p>
+      <p class="note">Precios de ejemplo. Tu lista queda en este dispositivo y no se envía a la panadería.</p>
+      <button class="cta copy"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Copiar lista</button>
+      <textarea readonly aria-label="Lista para copiar" hidden></textarea>
+      <p role="status"></p>
+    </div>
+    <a href="#vitrina" class="browse">Seguir viendo productos <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </dialog>
+  <div class="sr" role="status" id="notice"></div>
+</body>
+</html>

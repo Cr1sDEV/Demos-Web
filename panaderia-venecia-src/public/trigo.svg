@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 64" fill="#f8c474">
+  <defs>
+    <g id="ear">
+      <path d="M0 0Q-5 6 0 12Q5 6 0 0M-7 8Q-7 16 -1 18Q0 12 -7 8M7 8Q7 16 1 18Q0 12 7 8M-8 15Q-7 23 -1 25Q0 18 -8 15M8 15Q7 23 1 25Q0 18 8 15M-8 22Q-7 30 -1 32Q0 26 -8 22M8 22Q7 30 1 32Q0 26 8 22"/>
+      <path d="M0 12V54" fill="none" stroke="#f8c474" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <use href="#ear" x="29" y="1"/>
+  <use href="#ear" transform="translate(6 11) rotate(-30)"/>
+  <use href="#ear" transform="translate(52 11) rotate(30)"/>
+  <path d="M29 52Q13 35 1 35Q12 44 29 52M29 52Q45 35 57 35Q46 44 29 52M21 49L37 48L37 51L21 52ZM28 52L30 52L30 63L28 63Z"/>
+</svg>

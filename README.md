@@ -5,6 +5,7 @@ Catálogo público de sitios de muestra para comercios y empresas de la Región 
 ## Enlaces en vivo (GitHub Pages)
 
 - **Portada:** https://cr1sdev.github.io/Demos-Web/
+- **Panadería Venecia (San Javier):** https://cr1sdev.github.io/Demos-Web/panaderia-venecia/
 - **Farmacia Gaete (San Javier):** https://cr1sdev.github.io/Demos-Web/farmacia-gaete/
 - **Fuego Rosa (San Javier):** https://cr1sdev.github.io/Demos-Web/fuego-rosa/
 - **Panadería Barcelona (San Javier):** https://cr1sdev.github.io/Demos-Web/panaderia-barcelona/
@@ -26,6 +27,8 @@ Demos-Web/
 ├── styles.css
 ├── app.js
 ├── .nojekyll
+├── panaderia-venecia/        # Demo pública con vitrina 3D y bolsa local
+├── panaderia-venecia-src/    # HTML, CSS y JavaScript. Ejecutar npm ci y npm run build aquí
 ├── farmacia-gaete/            # Demo pública con maqueta 3D y lista de consulta
 ├── farmacia-gaete-src/        # React, Vite y Three.js. Ejecutar npm ci y npm run build aquí
 ├── fuego-rosa/                # Demo pública de maquillaje y uñas press on en 3D
@@ -88,6 +91,14 @@ Demos-Web/
 ```
 
 ---
+
+## Panadería Venecia
+
+La [demo de Venecia](panaderia-venecia/) muestra una selección ilustrativa para la once. La bolsa se guarda localmente y permite copiar cantidades y totales. No se envían pedidos. La [dirección de referencia](https://chilopina.com/panaderia/san-javier/panaderia-venecia/) se enlaza en Google Maps. Se omiten horarios porque [otra ficha indica un posible cierre temporal](https://es.restaurantguru.com/PANADERIA-VENECIA-San-Javier-Maule-Region).
+
+La portada y el amasado son imágenes generadas para la demo. Las fotos de producto y los modelos se comparten con Panadería Freire. A partir de la [vitrina de Barcelona](https://cr1sdev.github.io/Demos-Web/panaderia-barcelona/) se reutilizó el visor y el cambio de Agregar a un selector de cantidad. Aquí la portada fotográfica se mantiene estática y Three.js solo se carga al abrir una ficha. Con el lienzo enfocado, las flechas giran la pieza, + y − ajustan el zoom y 0 restaura la vista.
+
+Desde `panaderia-venecia-src/`, ejecuta `npm ci` y `npm run dev` para desarrollar. `npm run build` genera la carpeta pública autónoma. La compilación requiere las carpetas hermanas `panaderia-barcelona-src/src/` y `panaderia-freire/` del repositorio.
 
 ## Vitrina 3D de Panadería Barcelona
 

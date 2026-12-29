@@ -1,5 +1,18 @@
 export const DEMOS = [
   {
+    id: 'panaderia-venecia',
+    title: 'Panadería Venecia',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Gastronomía',
+    status: 'Disponible',
+    path: './panaderia-venecia/',
+    image: './panaderia-venecia/assets/portada.webp',
+    alt: 'Pan de corteza dorada con una espiga marcada en harina',
+    summary:
+      'Explora los panes, la empanada de pino y los pasteles en 3D. Arma una lista para la once y copia el total estimado. Productos y precios de ejemplo.',
+    highlights: 'Seis productos en 3D · Bolsa guardada · Cómo llegar',
+  },
+  {
     id: 'farmacia-gaete',
     title: 'Farmacia Gaete',
     city: 'San Javier de Loncomilla, Maule',
