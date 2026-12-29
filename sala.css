@@ -28,7 +28,7 @@
   filter: blur(14vw);
   opacity: 0.28;
   border-radius: 50%;
-  transition: background-color 0.7s;
+  transition: background-color .85s var(--ease);
 }
 .room :focus-visible {
   outline-color: white;
@@ -131,6 +131,7 @@
   color: white;
 }
 .lettering {
+  transform-origin: center bottom;
   width: 100%;
   padding: 0 7% 6.5%;
   pointer-events: none;
@@ -159,6 +160,9 @@
   letter-spacing: -0.073em;
   line-height: 1;
   font-weight: 600;
+}
+.name > span {
+  display: block;
 }
 .name em {
   display: block;
@@ -256,6 +260,7 @@
 }
 .film button[aria-current='true'] {
   opacity: 1;
+  transform: translateY(-3px);
 }
 .step {
   justify-self: end;

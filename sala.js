@@ -1,4 +1,4 @@
-import { screens } from './pantallas.js?v=2';
+import { screens } from './pantallas.js?v=3';
 
 // Corte de línea, tamaño óptico y luz ambiente de cada portada.
 const art = {
@@ -15,6 +15,7 @@ const art = {
 };
 const number = (n) => String(n).padStart(2, '0');
 const clamp = (n, max = 1) => Math.max(-max, Math.min(max, n));
+const smooth = (t) => t * t * (3 - 2 * t);
 const ease = (t) => 1 - (1 - t) ** 4;
 
 export function createRoom(demos) {
@@ -56,17 +57,47 @@ export function createRoom(demos) {
   });
   get('.index span').textContent = number(count);
   let current = -1;
-  function label(i) {
+  // La ubicación, las dos líneas y el botón entran con un pequeño desfase.
+  const lines = [get('.location'), get('.name'), get('.enter')];
+  const counter = get('.index strong');
+  let reveals = [];
+  function reveal(direction) {
+    reveals.forEach((animation) => animation.cancel());
+    reveals = [];
+    if (motion.matches) return;
+    const parts = [lines[0], lines[1].firstElementChild, lines[1].lastElementChild, lines[2], counter];
+    parts.forEach((part, index) => {
+      const digit = part === counter;
+      const shift = digit ? direction * 9 : 14 + index * 4;
+      reveals.push(
+        part.animate(
+          [
+            { opacity: 0, transform: 'translateY(' + shift + 'px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          {
+            duration: digit ? 320 : 530,
+            delay: digit ? 0 : index * 52,
+            easing: 'cubic-bezier(.18,.78,.22,1)',
+            fill: 'backwards',
+          },
+        ),
+      );
+    });
+  }
+  function label(i, direction = 0) {
     if (i === current) return;
     current = i;
     const demo = demos[i];
     const [line, italic, size, tint] = art[demo.id] || [demo.title, '', 7, '#744831'];
     room.style.setProperty('--light', tint);
-    get('.index strong').textContent = number(i + 1);
+    counter.textContent = number(i + 1);
     const name = get('.name');
+    const first = document.createElement('span');
+    first.textContent = line;
     const em = document.createElement('em');
     em.textContent = italic;
-    name.replaceChildren(line, ' ', em);
+    name.replaceChildren(first, ' ', em);
     name.style.setProperty('--size', size + 'cqw');
     get('.location').textContent = demo.city.split(',')[0];
     feature.href = demo.path;
@@ -74,6 +105,7 @@ export function createRoom(demos) {
     poster.style.backgroundImage =
       'linear-gradient(35deg, #120903dd, transparent 75%),url("' + images[i].src + '")';
     images.forEach((img, n) => img.parentElement.setAttribute('aria-current', n === i));
+    if (direction) reveal(direction);
   }
   room.hidden = false;
   label(initial);
@@ -95,6 +127,9 @@ export function createRoom(demos) {
     mouseY = 0,
     x = 0,
     y = 0;
+  let travel = null,
+    speed = 0,
+    lastPosition = initial;
   let frame = 0,
     previous = 0,
     visible = false,
@@ -126,7 +161,7 @@ export function createRoom(demos) {
     timer = setTimeout(() => {
       // Algunos navegadores aplican la preferencia antes de emitir el evento de cambio.
       if (motion.matches && !manualPlay) setPaused(true);
-      else move(target + 1);
+      else move(target + 1, 1040);
     }, interval);
   }
   function setPaused(value) {
@@ -185,19 +220,32 @@ export function createRoom(demos) {
   });
   motion.addEventListener('change', () => {
     manualPlay = false;
-    if (motion.matches) setPaused(true);
+    if (motion.matches) {
+      reveals.forEach((animation) => animation.cancel());
+      setPaused(true);
+    }
     move(target);
   });
   function wake() {
     if (visible && !document.hidden && !frame) frame = requestAnimationFrame(render);
   }
-  function move(n) {
+  function move(n, duration = 790) {
     entering = false;
     target = n;
     schedule();
-    if (!renderer || motion.matches) {
+    const distance = Math.abs(n - position);
+    travel = null;
+    if (!renderer || motion.matches || distance < 0.001) {
+      const direction = Math.sign(n - position);
       position = n;
-      label(wrap(n));
+      label(wrap(n), direction);
+    } else {
+      // Partir de la posición visible permite invertir el recorrido sin saltos.
+      travel = {
+        from: position,
+        start: performance.now(),
+        duration: duration * Math.min(1, 0.4 + distance) + Math.max(0, distance - 1) * 82,
+      };
     }
     wake();
   }
@@ -211,34 +259,48 @@ export function createRoom(demos) {
     if (!images[initial].naturalWidth) entering = false;
     if (!start) {
       start = now;
+      if (entering) reveal(1);
       schedule();
     }
     const entry = entering ? 1 - ease(Math.min(1, (now - start) / 1450)) : 0;
     if (entry === 0) entering = false;
     const still = motion.matches || !renderer;
-    const last = position;
-    if (!drag) {
-      position += (target - position) * (still ? 1 : 1 - Math.exp(-dt / 108));
-      if (Math.abs(target - position) < 0.0004) position = target;
+    if (travel && !drag) {
+      const t = still ? 1 : Math.max(0, Math.min(1, (now - travel.start) / travel.duration));
+      // Aceleración progresiva y una frenada más larga al acercarse al centro.
+      const progress = smooth(1 - (1 - t) ** 1.55);
+      position = travel.from + (target - travel.from) * progress;
+      if (t === 1) {
+        position = target;
+        travel = null;
+      }
     }
     x = still ? 0 : x + (mouseX - x) * (1 - Math.exp(-dt / 115));
     y = still ? 0 : y + (mouseY - y) * (1 - Math.exp(-dt / 115));
     const focus = Math.round(position),
       delta = position - focus;
-    label(wrap(focus));
-    const speed = still ? 0 : clamp(((position - last) * 120) / Math.max(dt, 1));
+    const step = position - lastPosition;
+    lastPosition = position;
+    const velocity = clamp((step * 340) / Math.max(dt, 1));
+    speed = still ? 0 : speed + (velocity - speed) * (1 - Math.exp(-dt / 62));
+    if (Math.abs(speed) < 0.001) speed = 0;
+    // No presentar títulos fugaces al saltar varias miniaturas.
+    const passing = travel && focus !== target && focus !== Math.round(travel.from);
+    if (!passing) label(wrap(focus), Math.sign(step));
     const zoom = opening ? ease(Math.min(1, (now - opening) / 360)) : 0;
-    const traveling = position !== target && !drag;
+    const traveling = travel && !drag;
     renderer?.draw(position - entry * 0.71, entry, speed, x, y, zoom);
     room.classList.toggle(
       'rendered',
       !!renderer && images[current].complete && !!images[current].naturalWidth,
     );
-    const fade = Math.max(0, 1 - Math.abs(delta) * 3);
+    const fade = passing ? 0 : smooth(Math.max(0, 1 - Math.abs(delta) / 0.34));
     lettering.style.opacity = still ? 1 : fade * Math.max(0, 1 - entry * 3) * (1 - zoom);
-    lettering.style.transform = still
-      ? 'none'
-      : `translate3d(${x * 5 - delta * width * 0.68}px,${entry * 100 - y * 4 + 24 * (1 - fade)}px,0)`;
+    // Mantener la tipografía dentro de la pantalla al alejarse la cámara.
+    const scale = 1 / (1 + 0.2 * Math.abs(speed) + 0.8 * delta * delta + 0.58 * entry);
+    const left = x * 5 - (delta - 0.71 * entry) * width * 0.94 * scale;
+    const top = (-(1 - scale) * height) / 2 - y * 4;
+    lettering.style.transform = still ? 'none' : `translate3d(${left}px,${top}px,0) scale(${scale})`;
     if (
       entering ||
       traveling ||
@@ -317,6 +379,7 @@ export function createRoom(demos) {
     const dx = drag.start - e.clientX;
     if (!suppress && Math.abs(dx) < 6) return;
     if (!suppress) {
+      travel = null;
       room.classList.add('dragging');
       suppress = true;
       entering = false;
@@ -337,8 +400,9 @@ export function createRoom(demos) {
       const distance = (drag.start - e.clientX) / (width * 0.88);
       let end = Math.round(drag.origin + distance + flick);
       if (end === Math.round(drag.origin) && Math.abs(distance) > 0.18) end += Math.sign(distance);
-      move(e.type === 'pointercancel' ? Math.round(position) : end);
+      move(e.type === 'pointercancel' ? Math.round(position) : end, 550);
     }
+    if (!suppress && travel) move(target, 600);
     if (e.timeStamp - drag.pressed > 500) suppress = true;
     drag = null;
     schedule();
@@ -360,6 +424,10 @@ export function createRoom(demos) {
     }
     if (!feature.contains(e.target)) {
       move(target + (e.clientX < innerWidth / 2 ? -1 : 1));
+      return;
+    }
+    if (travel && wrap(Math.round(position)) !== current) {
+      e.preventDefault();
       return;
     }
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

@@ -14,10 +14,10 @@ void main(){
   float x = sin(angle) + .071 * sin(center);
   float y = uv.y * 2. - 1.;
   float z = 1. - cos(angle) + .145 * side;
-  z += .20 * abs(speed) + .45 * arrival - .21 * zoom;
+  z += .154 * abs(speed) + .45 * arrival - .21 * zoom;
   z += .014 * pointer.y * y - .04 * x * pointer.x;
   float w = 1. + z / .77;
-  float tilt = x * (speed * .15 + arrival * .21);
+  float tilt = x * (speed * .21 + arrival * .21);
   gl_Position = vec4(
     frame.x * x / .2714 + .008 * pointer.x,
     frame.y * (y + tilt - .16 * arrival) + .012 * pointer.y,
@@ -33,7 +33,7 @@ out vec4 color;
 uniform sampler2D picture;
 uniform vec2 size, crop, pointer;
 uniform float focusX;
-uniform float speed, arrival, zoom;
+uniform float speed, arrival, zoom, offset;
 void main(){
   // Recorte redondeado con un borde fino iluminado.
   float r = clamp(size.x * .016, 7., 22.);
@@ -54,6 +54,10 @@ void main(){
   vec3 rgb = mix(photo * light, ink, shadow * (1. - zoom));
   float beam = max(0.,1. - abs(st.x + .24*st.y - arrival*2.2 + .4));
   rgb += .16 * pow(beam, 6.) * smoothstep(.0,.12,arrival);
+  // El reflejo recorre la pantalla según su ángulo, incluso al arrastrar hacia atrás.
+  float band = st.x + (st.y - .5) * .23 - .5 + offset * 1.6;
+  float sheen = 1. - smoothstep(0., .48, abs(band));
+  rgb += vec3(1., .94, .86) * (.12 * sheen + .035 * sheen * sheen) * abs(speed);
   rgb += .105 * smoothstep(-1.3 * aa,-.3 * aa,sdf);
   color = vec4(rgb * mask,mask);
 }`;
