@@ -24,6 +24,7 @@ function measure(model) {
 
 // Una cámara y un contexto WebGL para la portada. Solo se prepara la pieza siguiente.
 export function showcase(renderer, camera, intro, products, onChange) {
+  const slides = [intro, ...products]
   let current = intro,
     outgoing = null,
     pending = null
@@ -39,7 +40,7 @@ export function showcase(renderer, camera, intro, products, onChange) {
 
   function discard() {
     if (!pending) return
-    pending.shot?.dispose()
+    pending.shot?.dispose?.()
     pending = null
   }
   function settle() {
@@ -59,7 +60,13 @@ export function showcase(renderer, camera, intro, products, onChange) {
     discard()
     const entry = { index }
     pending = entry
-    entry.promise = buildShot(products[index].id, grain, false)
+    // La hogaza ya tiene escena y texturas propias. Se reutiliza en cada vuelta.
+    if (slides[index] === intro) {
+      entry.shot = intro
+      entry.promise = Promise.resolve()
+      return entry.promise
+    }
+    entry.promise = buildShot(slides[index].id, grain, false)
       .then(async (shot) => {
         if (pending !== entry) {
           shot.dispose()
@@ -89,19 +96,20 @@ export function showcase(renderer, camera, intro, products, onChange) {
       })
     return entry.promise
   }
-  const nextIndex = (step = 1) =>
-    ((current.index < 0 && step < 0 ? 0 : current.index) + step + products.length) % products.length
+  const nextIndex = (step = 1) => (current.index + step + slides.length) % slides.length
 
   function change(animate) {
     if (!pending?.shot) return
     settle()
     outgoing = current
     current = pending.shot
+    current.angle = current.initialAngle
+    current.tilt = current.initialTilt
     pending = null
     age = age >= interval && age < interval + 100 ? age - interval : 0
     manual = false
     if (!animate) settle()
-    onChange(products[current.index])
+    onChange(slides[current.index])
     prepare(nextIndex())
   }
   async function select(step) {
@@ -127,7 +135,7 @@ export function showcase(renderer, camera, intro, products, onChange) {
     if (manual) return
     if (!pending) prepare(nextIndex())
     if (pending?.failed && age >= interval) {
-      const skip = (pending.index + 1) % products.length
+      const skip = (pending.index + 1) % slides.length
       age = 0
       prepare(skip)
     }

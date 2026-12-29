@@ -206,7 +206,9 @@ export async function mount(stage, products, onProduct) {
   const intro = {
     scene,
     bread,
-    index: -1,
+    index: 0,
+    id: 'pan-de-campo',
+    name: 'Pan de campo',
     angle: startAngle,
     tilt: startTilt,
     initialAngle: startAngle,
@@ -222,7 +224,7 @@ export async function mount(stage, products, onProduct) {
       product.name +
         ' en 3D. Arrastra o usa las flechas para girar. Pulsa cero para volver a la vista inicial.',
     )
-    onProduct(product)
+    onProduct(product === intro ? null : product)
   })
   let frame = 0,
     drag = null,

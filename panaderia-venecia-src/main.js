@@ -358,8 +358,9 @@ tools[3].onclick = () => setAutoTurn(!autoTurn)
 import('./loaf.js')
   .then(({ mount }) =>
     mount($('.loaf'), products, (product) => {
-      featured = product
-      $('.show3d').setAttribute('aria-label', 'Explorar en 3D: ' + product.name)
+      featured = product ?? products[0]
+      if (product) $('.show3d').setAttribute('aria-label', 'Explorar en 3D: ' + product.name)
+      else $('.show3d').removeAttribute('aria-label')
     }),
   )
   .catch(() => $('.hero').classList.remove('interactive'))
