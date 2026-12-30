@@ -1,6 +1,17 @@
-import { createRoom, rememberEntry } from './sala.js?v=12';
+import { createRoom, rememberEntry } from './sala.js?v=13';
 
 export const DEMOS = [
+  {
+    id: 'vina-lacre-rojo',
+    title: 'Viña Lacre Rojo',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Gastronomía',
+    path: './vina-lacre-rojo/',
+    image: './vina-lacre-rojo/assets/merlot.webp',
+    alt: 'Botella de Merlot con lacre rojo frente al viñedo de Melozal al atardecer',
+    summary: 'Gira las botellas, compara maridajes y prepara una consulta para visitar la viña en Melozal.',
+    highlights: 'Botellas 3D · Maridajes · Visitas por WhatsApp',
+  },
   {
     id: 'panaderia-venecia',
     title: 'Panadería Venecia',

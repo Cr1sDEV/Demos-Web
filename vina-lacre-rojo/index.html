@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#21150e" />
+    <title>Viña Lacre Rojo · Melozal | Demo independiente</title>
+    <meta
+      name="description"
+      content="Propuesta de Cristóbal Soto para Viña Lacre Rojo. Recorre tres vinos en 3D y planifica una visita a Melozal, San Javier de Loncomilla."
+    />
+    <meta
+      property="og:image"
+      content="https://cr1sdev.github.io/Demos-Web/vina-lacre-rojo/assets/merlot.webp"
+    />
+    <link rel="icon" href="assets/sello.svg" />
+    <link rel="preload" href="assets/merlot.webp" as="image" fetchpriority="high" />
+    <link
+      rel="preload"
+      href="assets/cormorant-garamond-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="../entrada.css?v=5" />
+    <script src="../entrada.js?v=4" data-monitor="lacre-rojo"></script>
+    <link rel="stylesheet" href="estilo.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body data-craft-page data-craft-preset="boutique">
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol viewBox="0 0 24 24" id="arrow"><path d="M2 12h19m-7-7 7 7-7 7" /></symbol>
+      <symbol viewBox="0 0 24 24" id="cal">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M3 10h18M7 3v4m10-4v4M7 14h2m2 0h2m2 0h2m-10 3h2m2 0h2" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="cube">
+        <path d="m12 1 10 5.5v11L12 23 2 17.5v-11ZM2 6.5 12 12l10-5.5M12 12v11M7 4l10 5.5" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="pin">
+        <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="menu-icon"><path d="M2 8h20M2 16h20" /></symbol>
+      <symbol viewBox="0 0 24 24" id="reset"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></symbol>
+    </svg>
+    <main>
+      <section id="inicio" aria-label="Viña Lacre Rojo" class="hero">
+        <div class="landscape" aria-hidden="true">
+          <img
+            width="1672"
+            height="941"
+            src="assets/merlot.webp"
+            class="active"
+            fetchpriority="high"
+            alt=""
+          /><img src="assets/melozal.webp" fetchpriority="low" alt="" /><img
+            src="assets/cata.webp"
+            fetchpriority="low"
+            alt=""
+          />
+        </div>
+        <header>
+          <a class="brand" href="#inicio"
+            ><img width="54" height="54" src="assets/sello.svg" alt="" />Lacre Rojo</a
+          >
+          <nav id="menu" aria-label="Principal">
+            <a href="#inicio" aria-current="page">Inicio</a><a href="#vinos">Nuestros vinos</a
+            ><a href="#familia">La familia</a><a href="#visitas">Enoturismo</a>
+          </nav>
+          <a href="#visitas" class="visit"
+            ><svg><use href="#cal" /></svg>Planifica tu visita</a
+          >
+          <button id="toggle" aria-label="Menú" aria-expanded="false" aria-controls="menu">
+            <svg><use href="#menu-icon" /></svg>
+          </button>
+        </header>
+        <div class="intro" aria-live="polite" aria-atomic="true">
+          <p class="kicker">Melozal · Valle del Maule</p>
+          <h1>Viña<br />Lacre <em>Rojo</em></h1>
+          <p class="lede">
+            Vinos de la familia Muñoz Villalobos, sellados a mano en San Javier de Loncomilla.
+          </p>
+          <a class="cta" href="#vinos"
+            ><svg><use href="#cube" /></svg><span>Explorar vinos en 3D</span
+            ><svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="base">
+          <div id="return">
+            <a href="../#demos">← Volver al catálogo</a><small>Demo independiente</small>
+          </div>
+          <a href="#vinos" class="down" aria-label="Bajar a los vinos"
+            ><svg><use href="#arrow" /></svg
+          ></a>
+          <div class="pager" role="group" aria-label="Portada">
+            <span id="page">01</span><i></i><span>03</span>
+            <button aria-label="Portada anterior" id="prev">
+              <svg><use href="#arrow" /></svg>
+            </button>
+            <button aria-label="Portada siguiente" id="next">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="vinos" class="selection">
+        <div class="studio">
+          <img src="assets/merlot.webp" alt="Botella ilustrativa de Merlot al atardecer" id="poster" />
+          <canvas
+            hidden
+            tabindex="0"
+            aria-label="Botella 3D. Arrastra o usa las flechas para girar, más y menos para acercar y alejar, 0 para restablecer."
+          ></canvas>
+          <div id="tools" hidden>
+            <button aria-label="Alejar" title="Alejar">−</button>
+            <button aria-label="Restablecer vista" title="Restablecer vista">
+              <svg><use href="#reset" /></svg>
+            </button>
+            <button aria-label="Acercar" title="Acercar">+</button>
+          </div>
+          <span id="hint">Imagen ilustrativa · Merlot</span>
+        </div>
+        <div class="details">
+          <p class="kicker">Selección de la viña</p>
+          <h2>Nuestros <em>vinos</em></h2>
+          <div class="tabs" role="group" aria-label="Elegir cepa">
+            <button aria-pressed="true">Merlot</button
+            ><button aria-pressed="false">Cabernet Franc</button
+            ><button aria-pressed="false">Torontel</button>
+          </div>
+          <div aria-live="polite" id="notes">
+            <h3>Merlot</h3>
+            <p>Tinto de textura sedosa, con aromas de ciruela, guinda negra y un toque de chocolate.</p>
+            <dl>
+              <div>
+                <dt>Maridaje</dt>
+                <dd>Lasaña o carne a la parrilla</dd>
+              </div>
+              <div>
+                <dt>Servicio</dt>
+                <dd>16–18 °C</dd>
+              </div>
+            </dl>
+          </div>
+          <a
+            class="cta"
+            id="shop"
+            href="https://lacrerojo.cl/producto/vino-tinto-merlot/"
+            rel="noopener"
+            target="_blank"
+            >Ver en tienda oficial <svg class="out"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="familia">
+        <div>
+          <p class="kicker">Familia Muñoz Villalobos</p>
+          <h2>El sello de <em>la casa</em></h2>
+          <p>
+            En Melozal, dos familias heredaron el oficio de cuidar las parras. En 2013, Verónica
+            Villalobos y su familia empezaron a embotellar sus propios vinos.
+          </p>
+          <p>
+            Para cerrar cada botella eligieron el lacre que antes sellaba las cartas. Lo calientan y lo
+            aplican con una cuchara. De ese gesto nació el nombre de la viña.
+          </p>
+          <a class="textlink" href="#visitas"
+            >Conoce la viña <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <img
+          src="assets/melozal.webp"
+          alt="Racimo entre las parras al atardecer, imagen ilustrativa"
+          loading="lazy"
+        />
+      </section>
+      <section id="visitas">
+        <img
+          src="assets/cata.webp"
+          alt="Vino tinto servido frente al viñedo, imagen ilustrativa"
+          loading="lazy"
+        />
+        <div class="booking">
+          <p class="kicker">Enoturismo en Melozal</p>
+          <h2>Planifica <em>tu visita</em></h2>
+          <p>
+            Recorre las parras y la bodega con la familia y termina con una degustación. El tour dura
+            unas dos horas.
+          </p>
+          <a
+            class="textlink"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Vi%C3%B1a+Lacre+Rojo+Melozal+San+Javier+Chile"
+            target="_blank"
+            rel="noopener"
+            ><svg><use href="#pin" /></svg>Ruta L-32, km 19, San Javier
+            <svg class="out"><use href="#arrow" /></svg
+          ></a>
+          <form>
+            <label
+              >Experiencia<select id="experience">
+                <option>Tour por la viña</option>
+                <option>Cata privada</option>
+                <option>Cata con maridaje</option>
+              </select></label
+            >
+            <label>Fecha tentativa<input id="date" type="date" required /></label>
+            <label
+              >Personas<input
+                id="people"
+                type="number"
+                min="1"
+                step="1"
+                value="2"
+                required
+                inputmode="numeric"
+            /></label>
+            <button class="cta">
+              Preparar consulta <svg><use href="#arrow" /></svg>
+            </button>
+            <small>La viña confirma disponibilidad y valores por WhatsApp.</small>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#inicio"
+        ><img width="48" height="48" src="assets/sello.svg" alt="" />Lacre Rojo</a
+      >
+      <p>
+        Demo independiente de <a href="https://cr1sdev.github.io/">Cristóbal Soto</a>. Imágenes y
+        etiquetas ilustrativas.<br />Solo para mayores de 18 años. Disfruta con responsabilidad.
+      </p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </footer>
+    <dialog aria-labelledby="review">
+      <button id="close" aria-label="Cerrar">×</button>
+      <p class="kicker">Visita a Melozal</p>
+      <h2 id="review">Tu <em>consulta</em></h2>
+      <textarea readonly aria-label="Mensaje para la viña" rows="5"></textarea>
+      <p>
+        Esta demo no hace reservas. Si continúas, se abrirá el WhatsApp real de la viña. Tú decides si
+        envías el mensaje.
+      </p>
+      <a class="cta" id="send" target="_blank" rel="noopener"
+        >Abrir WhatsApp <svg class="out"><use href="#arrow" /></svg
+      ></a>
+      <button id="copy" aria-live="polite">Copiar mensaje</button>
+    </dialog>
+  </body>
+</html>
