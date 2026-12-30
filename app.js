@@ -1,4 +1,4 @@
-import { createRoom, rememberEntry } from './sala.js?v=11';
+import { createRoom, rememberEntry } from './sala.js?v=12';
 
 export const DEMOS = [
   {
@@ -175,16 +175,95 @@ updateGallery();
 
 createRoom(DEMOS);
 
-// Los enlaces del catálogo conservan la navegación normal, incluso en otra pestaña.
-document.querySelectorAll('.demo-card a, .street .spot').forEach((link) => {
+// En el catálogo la cámara parte de la tarjeta elegida, incluso en vista de lista.
+const catalogLinks = [...document.querySelectorAll('.demo-card a, .street .spot')];
+let flight;
+function clearFlight() {
+  if (!flight) return;
+  clearTimeout(flight.timeout);
+  flight.animation.cancel();
+  flight.cover.remove();
+  flight.prefetch?.remove();
+  flight = null;
+}
+function flyCover(link, image, returning, visit) {
+  const source = link.querySelector('.cover, i');
+  const rect = source.getBoundingClientRect();
+  if (!source.animate || !rect.width || rect.bottom <= 0 || rect.top >= innerHeight) {
+    visit?.();
+    return;
+  }
+  const cover = document.createElement('div');
+  cover.className = 'catalog-flight';
+  cover.setAttribute('aria-hidden', 'true');
+  cover.style.backgroundImage = 'url("' + image + '")';
+  document.body.append(cover);
+  const start = {
+    left: rect.left + 'px', top: rect.top + 'px',
+    width: rect.width + 'px', height: rect.height + 'px',
+    borderRadius: getComputedStyle(source).borderRadius,
+  };
+  const tilt = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 4;
+  const turn = (rect.left + rect.width / 2) / innerWidth - .5;
+  const angle = (v) => 'perspective(120vmax) rotateX(' + v + 'deg) rotateY(' + (-2 * turn * v) + 'deg)';
+  const animation = cover.animate([
+    { ...start, transform: angle(0) },
+    { transform: angle(tilt), offset: .42 },
+    { left: '0px', top: '0px', width: '100%', height: '100%', borderRadius: '0px', transform: angle(0) },
+  ], {
+    duration: 590, easing: 'cubic-bezier(.42,0,.18,1)', fill: 'both',
+    direction: returning ? 'reverse' : 'normal',
+  });
+  flight = { cover, animation };
+  if (returning) {
+    animation.onfinish = clearFlight;
+  } else {
+    const prefetch = document.createElement('link');
+    prefetch.rel = 'prefetch';
+    prefetch.href = link.href;
+    document.head.append(prefetch);
+    flight.prefetch = prefetch;
+    animation.onfinish = visit;
+  }
+  flight.timeout = setTimeout(clearFlight, 8000);
+}
+catalogLinks.forEach((link, index) => {
   const demo = DEMOS.find((item) => new URL(item.path, location.href).pathname === link.pathname);
   if (!demo) return;
   link.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
       return;
-    if (history.state?.demo) history.replaceState({ ...history.state, demo: null }, '');
-    rememberEntry(link.href, new URL(demo.image, location.href).href);
+    event.preventDefault();
+    if (flight) return;
+    const image = new URL(demo.image, location.href).href;
+    flyCover(link, image, false, () => {
+      const catalog = { index, top: link.getBoundingClientRect().top, width: innerWidth };
+      history.replaceState({ ...history.state, demo: null, catalog }, '');
+      rememberEntry(link.href, image);
+      location.assign(link.href);
+    });
   });
+});
+window.addEventListener('pagehide', clearFlight);
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') return;
+  const catalog = history.state?.catalog;
+  const link = catalogLinks[catalog?.index];
+  if (!link || history.state.demo) return;
+  const demo = DEMOS.find((item) => new URL(item.path, location.href).pathname === link.pathname);
+  if (!demo) return;
+  history.replaceState({ ...history.state, catalog: null }, '');
+  requestAnimationFrame(() => {
+    // En móvil el ancla #demos puede prevalecer sobre la posición del historial.
+    if (catalog.width === innerWidth) {
+      const delta = link.getBoundingClientRect().top - catalog.top;
+      if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: 'instant' });
+    } else link.scrollIntoView({ block: 'center', behavior: 'instant' });
+    flyCover(link, new URL(demo.image, location.href).href, true);
+  });
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') clearFlight();
 });
 
 const header = document.querySelector('header');

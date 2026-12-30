@@ -1,4 +1,4 @@
-import { screens } from './pantallas.js?v=5';
+import { screens } from './pantallas.js?v=6';
 
 // Corte de línea, tamaño óptico y luz ambiente de cada portada.
 const art = {
@@ -15,7 +15,6 @@ const art = {
 const number = (n) => String(n).padStart(2, '0');
 const clamp = (n, max = 1) => Math.max(-max, Math.min(max, n));
 const smooth = (t) => t * t * (3 - 2 * t);
-const smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const ease = (t) => 1 - (1 - t) ** 4;
 
 // La demo consume esta imagen una sola vez si no hay transición entre documentos.
@@ -23,7 +22,7 @@ export function rememberEntry(href, image) {
   try {
     sessionStorage.setItem(
       'cr1s-entry',
-      JSON.stringify({ time: Date.now(), path: new URL(href).pathname, image }),
+      JSON.stringify({ time: Date.now(), path: new URL(href).pathname, image, gallery: location.href }),
     );
   } catch {
     // La navegación también funciona sin almacenamiento.
@@ -114,8 +113,7 @@ export function createRoom(demos) {
     get('.location').textContent = demo.city.split(',')[0];
     feature.href = demo.path;
     feature.setAttribute('aria-label', 'Abrir demo de ' + demo.title);
-    poster.style.backgroundImage =
-      'linear-gradient(35deg, #120903dd, transparent 75%),url("' + images[i].src + '")';
+    poster.style.backgroundImage = 'url("' + images[i].src + '")';
     images.forEach((img, n) => img.parentElement.setAttribute('aria-current', n === i));
     if (direction) {
       reveal(direction);
@@ -155,8 +153,8 @@ export function createRoom(demos) {
     visible = false,
     drag = null,
     camera = null;
-  const approachMs = 900;
-  let navigateTimer, restoreTimer, prefetch;
+  const approachMs = 820;
+  let navigateTimer, restoreTimer, prefetch, navigateFrame;
   let start = 0,
     entering = !motion.matches && !location.hash && !restored;
   room.classList.toggle('arriving', entering);
@@ -190,6 +188,7 @@ export function createRoom(demos) {
     width = feature.offsetWidth;
     height = feature.offsetHeight;
     const center = camera ? stage.getBoundingClientRect().top + stage.offsetHeight / 2 : null;
+    if (camera) camera.center = center;
     renderer?.resize(width, height, center);
     wake();
   }
@@ -333,24 +332,29 @@ export function createRoom(demos) {
     // No presentar títulos fugaces al saltar varias miniaturas.
     const passing = travel && focus !== target && focus !== Math.round(travel.from);
     if (!passing) label(wrap(focus), Math.sign(step));
+    // Un solo reloj para cámara, iluminación y controles, en ambos sentidos.
     const progress = camera ? Math.max(0, Math.min(1, (now - camera.start) / approachMs)) : 0;
-    // El mismo recorrido y la misma curva de aceleración en sentido inverso.
-    const zoom = smoother(camera?.returning ? 1 - progress : progress);
-    if (camera?.returning) {
-      if (progress === 1) resetEntry();
-      else room.style.setProperty('--settle', smooth(Math.max(0, (progress - 0.42) / 0.58)));
+    const phase = camera?.returning ? 1 - progress : progress;
+    const zoom = smooth(phase);
+    if (camera) {
+      if (camera.returning && progress === 1) resetEntry();
+      else room.style.setProperty('--settle', 1 - smooth(Math.min(1, phase / .55)));
     }
     if (!renderer && camera) {
       // Conservar el movimiento del encuadre incluso sin una textura WebGL.
-      const center = stage.getBoundingClientRect().top + stage.offsetHeight / 2;
+      const center = camera.center;
       poster.style.width = width + (innerWidth - width) * zoom + 'px';
       poster.style.height = height + (innerHeight - height) * zoom + 'px';
       poster.style.top = center + (innerHeight / 2 - center) * zoom + 'px';
       poster.style.borderRadius = (1 - zoom) * 14 + 'px';
+      poster.style.setProperty('--shade', 1 - zoom);
     }
     const traveling = travel && !drag;
     const steady = 1 - zoom;
     renderer?.draw(position - entry * 0.71, entry, speed * steady, x * steady, y * steady, zoom);
+    // Mostrar el plano final antes de que el navegador capture la página.
+    if (camera?.visit && progress === 1 && !navigateFrame)
+      navigateFrame = requestAnimationFrame(camera.visit);
     room.classList.toggle(
       'rendered',
       !!renderer && images[current].complete && !!images[current].naturalWidth,
@@ -489,6 +493,8 @@ export function createRoom(demos) {
     wake();
   });
   function resetEntry() {
+    cancelAnimationFrame(navigateFrame);
+    navigateFrame = 0;
     clearTimeout(navigateTimer);
     clearTimeout(restoreTimer);
     prefetch?.remove();
@@ -500,7 +506,7 @@ export function createRoom(demos) {
       room.classList.remove('opening-site', 'returning-site');
       document.documentElement.classList.remove('from-demo');
       room.style.removeProperty('--settle');
-      for (const name of ['width', 'height', 'top', 'border-radius']) poster.style.removeProperty(name);
+      for (const name of ['width', 'height', 'top', 'border-radius', '--shade']) poster.style.removeProperty(name);
       resize();
     }
     schedule();
@@ -519,6 +525,8 @@ export function createRoom(demos) {
     }
 
     // En una restauración desde caché siguen vivos los temporizadores de salida.
+    cancelAnimationFrame(navigateFrame);
+    navigateFrame = 0;
     clearTimeout(navigateTimer);
     clearTimeout(restoreTimer);
     clearTimeout(timer);
@@ -529,6 +537,8 @@ export function createRoom(demos) {
     speed = x = y = mouseX = mouseY = 0;
     label(index);
     camera = { returning: true, start: null, notBefore: 0 };
+    room.style.setProperty('--settle', 0);
+    poster.style.setProperty('--shade', 0);
     document.documentElement.classList.add('from-demo');
     room.classList.remove('opening-site', 'arriving');
     room.classList.add('returning-site');
@@ -547,18 +557,23 @@ export function createRoom(demos) {
 
     move(Math.round(position), 360);
     poster.classList.remove('changing');
-    camera = { start: performance.now(), returning: false };
+    camera = { start: performance.now(), returning: false, visit };
     clearTimeout(timer);
     mouseX = mouseY = 0;
     room.classList.add('opening-site');
     resize();
-    navigateTimer = setTimeout(() => {
+    // También salir si la pestaña queda oculta y se suspende la animación.
+    navigateTimer = setTimeout(visit, approachMs + 650);
+    function visit() {
+      if (camera?.visit !== visit) return;
+      camera.visit = null;
+      clearTimeout(navigateTimer);
       history.replaceState({ ...history.state, demo: demos[current].id, galleryPaused: paused }, '');
       rememberEntry(href, images[current].src);
       location.assign(href);
       // Recuperar los controles si se cancela la navegación en el navegador.
       restoreTimer = setTimeout(resetEntry, 8000);
-    }, approachMs);
+    }
   }
 
   stage.addEventListener('click', (e) => {
@@ -591,6 +606,6 @@ export function createRoom(demos) {
   });
   window.addEventListener('pagereveal', (event) => {
     // La carga de la textura y el fundido nativo se solapan al volver.
-    if (camera?.returning && event.viewTransition) camera.notBefore = performance.now() + 360;
+    if (camera?.returning && event.viewTransition) camera.notBefore = performance.now() + 145;
   });
 }

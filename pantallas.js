@@ -16,17 +16,31 @@ void main(){
   float z = 1. - cos(angle) + .145 * side;
   z += .154 * abs(speed) + .45 * arrival;
   z += .014 * pointer.y * y - .04 * x * pointer.x;
-  // Al entrar, la cámara recorre la distancia necesaria para rebasar los
-  // cuatro bordes del panel, tanto en vertical como en horizontal.
-  float distanceToScreen = mix(1., .88 * min(frame.x, frame.y), zoom);
-  float w = distanceToScreen + z / .77;
+  float w = 1. + z / .77;
   float tilt = x * (speed * .21 + arrival * .21);
   gl_Position = vec4(
     frame.x * x / .2714 + .008 * pointer.x,
     frame.y * (y + tilt - .16 * arrival) + .012 * pointer.y,
     0., w);
-  gl_Position.xy += origin * w * (1. - zoom);
+  gl_Position.xy += origin * w;
   light = 1. - .36 * side - .12 * abs(sin(angle));
+  if (zoom > 0.) {
+    if (abs(offset) < .5) {
+      // Desplegar el arco en un plano frontal. Al final, cada esquina
+      // coincide con la ventana y la textura encaja con la portada CSS.
+      float lift = 4. * zoom * (1. - zoom);
+      vec2 plane = uv * 2. - 1.;
+      gl_Position = mix(gl_Position, vec4(plane * .70, 0., .70), zoom);
+      gl_Position.w += lift * (.036 * plane.y - .022 * plane.x);
+      gl_Position.y += .035 * lift;
+      light = mix(light, 1., zoom);
+    } else {
+      // Las pantallas vecinas se alejan detrás de la elegida.
+      gl_Position.x += sign(offset) * zoom * 1.55;
+      gl_Position.w += zoom * .38;
+      light *= 1. - .78 * zoom;
+    }
+  }
 }`;
 
 const fragment = `#version 300 es
@@ -40,13 +54,13 @@ uniform float focusX;
 uniform float speed, arrival, zoom, offset;
 void main(){
   // Recorte redondeado con un borde fino iluminado.
-  float r = clamp(size.x * .016, 7., 22.);
+  float r = clamp(size.x * .016, 7., 22.) * (1. - zoom);
   vec2 d = abs((st - .5) * size) - .5 * size + r;
   float sdf = length(max(d,0.)) + min(max(d.x,d.y),0.) - r;
   float aa = max(.35, fwidth(sdf));
   float mask = 1. - smoothstep(-aa, aa, sdf);
   if(mask <= 0.) discard;
-  vec2 p = (st - .5) * (.96 - .045 * abs(speed) - .06 * zoom);
+  vec2 p = (st - .5) * mix(.96 - .045 * abs(speed), 1., zoom);
   vec2 uv = .5 + (p - pointer * .016) * crop;
   uv.x += (1. - crop.x) * focusX;
   vec3 photo = texture(picture, uv).rgb;
@@ -62,7 +76,11 @@ void main(){
   float band = st.x + (st.y - .5) * .23 - .5 + offset * 1.6;
   float sheen = 1. - smoothstep(0., .48, abs(band));
   rgb += vec3(1., .94, .86) * (.12 * sheen + .035 * sheen * sheen) * abs(speed);
-  rgb += .105 * smoothstep(-1.3 * aa,-.3 * aa,sdf);
+  rgb += .105 * smoothstep(-1.3 * aa,-.3 * aa,sdf) * (1. - zoom);
+  if (zoom > 0. && abs(offset) < .5) {
+    float glint = 1. - smoothstep(.0, .34, abs(st.x + .22 * st.y + .32 - zoom * 1.86));
+    rgb += vec3(.09,.083,.068) * glint * (4. * zoom * (1. - zoom));
+  }
   color = vec4(rgb * mask,mask);
 }`;
 
@@ -128,7 +146,7 @@ export function screens(canvas, images) {
     } else gl.bindTexture(gl.TEXTURE_2D, textures[index]);
     return true;
   }
-  let ratio;
+  let ratio, viewportRatio;
   return {
     // Subir como máximo una textura por turno libre del navegador.
     prepare(center) {
@@ -155,6 +173,7 @@ export function screens(canvas, images) {
       gl.uniform2f(frame, w / width, h / height);
       gl.uniform2f(origin, 0, center == null ? 0 : 1 - (2 * center) / height);
       ratio = w / h;
+      viewportRatio = width / height;
     },
     draw(position, entry, velocity, x, y, opening) {
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -174,13 +193,16 @@ export function screens(canvas, images) {
         }
       }
       for (const rel of order) {
+        if (opening > 0.94 && rel !== 0) continue;
         const i = center + rel;
         if (Math.abs(i - position) > 1.63) continue;
         const index = wrap(i);
         if (!bind(index)) continue;
         const img = images[index];
-        const scale = (ratio * img.naturalHeight) / img.naturalWidth;
-        gl.uniform1f(focusX, Number(img.dataset.focus));
+        const unfold = rel === 0 ? opening : 0;
+        const aspect = ratio + (viewportRatio - ratio) * unfold;
+        const scale = (aspect * img.naturalHeight) / img.naturalWidth;
+        gl.uniform1f(focusX, Number(img.dataset.focus) * (1 - unfold));
         gl.uniform2f(crop, Math.min(scale, 1), Math.min(1 / scale, 1));
         gl.uniform1f(offset, i - position);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, coords.length / 2);

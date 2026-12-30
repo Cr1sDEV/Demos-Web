@@ -2,36 +2,21 @@
    el documento de destino. Las visitas directas no tienen fotograma previo. */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root) {
-    animation: cruzar-pantalla 580ms cubic-bezier(0.22, 0.64, 0.33, 1) both;
+    animation: cruzar-pantalla 430ms cubic-bezier(.3, 0, .26, 1) both;
     mix-blend-mode: normal;
     z-index: 1;
   }
   ::view-transition-new(root) {
-    animation: enfocar-demo 620ms cubic-bezier(0.18, 0.8, 0.23, 1) both;
+    animation: enfocar-demo 480ms cubic-bezier(.17, .74, .27, 1) both;
     mix-blend-mode: normal;
   }
   @keyframes cruzar-pantalla {
-    from {
-      opacity: 1;
-      transform: scale(1);
-      filter: blur(0);
-    }
-    20% {
-      opacity: 0.96;
-    }
-    to {
-      opacity: 0;
-      transform: scale(1.16);
-      filter: blur(6px);
-    }
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.055); }
   }
   @keyframes enfocar-demo {
-    from {
-      transform: scale(0.97);
-    }
-    to {
-      transform: scale(1);
-    }
+    from { transform: perspective(140vmax) translateZ(-6vmax) rotateX(1.8deg); }
+    to { transform: perspective(140vmax) translateZ(0); }
   }
 }
 
@@ -42,7 +27,7 @@
     animation: none;
   }
   html.gallery-transition::view-transition-old(root) {
-    animation: fundir-demo 420ms ease-out both;
+    animation: fundir-demo 320ms ease-out both;
     mix-blend-mode: normal;
     z-index: 1;
   }
@@ -67,12 +52,12 @@ html.entry-gallery::after {
   pointer-events: none;
   background: #11131c var(--entry-image) center/cover no-repeat;
   /* Algunas demos desactivan las animaciones de todos los pseudoelementos. */
-  animation: var(--entry-fade, fundir-demo 420ms ease-out both) !important;
+  animation: var(--entry-fade, fundir-demo 320ms ease-out both) !important;
 }
 @media (prefers-reduced-motion: no-preference) {
   html.entry-monitor::after,
   html.entry-gallery::after {
-    --entry-fade: revelar-sitio 0.68s 0.07s cubic-bezier(0.27, 0.61, 0.27, 1) both;
+    --entry-fade: revelar-sitio 430ms cubic-bezier(.3, 0, .26, 1) both;
   }
   html.entry-monitor::after {
     background-size: max(109vw, 148.86vh) max(79.82vw, 109vh);
@@ -85,7 +70,7 @@ html.entry-gallery::after {
     }
     to {
       opacity: 0;
-      transform: scale(1.14);
+      transform: scale(1.055);
       visibility: hidden;
     }
   }

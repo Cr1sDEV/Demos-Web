@@ -1,3 +1,10 @@
+.catalog-flight {
+  position: fixed;
+  z-index: 1000;
+  background: #0c0b0c center / cover no-repeat;
+  contain: strict;
+  cursor: progress;
+}
 .room {
   --sw: min(70vw, 115svh);
   --sh: min(65svh, 52vw);
@@ -118,9 +125,16 @@
   z-index: 20;
   touch-action: none;
 }
-/* Atenuar la luz existente sin crear otra capa del tamaño de la ventana. */
-.opening-site::before {
-  opacity: 0;
+/* Sincronizar las capas del entorno con la posición de la cámara. */
+.opening-site {
+  --settle: 1;
+}
+.returning-site {
+  --settle: 0;
+}
+:is(.opening-site, .returning-site)::before {
+  opacity: calc(0.28 * var(--settle));
+  transition: none;
 }
 :is(.opening-site, .returning-site) .stage canvas {
   position: fixed;
@@ -130,49 +144,25 @@
   pointer-events: auto;
   cursor: progress;
 }
-.opening-site .room-top,
-.opening-site .deck,
-.opening-site .feature {
-  pointer-events: none;
-  opacity: 0;
-  transition:
-    opacity 240ms ease-out,
-    transform 380ms ease-out;
-}
-.opening-site .room-top {
-  transform: translateY(-18px);
-}
-.opening-site .deck {
-  transform: translateY(22px);
-}
-.opening-site .feature {
-  transform: translate(-50%, -50%) scale(1.12);
-  outline: none;
-}
-:is(.opening-site, .returning-site) .enter {
-  pointer-events: none;
-}
-.returning-site {
-  --settle: 0;
-}
-.returning-site::before {
-  opacity: calc(0.28 * var(--settle));
-  transition: none;
-}
-.returning-site :is(.room-top, .deck, .feature) {
+:is(.opening-site, .returning-site) :is(.room-top, .deck, .feature) {
   pointer-events: none;
   opacity: var(--settle);
   transition: none;
   outline: none;
 }
-.returning-site .room-top {
-  transform: translateY(calc((var(--settle) - 1) * 18px));
+:is(.opening-site, .returning-site) .enter {
+  pointer-events: none;
 }
-.returning-site .deck {
-  transform: translateY(calc((1 - var(--settle)) * 22px));
-}
-.returning-site .feature {
-  transform: translate(-50%, -50%) scale(calc(1.12 - var(--settle) * 0.12));
+@media (prefers-reduced-motion: no-preference) {
+  :is(.opening-site, .returning-site) .room-top {
+    transform: translateY(calc((var(--settle) - 1) * 20px));
+  }
+  :is(.opening-site, .returning-site) .deck {
+    transform: translateY(calc((1 - var(--settle)) * 24px));
+  }
+  :is(.opening-site, .returning-site) .feature {
+    transform: translate(-50%, -50%) scale(calc(1.10 - var(--settle) * 0.10));
+  }
 }
 .opening-site .poster,
 .returning-site .poster {
@@ -183,45 +173,35 @@
   pointer-events:none;
 }
 
-/* La página se disuelve sobre el primer fotograma del viaje de vuelta. */
+/* La imagen de la galería ya ocupa la ventana al volver. */
 @media (prefers-reduced-motion: no-preference) {
   .from-demo::view-transition-old(root) {
-    animation: salir-de-demo 520ms cubic-bezier(0.45, 0, 0.3, 1) both;
+    animation: salir-de-demo 390ms cubic-bezier(.32, 0, .32, 1) both;
     mix-blend-mode: normal;
     z-index: 1;
   }
   .from-demo::view-transition-new(root) {
-    animation: recuperar-pantalla 580ms cubic-bezier(0.2, 0.65, 0.25, 1) both;
+    animation: none;
     mix-blend-mode: normal;
   }
   @keyframes salir-de-demo {
-    from {
-      opacity: 1;
-      transform: scale(1);
-    }
-    20% {
-      opacity: 1;
-    }
-    to {
-      opacity: 0;
-      transform: scale(0.97);
-    }
-  }
-  @keyframes recuperar-pantalla {
-    from {
-      transform: scale(1.16);
-      filter: blur(6px);
-    }
-    to {
-      transform: scale(1);
-      filter: blur(0);
-    }
+    from { opacity: 1; transform: perspective(140vmax) translateZ(0); }
+    to { opacity: 0; transform: perspective(140vmax) translateZ(-6vmax) rotateX(1.8deg); }
   }
 }
+
 .poster {
   background-position: center;
   background-size: cover;
   border-radius: 14px;
+}
+.poster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--shade, 1);
+  background: linear-gradient(35deg, #120903dd, transparent 75%);
 }
 .poster.changing {
   animation: cambiar-portada 520ms cubic-bezier(.18, .78, .22, 1);
@@ -596,15 +576,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .opening-site :is(.room-top, .deck, .feature) {
-    transition: opacity 240ms ease-out !important;
-  }
-  .opening-site :is(.room-top, .deck) {
-    transform: none;
-  }
-  .opening-site .feature {
-    transform: translate(-50%, -50%);
-  }
   .poster.changing {
     animation: fundir-portada 420ms ease-out !important;
   }
@@ -619,7 +590,7 @@
     animation: none;
   }
   .from-demo::view-transition-old(root) {
-    animation: fundir-portada 360ms ease-in reverse both;
+    animation: fundir-portada 300ms ease-in reverse both;
     mix-blend-mode: normal;
     z-index: 1;
   }

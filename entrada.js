@@ -11,9 +11,17 @@
   const demo = document.currentScript.dataset.monitor;
   const service = new URL('/my-services/', location.origin);
   service.searchParams.set('volver', demo);
+  const fresh = previous?.path === location.pathname && Date.now() - previous.time < 30000;
+  const parent = new URL('../', location.href);
+  let gallery;
+  if (fresh && previous.gallery && !previous.monitor) {
+    const source = new URL(previous.gallery, parent);
+    if (source.origin === parent.origin && source.pathname === parent.pathname) gallery = source;
+  }
+  const destination = gallery || service;
   const initialLength = history.length;
   // Las anclas de la demo pueden añadir pasos al historial. Solo retroceder
-  // si la entrada anterior a la demo corresponde al computador.
+  // si la entrada anterior corresponde a la galería o al computador de origen.
   function stepsBack() {
     const nav = window.navigation;
     if (nav?.currentEntry && nav.currentEntry.index >= 0) {
@@ -22,14 +30,15 @@
       for (let i = here - 1; i >= 0; i--) {
         const url = entries[i].url;
         if (!url) return 0;
-        const path = new URL(url).pathname;
-        if (path === location.pathname) continue;
-        return path === service.pathname && new URL(url).origin === service.origin ? here - i : 0;
+        const entry = new URL(url);
+        if (entry.origin !== destination.origin) return 0;
+        if (entry.pathname === location.pathname) continue;
+        return entry.pathname === destination.pathname ? here - i : 0;
       }
       return 0;
     }
-    return previous?.monitor &&
-      previous.path === location.pathname &&
+    return (gallery || previous?.monitor) &&
+      fresh &&
       history.length === initialLength &&
       initialLength > 1
       ? 1
@@ -39,11 +48,11 @@
   function addReturn() {
     const link = document.createElement('a');
     link.id = 'return-to-monitor';
-    link.href = service.href;
+    link.href = destination.href;
     link.dataset.project = demo;
     link.innerHTML = `<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24">
       <path d="M20 12H4m7-7-7 7 7 7" />
-    </svg><span>Volver al computador 3D</span>`;
+    </svg><span>${gallery ? 'Volver a la galería' : 'Volver al computador 3D'}</span>`;
     let pending = false;
     link.addEventListener('click', (event) => {
       if (
@@ -72,13 +81,7 @@
   }
   document.addEventListener('DOMContentLoaded', addReturn, { once: true });
 
-  if (
-    !previous ||
-    previous.path !== location.pathname ||
-    Date.now() - previous.time > 30000 ||
-    (previous.monitor && matchMedia('(prefers-reduced-motion: reduce)').matches)
-  )
-    return;
+  if (!fresh || (previous.monitor && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   const image = new URL(previous.image, location.href);
   if (image.origin !== location.origin || !/\.(webp|png)$/i.test(image.pathname)) return;
   const root = document.documentElement;
