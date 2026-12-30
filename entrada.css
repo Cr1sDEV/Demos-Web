@@ -71,3 +71,101 @@
     }
   }
 }
+
+/* El enlace pertenece a la galería y mantiene el mismo diseño en las nueve demos. */
+#return-to-monitor {
+  all: unset;
+  position: fixed;
+  z-index: 180;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 17px 7px 7px;
+  border-radius: 32px;
+  border: 1px solid #ffffff42;
+  background: #101629f5;
+  color: #fff;
+  box-shadow:
+    0 5px 22px #0a122c30,
+    0 1px 4px #0002;
+  font:
+    600 14px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#return-to-monitor svg {
+  box-sizing: border-box;
+  display: block;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #3656ff;
+  stroke: #fff;
+  stroke-width: 2.1;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#return-to-monitor:focus-visible {
+  outline: 3px solid #649aff;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  #return-to-monitor:hover {
+    background: #203164;
+    transform: translateY(-2px);
+  }
+  #return-to-monitor:hover svg {
+    transform: translateX(-2px);
+  }
+}
+#return-to-monitor:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #return-to-monitor {
+    animation: show-return 0.36s 0.55s cubic-bezier(0.19, 0.78, 0.3, 1) backwards;
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  #return-to-monitor svg {
+    transition: transform 0.2s;
+  }
+  @keyframes show-return {
+    from {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 720px) {
+  #return-to-monitor {
+    left: max(12px, env(safe-area-inset-left));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 13px 6px 6px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  #return-to-monitor[data-project='almendra'],
+  #return-to-monitor[data-project='tolwaka'],
+  #return-to-monitor[data-project='alma'] {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media print {
+  #return-to-monitor {
+    display: none;
+  }
+}

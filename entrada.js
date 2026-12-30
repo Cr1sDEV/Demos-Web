@@ -6,8 +6,72 @@
     previous = JSON.parse(sessionStorage.getItem('cr1s-entry'));
     sessionStorage.removeItem('cr1s-entry');
   } catch {
-    return;
+    // El enlace directo también funciona si se bloquea sessionStorage.
   }
+  const demo = document.currentScript.dataset.monitor;
+  const service = new URL('/my-services/', location.origin);
+  service.searchParams.set('volver', demo);
+  const initialLength = history.length;
+  // Las anclas de la demo pueden añadir pasos al historial. Solo retroceder
+  // si la entrada anterior a la demo corresponde al computador.
+  function stepsBack() {
+    const nav = window.navigation;
+    if (nav?.currentEntry && nav.currentEntry.index >= 0) {
+      const entries = nav.entries();
+      const here = nav.currentEntry.index;
+      for (let i = here - 1; i >= 0; i--) {
+        const url = entries[i].url;
+        if (!url) return 0;
+        const path = new URL(url).pathname;
+        if (path === location.pathname) continue;
+        return path === service.pathname && new URL(url).origin === service.origin ? here - i : 0;
+      }
+      return 0;
+    }
+    return previous?.monitor &&
+      previous.path === location.pathname &&
+      history.length === initialLength &&
+      initialLength > 1
+      ? 1
+      : 0;
+  }
+
+  function addReturn() {
+    const link = document.createElement('a');
+    link.id = 'return-to-monitor';
+    link.href = service.href;
+    link.dataset.project = demo;
+    link.innerHTML = `<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24">
+      <path d="M20 12H4m7-7-7 7 7 7" />
+    </svg><span>Volver al computador 3D</span>`;
+    let pending = false;
+    link.addEventListener('click', (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      if (pending) {
+        event.preventDefault();
+        return;
+      }
+      const steps = stepsBack();
+      if (!steps) return;
+      event.preventDefault();
+      pending = true;
+      history.go(-steps);
+    });
+    window.addEventListener('pageshow', () => {
+      pending = false;
+    });
+    document.body.append(link);
+  }
+  document.addEventListener('DOMContentLoaded', addReturn, { once: true });
+
   if (
     !previous ||
     previous.path !== location.pathname ||

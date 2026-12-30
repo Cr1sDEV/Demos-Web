@@ -128,6 +128,8 @@ La [portada](https://cr1sdev.github.io/Demos-Web/) usa HTML, CSS y JavaScript si
 
 La ilustración generada para el sitio tiene tres accesos directos a Panadería Venecia, Farmacia Gaete y Fuego Rosa. Las fuentes locales DM Sans y Newsreader conservan sus licencias en `portada/`. La selección del rubro y la presentación se pueden compartir con un enlace, por ejemplo [servicios en lista](https://cr1sdev.github.io/Demos-Web/?rubro=Servicios&vista=lista#demos).
 
+El enlace flotante «Volver al computador 3D» se genera desde `entrada.js`. Si no hay una entrada de la web de servicios en el historial, abre el monitor con la vista indicada por `data-monitor`, que corresponde al identificador de `screens` en `my-services/main.js`.
+
 ## Cómo agregar una nueva muestra
 
 1. Crea una carpeta `<nombre-negocio>/` con su `index.html`, estilos, lógica y recursos en `./assets/`.
