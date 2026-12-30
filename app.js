@@ -1,4 +1,4 @@
-import { createRoom } from './sala.js?v=7';
+import { createRoom } from './sala.js?v=8';
 
 export const DEMOS = [
   {

@@ -42,3 +42,32 @@
     animation: none;
   }
 }
+
+/* Respaldo para navegaciones sin transición nativa. */
+@media (prefers-reduced-motion: no-preference) {
+  html.entry-monitor::after,
+  html.entry-gallery::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    pointer-events: none;
+    background: #11131c var(--entry-image) center/cover no-repeat;
+    animation: revelar-sitio 0.68s 0.07s cubic-bezier(0.27, 0.61, 0.27, 1) both;
+  }
+  html.entry-monitor::after {
+    background-size: max(109vw, 148.86vh) max(79.82vw, 109vh);
+    background-size: max(109vw, 148.86dvh) max(79.82vw, 109dvh);
+  }
+  @keyframes revelar-sitio {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.14);
+      visibility: hidden;
+    }
+  }
+}
