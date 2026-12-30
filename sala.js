@@ -160,23 +160,17 @@ export function createRoom(demos) {
     entering = !motion.matches && !location.hash && !restored;
   room.classList.toggle('arriving', entering);
 
-  // La preferencia del sistema limita el movimiento espontáneo. Los gestos
-  // y el botón Reanudar siguen activando las transiciones del carrusel.
+  // El carrusel arranca en todos los dispositivos y conserva la pausa manual al volver.
   const interval = 6000;
   const autoplay = get('.autoplay');
   let timer,
     inView = false,
-    manualPlay = restored && history.state?.manualPlay === true,
-    paused = (motion.matches && !manualPlay) || (restored && history.state?.galleryPaused === true);
+    paused = restored && history.state?.galleryPaused === true;
   function schedule() {
     clearTimeout(timer);
     if (paused || !start || !inView || document.hidden || drag || camera || feature.matches(':focus-visible'))
       return;
-    timer = setTimeout(() => {
-      // Algunos navegadores aplican la preferencia antes de emitir el evento de cambio.
-      if (motion.matches && !manualPlay) setPaused(true);
-      else move(target + 1, 1040);
-    }, interval);
+    timer = setTimeout(() => move(target + 1, 1040), interval);
   }
   function setPaused(value) {
     paused = value;
@@ -187,13 +181,9 @@ export function createRoom(demos) {
     schedule();
   }
   setPaused(paused);
-  autoplay.onclick = () => {
-    manualPlay = paused && motion.matches;
-    setPaused(!paused);
-  };
+  autoplay.onclick = () => setPaused(!paused);
   feature.addEventListener('focus', schedule);
   feature.addEventListener('blur', schedule);
-  room.addEventListener('pointermove', schedule, { passive: true });
   room.addEventListener('wheel', schedule, { passive: true });
   function resize() {
     width = feature.offsetWidth;
@@ -234,13 +224,11 @@ export function createRoom(demos) {
     wake();
   });
   motion.addEventListener?.('change', () => {
-    manualPlay = false;
     if (motion.matches) {
       mouseX = mouseY = 0;
       reveals.forEach((animation) => animation.cancel());
-      setPaused(true);
     }
-    move(target);
+    wake();
   });
   function wake() {
     if (visible && !document.hidden && !frame) frame = requestAnimationFrame(render);
@@ -541,7 +529,7 @@ export function createRoom(demos) {
     room.classList.add('opening-site');
     resize();
     navigateTimer = setTimeout(() => {
-      history.replaceState({ ...history.state, demo: demos[current].id, galleryPaused: paused, manualPlay }, '');
+      history.replaceState({ ...history.state, demo: demos[current].id, galleryPaused: paused }, '');
       rememberEntry(href, images[current].src);
       location.assign(href);
       // Recuperar los controles si se cancela la navegación en el navegador.
