@@ -106,10 +106,17 @@ export function screens(canvas, images) {
   gl.vertexAttribPointer(uv, 2, gl.FLOAT, false, 0, 0);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
 
-  // Sólo se suben a la GPU las imágenes del tramo visible del carrusel.
-  const textures = new Map();
-  function bind(img) {
-    if (!textures.has(img)) {
+  // Índices circulares fijos. Conservar el centro y dos pantallas por lado.
+  const count = images.length;
+  const wrap = (i) => ((i % count) + count) % count;
+  const textures = new Array(count).fill(null);
+  const order = [-2, 2, -1, 1, 0];
+  const neighbors = [1, -1, 2, -2];
+  let lastCenter;
+  function bind(index) {
+    if (!textures[index]) {
+      const img = images[index];
+      if (!img.complete || !img.naturalWidth) return false;
       const tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -117,18 +124,33 @@ export function screens(canvas, images) {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       gl.generateMipmap(gl.TEXTURE_2D);
-      textures.set(img, tex);
-    } else gl.bindTexture(gl.TEXTURE_2D, textures.get(img));
+      textures[index] = tex;
+    } else gl.bindTexture(gl.TEXTURE_2D, textures[index]);
+    return true;
   }
   let ratio;
   return {
+    // Subir como máximo una textura por turno libre del navegador.
+    prepare(center) {
+      for (const rel of neighbors) {
+        const index = wrap(center + rel);
+        if (!textures[index] && bind(index)) return true;
+      }
+      return false;
+    },
     resize(w, h, center) {
       const width = canvas.clientWidth,
         height = canvas.clientHeight;
-      const dpi = Math.min(devicePixelRatio, 2, Math.sqrt(3200000 / (width * height)));
-      canvas.width = Math.round(width * dpi);
-      canvas.height = Math.round(height * dpi);
-      gl.viewport(0, 0, canvas.width, canvas.height);
+      if (!width || !height) return;
+      // Durante el zoom cambia la proyección, sin reasignar el búfer de dibujo.
+      if (center == null || !ratio) {
+        const dpi = Math.min(devicePixelRatio, 2, Math.sqrt(2200000 / (width * height)));
+        const pixelsX = Math.round(width * dpi);
+        const pixelsY = Math.round(height * dpi);
+        if (canvas.width !== pixelsX) canvas.width = pixelsX;
+        if (canvas.height !== pixelsY) canvas.height = pixelsY;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
       gl.uniform2f(size, w, h);
       gl.uniform2f(frame, w / width, h / height);
       gl.uniform2f(origin, 0, center == null ? 0 : 1 - (2 * center) / height);
@@ -141,25 +163,27 @@ export function screens(canvas, images) {
       gl.uniform1f(zoom, opening);
       gl.uniform2f(pointer, x, y);
       const center = Math.round(position);
-      const keep = new Set();
-      for (const rel of [-2, 2, -1, 1, 0]) {
+      if (lastCenter !== center) {
+        lastCenter = center;
+        for (let i = 0; i < count; i++) {
+          const distance = wrap(i - center);
+          if (textures[i] && Math.min(distance, count - distance) > 2) {
+            gl.deleteTexture(textures[i]);
+            textures[i] = null;
+          }
+        }
+      }
+      for (const rel of order) {
         const i = center + rel;
-        const img = images[((i % images.length) + images.length) % images.length];
-        if (!img.complete || !img.naturalWidth) continue;
-        keep.add(img);
         if (Math.abs(i - position) > 1.63) continue;
-        bind(img);
+        const index = wrap(i);
+        if (!bind(index)) continue;
+        const img = images[index];
         const scale = (ratio * img.naturalHeight) / img.naturalWidth;
         gl.uniform1f(focusX, Number(img.dataset.focus));
         gl.uniform2f(crop, Math.min(scale, 1), Math.min(1 / scale, 1));
         gl.uniform1f(offset, i - position);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, coords.length / 2);
-      }
-      for (const [img, tex] of textures) {
-        if (!keep.has(img)) {
-          gl.deleteTexture(tex);
-          textures.delete(img);
-        }
       }
     },
   };

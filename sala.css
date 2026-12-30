@@ -28,7 +28,9 @@
   filter: blur(14vw);
   opacity: 0.28;
   border-radius: 50%;
-  transition: background-color 0.85s var(--ease);
+  transition:
+    background-color 0.85s var(--ease),
+    opacity 0.55s ease;
 }
 .room :focus-visible {
   outline-color: white;
@@ -116,12 +118,9 @@
   z-index: 20;
   touch-action: none;
 }
-:is(.opening-site, .returning-site)::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(transparent 30%, #0c0b0c);
+/* Atenuar la luz existente sin crear otra capa del tamaño de la ventana. */
+.opening-site::before {
+  opacity: 0;
 }
 :is(.opening-site, .returning-site) .stage canvas {
   position: fixed;
@@ -156,8 +155,9 @@
 .returning-site {
   --settle: 0;
 }
-.returning-site::after {
-  opacity: calc(1 - var(--settle));
+.returning-site::before {
+  opacity: calc(0.28 * var(--settle));
+  transition: none;
 }
 .returning-site :is(.room-top, .deck, .feature) {
   pointer-events: none;
@@ -248,6 +248,7 @@
 }
 .lettering {
   transform-origin: center bottom;
+  will-change: transform, opacity;
   width: 100%;
   padding: 0 7% 6.5%;
   pointer-events: none;
@@ -349,6 +350,7 @@
 .film button {
   width: min(4.1vw, 7svh);
   aspect-ratio: 1.36;
+  will-change: transform, opacity;
   border-radius: 6px;
   position: relative;
   opacity: 0.58;

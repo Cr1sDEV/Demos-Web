@@ -1,4 +1,4 @@
-import { screens } from './pantallas.js?v=4';
+import { screens } from './pantallas.js?v=5';
 
 // Corte de línea, tamaño óptico y luz ambiente de cada portada.
 const art = {
@@ -15,6 +15,7 @@ const art = {
 const number = (n) => String(n).padStart(2, '0');
 const clamp = (n, max = 1) => Math.max(-max, Math.min(max, n));
 const smooth = (t) => t * t * (3 - 2 * t);
+const smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const ease = (t) => 1 - (1 - t) ** 4;
 
 // La demo consume esta imagen una sola vez si no hay transición entre documentos.
@@ -154,7 +155,7 @@ export function createRoom(demos) {
     visible = false,
     drag = null,
     camera = null;
-  const approachMs = 830;
+  const approachMs = 900;
   let navigateTimer, restoreTimer, prefetch;
   let start = 0,
     entering = !motion.matches && !location.hash && !restored;
@@ -233,23 +234,41 @@ export function createRoom(demos) {
   function wake() {
     if (visible && !document.hidden && !frame) frame = requestAnimationFrame(render);
   }
-  function move(n, duration = 790) {
+  let preparing = false;
+  function prepareNeighbors() {
+    preparing = false;
+    if (!renderer || !visible || document.hidden || entering || drag || camera || travel) return;
+    if (renderer.prepare(target)) queuePreparation();
+  }
+  function queuePreparation() {
+    if (preparing || !renderer) return;
+    preparing = true;
+    if (window.requestIdleCallback) window.requestIdleCallback(prepareNeighbors, { timeout: 500 });
+    else setTimeout(prepareNeighbors, 55);
+  }
+  function move(n, duration = 840, releaseVelocity = 0) {
     if (camera) return;
     entering = false;
     target = n;
     schedule();
     const distance = Math.abs(n - position);
-    travel = null;
     if (!renderer || distance < 0.001) {
+      travel = null;
       const direction = Math.sign(n - position);
       position = n;
       label(wrap(n), direction);
     } else {
-      // Partir de la posición visible permite invertir el recorrido sin saltos.
+      // Enlazar el giro con la velocidad del gesto o de la transición en curso.
+      const velocity = travel?.velocity ?? releaseVelocity;
+      const ms = duration * Math.min(1, 0.4 + distance) + Math.max(0, distance - 1) * 145;
+      const slope = (velocity * ms) / (n - position);
       travel = {
         from: position,
-        start: performance.now(),
-        duration: duration * Math.min(1, 0.4 + distance) + Math.max(0, distance - 1) * 82,
+        last: performance.now(),
+        elapsed: 0,
+        duration: ms,
+        velocity,
+        slope: Math.max(-0.5, Math.min(1.85, slope)),
       };
     }
     wake();
@@ -257,7 +276,7 @@ export function createRoom(demos) {
   function render(now) {
     frame = 0;
     if (!visible || document.hidden) return;
-    const dt = Math.min(50, now - previous);
+    const dt = Math.max(0, Math.min(50, now - previous));
     previous = now;
     if (entering && !images[0].complete) return;
     if (camera?.returning) {
@@ -265,7 +284,7 @@ export function createRoom(demos) {
       const cover = images[current];
       if (!cover.complete) return;
       if (!cover.naturalWidth) resetEntry();
-      else if (camera.start === null) camera.start = now + camera.delay;
+      else if (camera.start === null) camera.start = Math.max(now, camera.notBefore);
     }
     room.classList.remove('arriving');
     if (!images[initial].naturalWidth) entering = false;
@@ -290,10 +309,13 @@ export function createRoom(demos) {
     if (entry === 0) entering = false;
     const still = !renderer;
     if (travel && !drag) {
-      const t = still ? 1 : Math.max(0, Math.min(1, (now - travel.start) / travel.duration));
-      // Aceleración progresiva y una frenada más larga al acercarse al centro.
-      const progress = smooth(1 - (1 - t) ** 1.55);
+      // Una tarea larga no debe saltarse un tramo entero de la animación.
+      travel.elapsed += Math.max(0, Math.min(now - travel.last, 40));
+      travel.last = now;
+      const t = still ? 1 : Math.min(1, travel.elapsed / travel.duration);
+      const progress = smooth(t) + t * (1 - t) ** 2 * (travel.slope + 1.1 * t);
       position = travel.from + (target - travel.from) * progress;
+      travel.velocity = (position - lastPosition) / Math.max(1, dt);
       if (t === 1) {
         position = target;
         travel = null;
@@ -313,7 +335,7 @@ export function createRoom(demos) {
     if (!passing) label(wrap(focus), Math.sign(step));
     const progress = camera ? Math.max(0, Math.min(1, (now - camera.start) / approachMs)) : 0;
     // El mismo recorrido y la misma curva de aceleración en sentido inverso.
-    const zoom = smooth(camera?.returning ? 1 - progress : progress);
+    const zoom = smoother(camera?.returning ? 1 - progress : progress);
     if (camera?.returning) {
       if (progress === 1) resetEntry();
       else room.style.setProperty('--settle', smooth(Math.max(0, (progress - 0.42) / 0.58)));
@@ -348,6 +370,7 @@ export function createRoom(demos) {
       (!still && Math.abs(x - mouseX) + Math.abs(y - mouseY) > 0.002)
     )
       wake();
+    else if (!camera && !drag) queuePreparation();
   }
   get('.step button:first-child').onclick = () => move(target - 1);
   get('.step button:last-child').onclick = () => move(target + 1);
@@ -448,7 +471,8 @@ export function createRoom(demos) {
       const distance = (drag.start - e.clientX) / (width * 0.88);
       let end = Math.round(drag.origin + distance + flick);
       if (end === Math.round(drag.origin) && Math.abs(distance) > 0.18) end += Math.sign(distance);
-      move(e.type === 'pointercancel' ? Math.round(position) : end, 550);
+      const canceled = e.type === 'pointercancel';
+      move(canceled ? Math.round(position) : end, 580, canceled ? 0 : flick / 150);
     }
     if (!suppress && travel) move(target, 600);
     if (e.timeStamp - drag.pressed > 500) suppress = true;
@@ -504,7 +528,7 @@ export function createRoom(demos) {
     position = lastPosition = target = index;
     speed = x = y = mouseX = mouseY = 0;
     label(index);
-    camera = { returning: true, start: null, delay: 0 };
+    camera = { returning: true, start: null, notBefore: 0 };
     document.documentElement.classList.add('from-demo');
     room.classList.remove('opening-site', 'arriving');
     room.classList.add('returning-site');
@@ -566,6 +590,7 @@ export function createRoom(demos) {
     if (event.persisted && camera) returnToGallery();
   });
   window.addEventListener('pagereveal', (event) => {
-    if (camera?.returning && event.viewTransition) camera.delay = 360;
+    // La carga de la textura y el fundido nativo se solapan al volver.
+    if (camera?.returning && event.viewTransition) camera.notBefore = performance.now() + 360;
   });
 }
