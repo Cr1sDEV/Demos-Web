@@ -1,6 +1,17 @@
-import { createRoom, rememberEntry } from './sala.js?v=13';
+import { createRoom, rememberEntry } from './sala.js?v=14';
 
 export const DEMOS = [
+  {
+    id: 'aridos-maule',
+    title: 'Áridos Maule',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Comercio',
+    path: './aridos-maule/',
+    image: './aridos-maule/assets/cantera.webp',
+    alt: 'Excavadora amarilla descargando áridos en una cantera',
+    summary: 'Calcula cuántos metros cúbicos necesitas para tu obra y prepara una solicitud de cotización.',
+    highlights: 'Calculadora 3D · Materiales · Consulta por WhatsApp',
+  },
   {
     id: 'vina-lacre-rojo',
     title: 'Viña Lacre Rojo',

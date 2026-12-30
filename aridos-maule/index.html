@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#161a1e" />
+    <title>Áridos Maule · San Javier | Demo independiente</title>
+    <meta
+      name="description"
+      content="Propuesta web para Extracciones Áridos Maule SpA en San Javier. Calcula metros cúbicos en 3D y prepara una consulta de materiales."
+    />
+    <meta
+      property="og:image"
+      content="https://cr1sdev.github.io/Demos-Web/aridos-maule/assets/cantera.webp"
+    />
+    <link rel="icon" href="assets/marca.svg" />
+    <link rel="preload" href="assets/cantera.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="../entrada.css?v=5" />
+    <script src="../entrada.js?v=4" data-monitor="aridos-maule"></script>
+    <link rel="stylesheet" href="estilo.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body data-craft-page id="inicio">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
+      <symbol id="calc" viewBox="0 0 24 24">
+        <rect x="4" y="2" width="16" height="20" rx="2" />
+        <path d="M8 6h8m-8 5h.3m3.7 0h.3m3.7 0h.3m-8.3 3.4h.3m3.7 0h.3m3.7 0v3.5M8 18h.3m3.7 0h.3" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-5 9-8 12-3-3-8-7-8-12a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="time" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M12 6v6l4 2" />
+      </symbol>
+      <symbol id="tel" viewBox="0 0 24 24">
+        <path d="M3 4q0-2 2-2h3l2 6-2 3q2 4 6 6l3-2 5 2v3q0 2-2 2C10 22 3 13 3 4Z" />
+      </symbol>
+      <symbol id="cube" viewBox="0 0 24 24">
+        <path d="m12 1 10 5.5v11L12 23 2 17.5v-11ZM2 6.5 12 12l10-5.5M12 12v11" />
+      </symbol>
+      <symbol id="bars" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20" /></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></symbol>
+    </svg>
+    <div class="demo"><a href="../#demos">← Volver al catálogo</a><span>Demo independiente</span></div>
+    <header>
+      <a href="#inicio" class="logo"
+        ><img src="assets/marca.svg" width="64" height="48" alt="" />Áridos Maule</a
+      >
+      <nav aria-label="Principal" id="menu">
+        <a href="#inicio" aria-current="page">Inicio</a><a href="#materiales">Materiales</a
+        ><a href="#calcular">Calculadora 3D</a><a href="#contacto">Contacto</a>
+      </nav>
+      <button class="btn quote" data-quote>
+        Cotizar <span>ahora</span><svg class="out"><use href="#arrow" /></svg>
+      </button>
+      <button id="toggle" aria-label="Menú" aria-controls="menu" aria-expanded="false">
+        <svg><use href="#bars" /></svg>
+      </button>
+    </header>
+    <main>
+      <section class="hero">
+        <img
+          class="cover"
+          src="assets/cantera.webp"
+          width="1818"
+          height="865"
+          alt="Imagen ilustrativa de una excavadora descargando material en una cantera"
+          fetchpriority="high"
+        />
+        <div class="intro">
+          <p class="tag">San Javier · Región del Maule</p>
+          <h1>Áridos para<br /><em>tu obra.</em></h1>
+          <p class="lead">
+            Calcula cuántos metros cúbicos necesitas y solicita una cotización para tu proyecto.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#calcular"
+              ><svg><use href="#calc" /></svg>Calcular volumen</a
+            ><a href="#materiales" class="more"
+              >Ver materiales <svg><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <div class="info">
+        <a href="tel:+56991500796"
+          ><svg><use href="#tel" /></svg>
+          <div><small>Teléfono de ventas</small>+56 9 9150 0796</div></a
+        >
+        <div>
+          <svg><use href="#time" /></svg>
+          <div><small>Lunes a viernes</small>08:00 a 17:30 h</div>
+        </div>
+        <a href="#contacto"
+          ><svg><use href="#pin" /></svg>
+          <div>
+            <small>San Javier de Loncomilla</small>Fundo Los Maquis
+            <svg class="out"><use href="#arrow" /></svg></div
+        ></a>
+      </div>
+      <section class="materials pad" id="materiales">
+        <p class="tag">Materiales de referencia</p>
+        <h2>Elige tu material</h2>
+        <p>
+          Selecciona una opción para calcular el volumen. Confirma el tipo, el tamaño y la disponibilidad
+          con la empresa.
+        </p>
+        <div id="cards">
+          <a href="#calcular" data-kind="arena"
+            ><img
+              width="800"
+              height="600"
+              loading="lazy"
+              src="assets/arena.webp"
+              alt="Arena de grano fino" />
+            <h3>
+              Arena <svg><use href="#arrow" /></svg></h3
+          ></a>
+          <a href="#calcular" data-kind="grava"
+            ><img
+              width="800"
+              height="600"
+              loading="lazy"
+              src="assets/grava.webp"
+              alt="Grava redondeada" />
+            <h3>
+              Grava <svg><use href="#arrow" /></svg></h3
+          ></a>
+          <a href="#calcular" data-kind="piedra"
+            ><img
+              width="800"
+              height="600"
+              loading="lazy"
+              src="assets/piedra.webp"
+              alt="Piedra de aristas irregulares" />
+            <h3>
+              Piedra <svg><use href="#arrow" /></svg></h3
+          ></a>
+        </div>
+      </section>
+      <section class="calculator pad" id="calcular">
+        <div class="form">
+          <p class="tag">Calculadora 3D</p>
+          <h2>¿Cuánto necesitas?</h2>
+          <p>Ingresa las medidas del área rectangular que quieres cubrir.</p>
+          <form id="measure">
+            <label
+              >Material<select name="kind">
+                <option value="arena">Arena</option>
+                <option value="grava" selected>Grava</option>
+                <option value="piedra">Piedra</option>
+              </select></label
+            >
+            <div class="dims">
+              <label
+                >Largo<span
+                  ><input
+                    name="lengthM"
+                    type="number"
+                    inputmode="decimal"
+                    step="any"
+                    min="0.01"
+                    max="10000"
+                    required
+                    value="10"
+                  />m</span
+                ></label
+              >
+              <label
+                >Ancho<span
+                  ><input
+                    name="widthM"
+                    type="number"
+                    inputmode="decimal"
+                    step="any"
+                    min="0.01"
+                    max="10000"
+                    required
+                    value="6"
+                  />m</span
+                ></label
+              >
+              <label
+                >Espesor<span
+                  ><input
+                    name="depthCM"
+                    type="number"
+                    inputmode="decimal"
+                    step="any"
+                    min="0.1"
+                    max="1000"
+                    required
+                    value="15"
+                  />cm</span
+                ></label
+              >
+            </div>
+            <label class="extra"><input type="checkbox" name="extra" />Añadir un 10 % de margen</label>
+            <div class="result" aria-live="polite">
+              <div>Volumen estimado<small id="area">60 m² de superficie</small></div>
+              <output id="total">9 m³</output>
+            </div>
+            <button type="submit" class="btn">
+              Cotizar este volumen <svg><use href="#arrow" /></svg>
+            </button>
+            <p class="note">
+              Estimación geométrica. No incluye compactación ni pérdidas, salvo el margen que
+              selecciones.
+            </p>
+          </form>
+        </div>
+        <div class="viewer">
+          <div id="poster">
+            <img src="assets/grava.webp" alt="Grava" width="800" height="600" loading="lazy" /><span
+              >Vista de referencia</span
+            >
+          </div>
+          <canvas
+            hidden
+            tabindex="0"
+            aria-label="Vista ilustrativa en 3D. Arrastra o usa las flechas para girar. Acerca con más, aleja con menos y restablece con cero."
+          ></canvas>
+          <div class="tools" hidden>
+            <button aria-label="Acercar">+</button><button aria-label="Alejar">−</button
+            ><button aria-label="Restablecer vista">
+              <svg><use href="#reset" /></svg>
+            </button>
+          </div>
+          <div class="legend" hidden>
+            <svg><use href="#cube" /></svg>Arrastra para girar
+          </div>
+          <small class="scale" hidden>Vista ilustrativa · Proporciones adaptadas</small>
+        </div>
+      </section>
+      <section class="contact pad" id="contacto">
+        <div>
+          <p class="tag">Contacto y ubicación</p>
+          <h2>Áridos Maule</h2>
+          <p>Fundo Los Maquis, cruce Curtiduría<br />Camino a Constitución, San Javier</p>
+          <a
+            class="map"
+            target="_blank"
+            rel="noopener"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Extracciones+Aridos+Maule+Spa+Fundo+Los+Maquis+San+Javier+Chile"
+            >Ver en Google Maps <svg class="out"><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="sales">
+          <p>Lunes a viernes de 08:00 a 17:30 h</p>
+          <a href="tel:+56991500796">+56 9 9150 0796</a
+          ><button class="btn" data-quote>
+            Solicitar cotización <svg class="out"><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span
+        >Demo independiente de <a href="https://cr1sdev.github.io/">Cristóbal Soto</a> para Extracciones
+        Áridos Maule SpA. Imágenes, modelo y materiales ilustrativos.</span
+      ><a href="#inicio">Subir ↑</a>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button id="close" aria-label="Cerrar">
+        <svg><use href="#cross" /></svg>
+      </button>
+      <p class="tag">Áridos Maule</p>
+      <h2 id="title">Pedir cotización</h2>
+      <form id="request">
+        <div class="pair">
+          <label
+            >Material<select name="material">
+              <option>Arena</option>
+              <option>Grava</option>
+              <option>Piedra</option>
+              <option>Por definir</option>
+            </select></label
+          >
+          <label
+            >Volumen (m³)<input
+              name="volume"
+              type="number"
+              step="any"
+              min="0.0000001"
+              required
+              inputmode="decimal"
+              placeholder="Ej. 9"
+          /></label>
+        </div>
+        <label
+          >Comuna o sector de la obra<input
+            name="place"
+            type="text"
+            maxlength="100"
+            required
+            placeholder="Ej. San Javier"
+        /></label>
+        <label
+          >Entrega<select name="delivery">
+            <option>Consultar despacho</option>
+            <option>Consultar retiro</option>
+          </select></label
+        >
+        <p class="note">
+          Esta demo solo prepara el mensaje. Confirma precio, stock y entrega con la empresa.
+        </p>
+        <button class="btn">
+          Revisar mensaje <svg><use href="#arrow" /></svg>
+        </button>
+      </form>
+      <div id="preview" hidden>
+        <textarea rows="5" aria-label="Solicitud de cotización" readonly></textarea>
+        <p class="note">
+          Puedes copiar la consulta o probar con el teléfono comercial en WhatsApp. No se envía nada
+          automáticamente.
+        </p>
+        <a class="btn" id="whatsapp" target="_blank" rel="noopener"
+          >Abrir WhatsApp <svg class="out"><use href="#arrow" /></svg
+        ></a>
+        <div class="buttons">
+          <button id="edit">Editar datos</button
+          ><button id="copy" aria-live="polite">Copiar mensaje</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
