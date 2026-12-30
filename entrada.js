@@ -76,22 +76,24 @@
     !previous ||
     previous.path !== location.pathname ||
     Date.now() - previous.time > 30000 ||
-    matchMedia('(prefers-reduced-motion: reduce)').matches
+    (previous.monitor && matchMedia('(prefers-reduced-motion: reduce)').matches)
   )
     return;
   const image = new URL(previous.image, location.href);
-  if (image.origin !== location.origin || !image.pathname.endsWith('.webp')) return;
+  if (image.origin !== location.origin || !/\.(webp|png)$/i.test(image.pathname)) return;
   const root = document.documentElement;
   root.style.setProperty('--entry-image', 'url("' + image.href + '")');
   root.classList.add(previous.monitor ? 'entry-monitor' : 'entry-gallery');
   function clear() {
-    root.classList.remove('entry-monitor', 'entry-gallery');
+    root.classList.remove('entry-monitor', 'entry-gallery', 'gallery-transition');
     root.style.removeProperty('--entry-image');
   }
   window.addEventListener(
     'pagereveal',
     (e) => {
-      if (e.viewTransition) clear();
+      if (!e.viewTransition) return;
+      clear();
+      if (!previous.monitor) root.classList.add('gallery-transition');
     },
     { once: true },
   );

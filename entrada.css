@@ -41,19 +41,38 @@
   ::view-transition-new(root) {
     animation: none;
   }
+  html.gallery-transition::view-transition-old(root) {
+    animation: fundir-demo 420ms ease-out both;
+    mix-blend-mode: normal;
+    z-index: 1;
+  }
 }
 
 /* Respaldo para navegaciones sin transición nativa. */
+@keyframes fundir-demo {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+html.entry-monitor::after,
+html.entry-gallery::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  background: #11131c var(--entry-image) center/cover no-repeat;
+  /* Algunas demos desactivan las animaciones de todos los pseudoelementos. */
+  animation: var(--entry-fade, fundir-demo 420ms ease-out both) !important;
+}
 @media (prefers-reduced-motion: no-preference) {
   html.entry-monitor::after,
   html.entry-gallery::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 2147483646;
-    pointer-events: none;
-    background: #11131c var(--entry-image) center/cover no-repeat;
-    animation: revelar-sitio 0.68s 0.07s cubic-bezier(0.27, 0.61, 0.27, 1) both;
+    --entry-fade: revelar-sitio 0.68s 0.07s cubic-bezier(0.27, 0.61, 0.27, 1) both;
   }
   html.entry-monitor::after {
     background-size: max(109vw, 148.86vh) max(79.82vw, 109vh);

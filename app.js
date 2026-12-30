@@ -1,4 +1,4 @@
-import { createRoom } from './sala.js?v=8';
+import { createRoom, rememberEntry } from './sala.js?v=9';
 
 export const DEMOS = [
   {
@@ -154,15 +154,14 @@ function select(key, value) {
   else url.searchParams.delete(key);
   history.replaceState(null, '', url);
   updateGallery();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    grid.animate(
-      [
-        { opacity: 0.6, transform: 'translateY(6px)' },
-        { opacity: 1, transform: 'none' },
-      ],
-      { duration: 235, easing: 'ease-out' },
-    );
-  }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  grid.animate?.(
+    [
+      { opacity: 0.5, transform: reduced ? 'none' : 'translateY(6px)' },
+      { opacity: 1, transform: 'none' },
+    ],
+    { duration: 235, easing: 'ease-out' },
+  );
 }
 
 filters.forEach(
@@ -175,6 +174,18 @@ window.addEventListener('popstate', updateGallery);
 updateGallery();
 
 createRoom(DEMOS);
+
+// Los enlaces del catálogo conservan la navegación normal, incluso en otra pestaña.
+document.querySelectorAll('.demo-card a, .street .spot').forEach((link) => {
+  const demo = DEMOS.find((item) => new URL(item.path, location.href).pathname === link.pathname);
+  if (!demo) return;
+  link.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    if (history.state?.demo) history.replaceState({ ...history.state, demo: null }, '');
+    rememberEntry(link.href, new URL(demo.image, location.href).href);
+  });
+});
 
 const header = document.querySelector('header');
 const menu = document.querySelector('.menu');

@@ -223,6 +223,15 @@
   background-size: cover;
   border-radius: 14px;
 }
+.poster.changing {
+  animation: cambiar-portada 520ms cubic-bezier(.18, .78, .22, 1);
+}
+@keyframes cambiar-portada {
+  from {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) scale(.94);
+  }
+}
 .rendered .poster,
 .arriving .lettering,
 .arriving .poster {
@@ -585,15 +594,31 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .room::before {
-    transition: none;
+  .opening-site :is(.room-top, .deck, .feature) {
+    transition: opacity 240ms ease-out !important;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
+  .opening-site :is(.room-top, .deck) {
+    transform: none;
+  }
+  .opening-site .feature {
+    transform: translate(-50%, -50%);
+  }
+  .poster.changing {
+    animation: fundir-portada 420ms ease-out !important;
+  }
+  @keyframes fundir-portada {
+    from {
+      opacity: 0;
+    }
+  }
   ::view-transition-group(root),
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
+  }
+  .from-demo::view-transition-old(root) {
+    animation: fundir-portada 360ms ease-in reverse both;
+    mix-blend-mode: normal;
+    z-index: 1;
   }
 }
