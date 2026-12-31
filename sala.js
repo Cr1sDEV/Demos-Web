@@ -2,6 +2,7 @@ import { screens } from './pantallas.js?v=6';
 
 // Corte de línea, tamaño óptico y luz ambiente de cada portada.
 const art = {
+  'agm-muebles': ['A&GM', 'Muebles', 9, '#cb7136'],
   'mar-y-tierra': ['Mar y', 'Tierra', 10, '#d3643d'],
   'domos-munaq': ['Domos', 'MunaQ', 10, '#be783b'],
   'el-guaton-lizana': ['El Guatón', 'Lizana', 9, '#c77838'],
@@ -48,6 +49,7 @@ export function createRoom(demos) {
     poster = get('.poster');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const count = demos.length;
+  film.style.setProperty('--columns', Math.ceil(count / 2));
   const restored =
     performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ||
     performance.navigation?.type === 2;
@@ -63,7 +65,7 @@ export function createRoom(demos) {
     btn.setAttribute('aria-label', 'Mostrar ' + demo.title);
     const img = new Image();
     img.alt = '';
-    img.dataset.focus = { 'mar-y-tierra': 0.31, 'domos-munaq': 0.31, 'el-guaton-lizana': 0.24, 'house-fitness': 0.26, millahue: 0.21, 'anago-izakaya': 0.23, 'aridos-maule': 0.33, 'vina-lacre-rojo': 0.253, 'veterinaria-tolwaka': 0.33, 'panaderia-venecia': -0.09 }[demo.id] || 0;
+    img.dataset.focus = { 'agm-muebles': 0.3, 'mar-y-tierra': 0.31, 'domos-munaq': 0.31, 'el-guaton-lizana': 0.24, 'house-fitness': 0.26, millahue: 0.21, 'anago-izakaya': 0.23, 'aridos-maule': 0.33, 'vina-lacre-rojo': 0.253, 'veterinaria-tolwaka': 0.33, 'panaderia-venecia': -0.09 }[demo.id] || 0;
     img.draggable = false;
     img.fetchPriority = i === initial ? 'high' : 'low';
     img.src = demo.id === 'almendra-san-javier' ? './almendra-san-javier/assets/hero-room.webp' : demo.image;

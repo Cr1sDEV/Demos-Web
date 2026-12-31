@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A&amp;GM · Muebles a medida en San Javier | Demo independiente</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta
+      name="description"
+      content="Diseña una biblioteca, un aparador o un escritorio en 3D. Ajusta sus medidas y el acabado para consultar a A&GM en San Javier, Maule."
+    />
+    <meta
+      property="og:image"
+      content="https://cr1sdev.github.io/Demos-Web/agm-muebles/assets/biblioteca.webp"
+    />
+    <link rel="icon" href="assets/agm.svg" />
+    <link rel="preload" as="image" href="assets/biblioteca.webp" />
+    <link rel="preload" as="font" crossorigin href="../portada/dm-sans.woff2" type="font/woff2" />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="../entrada.css?v=5" />
+    <script src="../entrada.js?v=4" data-monitor="agm-muebles"></script>
+    <link rel="stylesheet" href="estilo.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body id="inicio">
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol viewBox="0 0 24 24" id="arrow"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol viewBox="0 0 24 24" id="bars"><path d="M2 7h20M2 16h20" /></symbol>
+      <symbol viewBox="0 0 24 24" id="x"><path d="M4 4l16 16m0-16L4 20" /></symbol>
+      <symbol viewBox="0 0 24 24" id="cube">
+        <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="reset"><path d="M4 4v6h6m-6 0a8 8 0 1 1 1 7" /></symbol>
+      <symbol viewBox="0 0 24 24" id="plus"><path d="M4 12h16M12 4v16" /></symbol>
+      <symbol viewBox="0 0 24 24" id="ico-copy"><path d="M10 8h10v13H10zM6 16H4V3h11v2" /></symbol>
+      <symbol viewBox="0 0 24 24" id="check"><path d="M4 12l5 5L20 6" /></symbol>
+      <symbol viewBox="0 0 24 24" id="rotate">
+        <path d="M6 16c-7-2-5-8 6-8 12 0 14 8 0 9m3-3-3 3 3 3" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="pin">
+        <path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z" />
+      </symbol>
+    </svg>
+    <div class="demo">
+      <a href="../#demos"
+        ><svg aria-hidden="true" class="left"><use href="#arrow" /></svg> Volver al catálogo</a
+      ><span>Demo independiente</span>
+    </div>
+    <header>
+      <a class="logo" href="#inicio" aria-label="A y GM, inicio"
+        ><img width="48" height="46" src="assets/agm.svg" alt="" />A&amp;GM</a
+      >
+      <nav id="menu" aria-label="Principal">
+        <a href="#modelos">Modelos</a><a href="#diseno">Diseñador 3D</a
+        ><a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+      <button class="btn quote">
+        Cotizar <svg aria-hidden="true" class="out"><use href="#arrow" /></svg></button
+      ><button id="toggle" aria-label="Menú" aria-expanded="false" aria-controls="menu">
+        <svg aria-hidden="true" class=""><use href="#bars" /></svg>
+      </button>
+    </header>
+    <main>
+      <section id="modelos" aria-label="Modelos de muebles">
+        <div class="photos">
+          <img
+            class="active"
+            src="assets/biblioteca.webp"
+            alt="Biblioteca de madera con estantes abiertos y puertas bajas"
+            width="1840"
+            height="855"
+            fetchpriority="high"
+            aria-hidden="false"
+          /><img
+            class=""
+            src="assets/aparador.webp"
+            alt="Aparador de nogal con lámpara naranja y un cuadro abstracto"
+            width="1254"
+            height="624"
+            fetchpriority="low"
+            aria-hidden="true"
+          /><img
+            class=""
+            src="assets/escritorio.webp"
+            alt="Escritorio de madera clara con tres cajones junto a una ventana"
+            width="1254"
+            height="624"
+            fetchpriority="low"
+            aria-hidden="true"
+          />
+        </div>
+        <div class="intro">
+          <p class="eyebrow">San Javier, Maule</p>
+          <h1>Muebles<br />a medida<span>.</span></h1>
+          <p class="lead">
+            Diseña tu mueble en 3D, ajusta las medidas y elige el acabado antes de cotizar.
+          </p>
+          <a class="btn" href="#diseno"
+            ><svg aria-hidden="true" class=""><use href="#cube" /></svg> Diseñar en 3D
+            <svg aria-hidden="true" class="out"><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="pager" role="group" aria-label="Galería de muebles">
+          <button id="prev" class="circle" aria-label="Modelo anterior">
+            <svg aria-hidden="true" class="left"><use href="#arrow" /></svg>
+          </button>
+          <button id="next" class="circle" aria-label="Modelo siguiente">
+            <svg aria-hidden="true" class=""><use href="#arrow" /></svg>
+          </button>
+          <b id="count">01</b><span class="line"><i></i></span><span>03</span>
+        </div>
+        <a class="product" href="#diseno" aria-label="Personalizar biblioteca"
+          ><span class="spot"
+            ><svg aria-hidden="true" class=""><use href="#plus" /></svg></span
+          ><span id="current" aria-live="polite">Biblioteca</span></a
+        >
+      </section>
+      <section id="diseno">
+        <div class="stage">
+          <div class="label"><span>Vista previa</span><span id="size">210 × 185 × 38 cm</span></div>
+          <img
+            id="poster"
+            src="assets/biblioteca.webp"
+            alt="Ambiente ilustrativo con biblioteca"
+            width="1840"
+            height="855"
+          />
+          <canvas
+            tabindex="0"
+            hidden
+            aria-label="Modelo 3D. Gira con las flechas. Usa más y menos para el zoom y cero para volver a la vista inicial."
+          ></canvas>
+          <div class="controls" hidden>
+            <span
+              ><svg aria-hidden="true" class=""><use href="#rotate" /></svg> Arrastra para girar</span
+            >
+            <button class="circle" aria-label="Alejar">−</button
+            ><button class="circle" aria-label="Restablecer vista">
+              <svg aria-hidden="true" class=""><use href="#reset" /></svg></button
+            ><button class="circle" aria-label="Acercar">+</button>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">Diseñador 3D</p>
+          <h2>Tu mueble</h2>
+          <div class="tabs" role="group" aria-label="Modelo">
+            <button aria-pressed="true">Biblioteca</button><button aria-pressed="false">Aparador</button
+            ><button aria-pressed="false">Escritorio</button>
+          </div>
+          <div class="dims">
+            <label
+              >Ancho<input id="d0" type="range" aria-label="Ancho en centímetros" /><output
+                for="d0"
+              ></output></label
+            ><label
+              >Alto<input id="d1" type="range" aria-label="Alto en centímetros" /><output
+                for="d1"
+              ></output></label
+            ><label
+              >Fondo<input id="d2" type="range" aria-label="Fondo en centímetros" /><output
+                for="d2"
+              ></output
+            ></label>
+          </div>
+          <div class="finish"><span>Acabado</span><strong>Roble</strong></div>
+          <div class="samples" role="group" aria-label="Acabado">
+            <button aria-label="Roble" title="Roble" aria-pressed="true">
+              <svg aria-hidden="true" class=""><use href="#check" /></svg></button
+            ><button aria-label="Nogal" title="Nogal" aria-pressed="false">
+              <svg aria-hidden="true" class=""><use href="#check" /></svg></button
+            ><button aria-label="Fresno" title="Fresno" aria-pressed="false">
+              <svg aria-hidden="true" class=""><use href="#check" /></svg></button
+            ><button aria-label="Grafito" title="Grafito" aria-pressed="false">
+              <svg aria-hidden="true" class=""><use href="#check" /></svg>
+            </button>
+          </div>
+          <button id="open" hidden aria-pressed="false"><span></span>Abrir puertas</button>
+          <button class="btn quote">
+            Preparar cotización <svg aria-hidden="true" class="out"><use href="#arrow" /></svg>
+          </button>
+          <p class="note">
+            Modelos y acabados ilustrativos. El taller confirma materiales, medidas y precio.
+          </p>
+        </div>
+      </section>
+      <section id="preguntas">
+        <div>
+          <p class="eyebrow">Antes de cotizar</p>
+          <h2>
+            Preguntas<br />
+            frecuentes
+          </h2>
+        </div>
+        <div>
+          <details open>
+            <summary>¿Cómo tomo las medidas?</summary>
+            <p>
+              Mide en centímetros el ancho, el alto y el fondo del espacio. Ten en cuenta los
+              guardapolvos, los enchufes y el recorrido de las puertas.
+            </p>
+          </details>
+          <details>
+            <summary>¿Qué pasa si necesito otra medida?</summary>
+            <p>
+              Elige el tamaño más cercano y escribe las medidas exactas en las notas de la solicitud.
+              Puedes adjuntar una foto cuando abras WhatsApp.
+            </p>
+          </details>
+          <details>
+            <summary>¿Cómo pido el precio?</summary>
+            <p>
+              Presiona «Preparar cotización» para revisar tu diseño y abrir el mensaje en WhatsApp. Tú
+              decides si lo envías. El taller debe confirmar el valor y los plazos.
+            </p>
+          </details>
+          <details>
+            <summary>¿Puedo guardar mi diseño?</summary>
+            <p>
+              Sí. Al preparar la cotización puedes copiar un enlace con el modelo, las medidas y el
+              acabado. Tus notas quedan fuera del enlace.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div><strong>A&amp;GM</strong><span>Diseño y Fabricación de Muebles SpA</span></div>
+      <div>
+        <span>San Javier de Loncomilla, Maule</span
+        ><a href="tel:+56988346616"
+          >+56 9 8834 6616 <svg aria-hidden="true" class="out"><use href="#arrow" /></svg
+        ></a>
+      </div>
+      <div>
+        <a href="#inicio">Volver arriba ↑</a
+        ><span>Demo independiente de <a href="https://cr1sdev.github.io/">Cristóbal Soto</a></span>
+      </div>
+    </footer>
+    <dialog aria-labelledby="qtitle">
+      <div class="row">
+        <h2 id="qtitle">Tu solicitud</h2>
+        <button id="close" aria-label="Cerrar" class="circle">
+          <svg aria-hidden="true" class=""><use href="#x" /></svg>
+        </button>
+      </div>
+      <div class="summary">
+        <h3 id="model"></h3>
+        <p id="details"></p>
+        <button id="edit">Editar diseño</button>
+      </div>
+      <label
+        >Notas para el taller <span>(opcional)</span
+        ><textarea
+          maxlength="480"
+          rows="3"
+          placeholder="Por ejemplo, necesito espacio para una impresora."
+        ></textarea>
+      </label>
+      <a class="btn" id="wa" href="https://wa.me/56988346616" target="_blank" rel="noopener noreferrer"
+        >Consultar por WhatsApp <svg aria-hidden="true" class="out"><use href="#arrow" /></svg
+      ></a>
+      <button id="copy">
+        <svg aria-hidden="true" class=""><use href="#ico-copy" /></svg> Copiar enlace del diseño
+      </button>
+      <p role="status" id="status"></p>
+      <input type="text" readonly id="share" aria-label="Enlace del diseño" hidden />
+      <p class="note">Revisa el mensaje antes de enviarlo. Esta demo no registra pedidos.</p>
+    </dialog>
+  </body>
+</html>

@@ -1,6 +1,17 @@
-import { createRoom, rememberEntry } from './sala.js?v=20';
+import { createRoom, rememberEntry } from './sala.js?v=21';
 
 export const DEMOS = [
+  {
+    id: 'agm-muebles',
+    title: 'A&GM Muebles',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Servicios',
+    path: './agm-muebles/',
+    image: './agm-muebles/assets/biblioteca.webp',
+    alt: 'Biblioteca de madera a medida con estantes y puertas bajas en un living soleado',
+    summary: 'Ajusta las medidas y el acabado de tres muebles en 3D y comparte el diseño para cotizar.',
+    highlights: 'Muebles a medida · Diseñador 3D · Cotización por WhatsApp',
+  },
   {
     id: 'mar-y-tierra',
     title: 'Mar y Tierra',
