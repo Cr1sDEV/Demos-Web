@@ -1,6 +1,17 @@
-import { createRoom, rememberEntry } from './sala.js?v=18';
+import { createRoom, rememberEntry } from './sala.js?v=19';
 
 export const DEMOS = [
+  {
+    id: 'domos-munaq',
+    title: 'Domos MunaQ',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Servicios',
+    path: './domos-munaq/',
+    image: './domos-munaq/assets/domo.webp',
+    alt: 'Domo de madera con terraza y jacuzzi en el bosque al atardecer',
+    summary: 'Recorre el domo en 3D, compara los dos alojamientos y consulta tus fechas en Airbnb.',
+    highlights: 'Alojamiento · Domo 3D · Fechas de estadía',
+  },
   {
     id: 'el-guaton-lizana',
     title: 'El Guatón Lizana',

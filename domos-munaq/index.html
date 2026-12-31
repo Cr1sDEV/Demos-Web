@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Domos MunaQ · San Javier, Maule | Demo independiente</title>
+    <meta name="theme-color" content="#202c25" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="Una propuesta para Domos MunaQ en San Javier de Loncomilla. Explora una maqueta 3D, compara las dos estadías y revisa las fechas en Airbnb."
+    />
+    <meta
+      property="og:image"
+      content="https://cr1sdev.github.io/Demos-Web/domos-munaq/assets/domo.webp"
+    />
+    <link rel="icon" href="assets/munaq.svg" />
+    <link rel="preload" href="assets/domo.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../portada/newsreader-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="../entrada.css?v=5" />
+    <script src="../entrada.js?v=4" data-monitor="munaq"></script>
+    <link rel="stylesheet" href="estilo.css" />
+    <script src="app.js" type="module"></script>
+  </head>
+  <body id="inicio" data-craft-page data-craft-preset="boutique">
+    <svg class="symbols" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-5 9-8 12-3-3-8-7-8-12a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="cal" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2.5" />
+        <path d="M3 10h18M7 3v4m10-4v4" />
+      </symbol>
+      <symbol id="people" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="4" />
+        <path d="M2 21v-1q0-5 7-5t7 5v1m0-17q6 4 0 8m2 3q4 1 4 6" />
+      </symbol>
+      <symbol id="cube" viewBox="0 0 24 24">
+        <path d="m12 1 10 5.5v11L12 23 2 17.5v-11ZM2 6.5 12 12l10-5.5M12 12v11" />
+      </symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="bars" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></symbol>
+      <symbol id="v" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="bed" viewBox="0 0 24 24">
+        <path d="M2 20V12q0-2 2-2h16q2 0 2 2v8M4 10V6q0-2 2-2h12q2 0 2 2v4M2 16h20M12 6v4" />
+      </symbol>
+      <symbol id="water" viewBox="0 0 24 24">
+        <path d="M2 12h20l-2 7H4ZM6 19v2m12-2v2M6 8c-3-3 3-3 0-6m6 6c-3-3 3-3 0-6m6 6c-3-3 3-3 0-6" />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" />
+        <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M20.5 14A9 9 0 1 1 10 3a8 8 0 0 0 10.5 11Z" />
+      </symbol>
+    </svg>
+    <div class="demo"><a href="../#demos">← Volver al catálogo</a><span>Demo independiente</span></div>
+    <main>
+      <section class="hero" aria-label="Domos MunaQ">
+        <div class="scenery">
+          <img
+            src="assets/domo.webp"
+            width="1836"
+            height="856"
+            alt="Domo de madera iluminado al atardecer entre árboles"
+            fetchpriority="high"
+            class="active"
+          />
+          <img
+            src="assets/interior.webp"
+            width="1254"
+            height="624"
+            alt="Dormitorio con luz natural y vigas triangulares de madera"
+            fetchpriority="low"
+          />
+          <img
+            src="assets/jacuzzi.webp"
+            width="1254"
+            height="624"
+            alt="Jacuzzi en la terraza con vista al bosque"
+            fetchpriority="low"
+          />
+        </div>
+        <header>
+          <a class="brand" href="#inicio" aria-label="Domos MunaQ, inicio"
+            ><img src="assets/munaq.svg" width="59" height="45" alt="" /><span
+              ><small>DOMOS</small>MunaQ</span
+            ></a
+          >
+          <nav id="menu" aria-label="Principal">
+            <a href="#domos">Los domos</a><a href="#explorar">Explorar en 3D</a
+            ><a href="#preguntas">Preguntas frecuentes</a>
+          </nav>
+          <div class="tools">
+            <a href="#fechas" class="outline"
+              >Reservar <svg class="out"><use href="#arrow" /></svg
+            ></a>
+            <button id="toggle" aria-label="Menú principal" aria-expanded="false" aria-controls="menu">
+              <svg><use href="#bars" /></svg>
+            </button>
+          </div>
+        </header>
+        <div class="intro">
+          <p class="eyebrow">
+            <svg><use href="#pin" /></svg>San Javier de Loncomilla, Chile
+          </p>
+          <h1>Una escapada<br /><em>para dos.</em></h1>
+          <p class="lead">
+            Dos domos con jacuzzi y cuatro hectáreas para recorrer entre los árboles del Maule.
+          </p>
+          <a class="btn" href="#explorar"
+            ><svg><use href="#cube" /></svg>Explorar el domo en 3D</a
+          >
+        </div>
+        <div class="gallery" role="group" aria-label="Fotos ilustrativas">
+          <span id="counter" aria-live="polite">01</span><span class="track"><i></i></span
+          ><span>03</span>
+          <button class="round" id="prev" aria-label="Foto anterior">
+            <svg class="prev"><use href="#arrow" /></svg>
+          </button>
+          <button class="round" id="next" aria-label="Foto siguiente">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </section>
+      <form id="fechas" aria-label="Consultar fechas">
+        <label class="field"
+          ><svg><use href="#cal" /></svg><span>Llegada<b id="inText">Elegir fecha</b></span
+          ><svg class="chev"><use href="#v" /></svg
+          ><input type="date" name="arrival" required aria-label="Fecha de llegada"
+        /></label>
+        <label class="field"
+          ><svg><use href="#cal" /></svg><span>Salida<b id="outText">Elegir fecha</b></span
+          ><svg class="chev"><use href="#v" /></svg
+          ><input type="date" name="departure" required aria-label="Fecha de salida"
+        /></label>
+        <label class="field"
+          ><svg><use href="#people" /></svg><span>Huéspedes<b id="paxText">2 adultos</b></span
+          ><svg class="chev"><use href="#v" /></svg
+          ><select name="pax" aria-label="Huéspedes">
+            <option value="1">1 adulto</option>
+            <option value="2" selected>2 adultos</option>
+          </select></label
+        >
+        <button class="btn dark">
+          Ver opciones <svg><use href="#arrow" /></svg>
+        </button>
+      </form>
+      <section id="domos" class="pad">
+        <div class="sectionhead">
+          <div>
+            <p class="eyebrow">Estadías en Melocura</p>
+            <h2>Los <em>domos</em></h2>
+          </div>
+          <p>
+            Ambos domos reciben a un máximo de dos huéspedes y cuentan con cocina, wifi, aire
+            acondicionado y estacionamiento.
+          </p>
+        </div>
+        <div class="pair">
+          <article>
+            <img
+              src="assets/interior.webp"
+              width="1254"
+              height="624"
+              alt="Interior ilustrativo de un domo con cama king"
+              loading="lazy"
+            />
+            <div class="row">
+              <h3>MunaQ 1</h3>
+              <a
+                class="round room"
+                data-id="1296301032822837809"
+                href="https://www.airbnb.cl/rooms/1296301032822837809"
+                target="_blank"
+                rel="noopener"
+                aria-label="Consultar MunaQ 1 en Airbnb"
+                ><svg class="out"><use href="#arrow" /></svg
+              ></a>
+            </div>
+            <p>
+              <svg><use href="#bed" /></svg>Cama king
+            </p>
+            <p>
+              <svg><use href="#water" /></svg>Jacuzzi privado y vista al río
+            </p>
+          </article>
+          <article>
+            <img
+              src="assets/jacuzzi.webp"
+              width="1254"
+              height="624"
+              alt="Jacuzzi ilustrativo en una terraza al aire libre"
+              loading="lazy"
+            />
+            <div class="row">
+              <h3>MunaQ 2</h3>
+              <a
+                class="round room"
+                data-id="1362249125358757666"
+                href="https://www.airbnb.cl/rooms/1362249125358757666"
+                target="_blank"
+                rel="noopener"
+                aria-label="Consultar MunaQ 2 en Airbnb"
+                ><svg class="out"><use href="#arrow" /></svg
+              ></a>
+            </div>
+            <p>
+              <svg><use href="#bed" /></svg>Cama king y sofá cama
+            </p>
+            <p>
+              <svg><use href="#water" /></svg>Jacuzzi y balcón privado
+            </p>
+          </article>
+        </div>
+        <p class="note">
+          Imágenes ilustrativas. Revisa las fotos reales, tarifas y disponibilidad de cada domo en
+          Airbnb.
+        </p>
+      </section>
+      <section id="explorar">
+        <div class="stage">
+          <img
+            src="assets/maqueta.webp"
+            width="1100"
+            height="950"
+            id="poster"
+            loading="lazy"
+            alt="Modelo ilustrativo de un domo con terraza y jacuzzi"
+          />
+          <canvas
+            hidden
+            tabindex="0"
+            aria-label="Modelo de domo en 3D. Gira con las flechas y usa más o menos para acercar o alejar. Cero restablece la vista."
+          ></canvas>
+          <div class="light" hidden>
+            <button aria-label="Luz de día" aria-pressed="true">
+              <svg><use href="#sun" /></svg></button
+            ><button aria-label="Luz de noche" aria-pressed="false">
+              <svg><use href="#moon" /></svg>
+            </button>
+          </div>
+          <div class="controls" hidden>
+            <button aria-label="Alejar">−</button
+            ><button aria-label="Restablecer vista">
+              <svg><use href="#reset" /></svg></button
+            ><button aria-label="Acercar">+</button>
+          </div>
+          <span id="hint" hidden>Arrastra para girar</span>
+        </div>
+        <div class="story">
+          <p class="eyebrow">Recorrido en 3D</p>
+          <h2>Dentro del <em>domo</em></h2>
+          <p>
+            Las vigas de madera forman triángulos sobre la cama. Afuera, la terraza se abre al bosque.
+          </p>
+          <p id="description">
+            Esta maqueta es una interpretación de los espacios de MunaQ. La distribución es ilustrativa.
+          </p>
+          <div class="tabs" role="group" aria-label="Vista de la maqueta" hidden>
+            <button aria-pressed="true">Exterior</button><button aria-pressed="false">Interior</button>
+          </div>
+          <a class="link" href="#fechas"
+            >Elegir fechas <svg class="out"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="pad faq" id="preguntas">
+        <div>
+          <p class="eyebrow">Antes de viajar</p>
+          <h2>Preguntas<br /><em>frecuentes</em></h2>
+        </div>
+        <div>
+          <details open>
+            <summary>¿Dónde están los domos?</summary>
+            <p>
+              En el sector de Melocura, San Javier de Loncomilla, Región del Maule. Consulta las
+              indicaciones de acceso con el anfitrión al reservar.
+            </p>
+          </details>
+          <details>
+            <summary>¿Puedo llevar a mi mascota?</summary>
+            <p>
+              Los dos anuncios aceptan mascotas. Confirma las condiciones con el anfitrión antes de
+              viajar.
+            </p>
+          </details>
+          <details>
+            <summary>¿Se puede pedir desayuno?</summary>
+            <p>
+              El desayuno continental y las tablas para compartir se ofrecen como servicios adicionales.
+              Consulta el precio y coordina con anticipación.
+            </p>
+          </details>
+          <details>
+            <summary>¿Cómo se confirma la reserva?</summary>
+            <p>
+              Elige las fechas y abre el anuncio del domo que prefieras. Airbnb muestra las condiciones,
+              el precio y la disponibilidad. Esta demo no procesa reservas ni pagos.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span
+        >Demo independiente de <a href="https://cr1sdev.github.io/">Cristóbal Soto</a>. Imágenes y
+        maqueta ilustrativas.</span
+      ><a href="#inicio">Volver arriba ↑</a>
+    </footer>
+    <dialog aria-labelledby="title">
+      <div class="row">
+        <h3 id="title">Tu estadía</h3>
+        <button id="close" class="round" aria-label="Cerrar">
+          <svg><use href="#x" /></svg>
+        </button>
+      </div>
+      <p id="period"></p>
+      <div id="results"></div>
+      <p class="note">
+        Abre un anuncio para confirmar la disponibilidad y el precio en Airbnb. Esta selección no reserva
+        el alojamiento.
+      </p>
+      <button class="link" id="change">Cambiar fechas</button>
+    </dialog>
+  </body>
+</html>
