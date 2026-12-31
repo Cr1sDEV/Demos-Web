@@ -1,6 +1,17 @@
-import { createRoom, rememberEntry } from './sala.js?v=21';
+import { createRoom, rememberEntry } from './sala.js?v=22';
 
 export const DEMOS = [
+  {
+    id: 'vina-san-serafin',
+    title: 'Viña San Serafín',
+    city: 'Melozal, San Javier de Loncomilla, Maule',
+    category: 'Gastronomía',
+    path: './vina-san-serafin/',
+    image: './vina-san-serafin/assets/valle.webp',
+    alt: 'Ilustración del atardecer entre viñedos y cerros de Melozal',
+    summary: 'Descubre tres vinos del secano de Melozal y combina tus cepas en una caja 3D.',
+    highlights: 'Vinos de autor · Caja 3D · Consulta de visitas',
+  },
   {
     id: 'agm-muebles',
     title: 'A&GM Muebles',

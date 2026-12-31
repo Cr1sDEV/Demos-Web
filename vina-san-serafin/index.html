@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Viña San Serafín · Melozal, San Javier | Demo independiente</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#fbf3df" />
+    <meta
+      name="description"
+      content="Descubre tres vinos de Viña San Serafín en el secano de Melozal. Combina las cepas en una caja ilustrativa en 3D y consulta a la viña."
+    />
+    <meta
+      property="og:image"
+      content="https://cr1sdev.github.io/Demos-Web/vina-san-serafin/assets/valle.webp"
+    />
+    <link rel="icon" href="assets/sello.svg" />
+    <link rel="preload" as="image" href="assets/valle.webp" />
+    <link
+      rel="preload"
+      as="font"
+      crossorigin
+      href="../domos-munaq/assets/newsreader.woff2"
+      type="font/woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      crossorigin
+      href="../portada/newsreader-italic.woff2"
+      type="font/woff2"
+    />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="../entrada.css?v=5" />
+    <script src="../entrada.js?v=4" data-monitor="vina-san-serafin"></script>
+    <link rel="stylesheet" href="estilo.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body id="inicio">
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol viewBox="0 0 24 24" id="arrow"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol viewBox="0 0 24 24" id="bars"><path d="M2 7h20M2 16h20" /></symbol>
+      <symbol viewBox="0 0 24 24" id="x"><path d="M4 4l16 16m0-16L4 20" /></symbol>
+      <symbol viewBox="0 0 24 24" id="cube">
+        <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M16.5 9.5l-9-5" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="reset"><path d="M4 4v6h6m-6 0a8 8 0 1 1 1 7" /></symbol>
+      <symbol viewBox="0 0 24 24" id="plus"><path d="M4 12h16M12 4v16" /></symbol>
+      <symbol viewBox="0 0 24 24" id="medal">
+        <path
+          d="M19 9a7 7 0 1 0-14 0 7 7 0 0 0 14 0M7 14l-1 8 6-3 6 3-1-8M15 9a3 3 0 1 0-6 0 3 3 0 0 0 6 0"
+        />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="rotate">
+        <path d="M6 16c-7-2-5-8 6-8 12 0 14 8 0 9m3-3-3 3 3 3" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="pin">
+        <path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="glass">
+        <path d="M7 2h10l1 6a6 6 0 0 1-12 0l1-6M6 7h12m-6 7v8m-5 0h10" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="mail"><path d="M3 5h18v14H3zM3 5l9 8 9-8" /></symbol>
+    </svg>
+    <div class="demo">
+      <a href="../#demos"
+        ><svg aria-hidden="true" class="left"><use href="#arrow" /></svg> Volver al catálogo</a
+      ><span>Demo independiente</span>
+    </div>
+    <header>
+      <a class="logo" href="#inicio" aria-label="Viña San Serafín, inicio"
+        ><img width="70" height="64" src="assets/sello.svg" alt="" /><span
+          ><small>Viña</small>San Serafín</span
+        ></a
+      >
+      <nav id="menu" aria-label="Principal">
+        <a href="#vinos">Los vinos</a><a href="#caja">Caja 3D</a><a href="#historia">La viña</a>
+      </nav>
+      <button class="btn contact">
+        Contacto <svg aria-hidden="true" class="out"><use href="#arrow" /></svg></button
+      ><button id="toggle" aria-label="Menú" aria-expanded="false" aria-controls="menu">
+        <svg aria-hidden="true" class=""><use href="#bars" /></svg>
+      </button>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="land">
+          <img
+            src="assets/valle.webp"
+            alt="Grabado ilustrativo del valle con hileras de viñas al atardecer"
+            width="1860"
+            height="846"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="intro">
+          <p class="tag">Melozal · Valle del Maule</p>
+          <h1>Vinos del<br /><em>secano</em></h1>
+          <p class="lead">Tres cepas de una viña familiar en las tierras de San Javier de Loncomilla.</p>
+          <div class="actions">
+            <a class="btn" href="#vinos"
+              >Explorar vinos <svg aria-hidden="true" class="down"><use href="#arrow" /></svg></a
+            ><a href="#caja" class="secondary"
+              ><svg aria-hidden="true" class=""><use href="#cube" /></svg> Armar mi caja</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="pad" id="vinos">
+        <p class="tag">Viña San Serafín</p>
+        <div class="row">
+          <h2>Los <em>vinos</em></h2>
+          <p>Tres cosechas con medalla de oro en Catad’Or. Consulta qué añadas están disponibles hoy.</p>
+        </div>
+        <div class="collection">
+          <article style="--tone: #a76a1e">
+            <div class="product">
+              <img
+                src="assets/semillon.webp"
+                width="360"
+                height="680"
+                loading="lazy"
+                alt="Presentación ilustrativa de Venuste Semillón"
+              /><span
+                ><svg aria-hidden="true" class=""><use href="#medal" /></svg> Oro</span
+              >
+            </div>
+            <p class="type">Venuste 2026 · Blanco seco</p>
+            <h3>Semillón</h3>
+            <a
+              class="award"
+              href="https://catadorficha.informatic.cl/?e=MzY%3D"
+              target="_blank"
+              rel="noopener"
+              >Catad’Or · 31.ª edición <svg aria-hidden="true" class="out"><use href="#arrow" /></svg
+            ></a>
+            <a class="include" href="#caja" aria-label="Elegir Semillón como primera botella"
+              >Elegir Semillón <svg aria-hidden="true" class=""><use href="#plus" /></svg
+            ></a>
+          </article>
+          <article style="--tone: #8c3437">
+            <div class="product">
+              <img
+                src="assets/carmenere.webp"
+                width="360"
+                height="680"
+                loading="lazy"
+                alt="Presentación ilustrativa de Venuste Carménère"
+              /><span
+                ><svg aria-hidden="true" class=""><use href="#medal" /></svg> Oro</span
+              >
+            </div>
+            <p class="type">Venuste 2022 · Tinto seco</p>
+            <h3>Carménère</h3>
+            <a
+              class="award"
+              href="https://catadorficha.informatic.cl/?e=Mjk%3D&amp;evento=29%EF%BF%BD+CATAD%27OR+WORLD+WINE+AWARDS&amp;idioma=1"
+              target="_blank"
+              rel="noopener"
+              >Catad’Or · 29.ª edición <svg aria-hidden="true" class="out"><use href="#arrow" /></svg
+            ></a>
+            <a class="include" href="#caja" aria-label="Elegir Carménère como primera botella"
+              >Elegir Carménère <svg aria-hidden="true" class=""><use href="#plus" /></svg
+            ></a>
+          </article>
+          <article style="--tone: #2a594a">
+            <div class="product">
+              <img
+                src="assets/tinto.webp"
+                width="360"
+                height="680"
+                loading="lazy"
+                alt="Presentación ilustrativa de San Serafín País"
+              /><span
+                ><svg aria-hidden="true" class=""><use href="#medal" /></svg> Oro</span
+              >
+            </div>
+            <p class="type">San Serafín 2019 · Tinto</p>
+            <h3>País</h3>
+            <a
+              class="award"
+              href="https://catadorficha.informatic.cl/?e=MjI%3D&amp;evento=&amp;idioma=1"
+              target="_blank"
+              rel="noopener"
+              >Catad’Or · 25.ª edición <svg aria-hidden="true" class="out"><use href="#arrow" /></svg
+            ></a>
+            <a class="include" href="#caja" aria-label="Elegir País como primera botella"
+              >Elegir País <svg aria-hidden="true" class=""><use href="#plus" /></svg
+            ></a>
+          </article>
+        </div>
+        <p class="note">Etiquetas ilustrativas. Las medallas corresponden a las cosechas indicadas.</p>
+      </section>
+      <section id="caja">
+        <div class="stage">
+          <div id="still" hidden></div>
+          <img
+            id="poster"
+            src="assets/caja.webp"
+            alt="Estuche ilustrativo de madera para tres vinos"
+            width="1100"
+            height="940"
+            loading="lazy"
+          />
+          <canvas
+            hidden
+            tabindex="0"
+            aria-label="Caja de vinos en 3D. Gira con las flechas. Usa más y menos para acercar y alejar. Pulsa cero para restablecer."
+          ></canvas>
+          <div class="controls" hidden>
+            <span
+              ><svg aria-hidden="true" class=""><use href="#rotate" /></svg> Arrastra para girar</span
+            >
+            <button class="circle" aria-label="Alejar">−</button
+            ><button class="circle" aria-label="Restablecer vista">
+              <svg aria-hidden="true" class=""><use href="#reset" /></svg></button
+            ><button class="circle" aria-label="Acercar">+</button>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="tag">Selección personal</p>
+          <h2>Arma <em>tu caja</em></h2>
+          <p>Elige tres botellas. Puedes repetir tu cepa favorita o combinar los tres vinos.</p>
+          <div class="choices">
+            <div>
+              <label for="b0"><strong>Botella 01</strong></label
+              ><select id="b0">
+                <option value="0" selected>Semillón</option>
+                <option value="1">Carménère</option>
+                <option value="2">País</option>
+              </select>
+            </div>
+            <div>
+              <label for="b1"><strong>Botella 02</strong></label
+              ><select id="b1">
+                <option value="0">Semillón</option>
+                <option value="1" selected>Carménère</option>
+                <option value="2">País</option>
+              </select>
+            </div>
+            <div>
+              <label for="b2"><strong>Botella 03</strong></label
+              ><select id="b2">
+                <option value="0">Semillón</option>
+                <option value="1">Carménère</option>
+                <option value="2" selected>País</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <span id="total" role="status">Tres cepas</span
+            ><button class="plain" id="clear">Restablecer</button>
+          </div>
+          <a
+            id="ask"
+            class="btn"
+            href="https://wa.me/56984073718"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Consultar por WhatsApp <svg aria-hidden="true" class="out"><use href="#arrow" /></svg
+          ></a>
+          <p class="note">
+            La caja es una propuesta visual. La viña confirma la presentación, las cosechas y los
+            precios.
+          </p>
+        </div>
+      </section>
+      <section id="historia" class="pad">
+        <img
+          loading="lazy"
+          src="assets/pais.webp"
+          alt="Ilustración de un racimo de uva País en el viñedo"
+          width="1448"
+          height="1086"
+        />
+        <div>
+          <p class="tag">La viña</p>
+          <h2>Raíces de <em>Melozal</em></h2>
+          <p>
+            En el secano de San Javier, la familia de Juan José Chávez ha conservado antiguas parras de
+            uva País durante generaciones.
+          </p>
+          <p>
+            En 2015, la viña dio el paso de la garrafa a la botella. Ese año, Juan José llevó su Semillón
+            a la fiesta Cultura y Vino de San Javier.
+          </p>
+          <button class="btn contact">
+            Consultar por una visita <svg aria-hidden="true" class="out"><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="row"><strong>Viña San Serafín</strong><a href="#inicio">Volver arriba ↑</a></div>
+      <div class="row">
+        <span
+          >Demo independiente de <a href="https://cr1sdev.github.io/">Cristóbal Soto</a>. Imágenes y
+          envases ilustrativos.</span
+        ><span>Solo para mayores de 18 años. Bebe con moderación.</span>
+      </div>
+    </footer>
+    <dialog aria-labelledby="qtitle">
+      <div class="row">
+        <h2 id="qtitle">Contacto</h2>
+        <button id="close" aria-label="Cerrar" class="circle">
+          <svg aria-hidden="true" class=""><use href="#x" /></svg>
+        </button>
+      </div>
+      <p>
+        <svg aria-hidden="true" class=""><use href="#pin" /></svg> Melozal, San Javier · Región del Maule
+      </p>
+      <a href="tel:+56984073718"
+        >+56 9 8407 3718 <svg aria-hidden="true" class="out"><use href="#arrow" /></svg
+      ></a>
+      <a href="mailto:juanjo.sanserafin@hotmail.com"
+        >juanjo.sanserafin@hotmail.com <svg aria-hidden="true" class="out"><use href="#arrow" /></svg
+      ></a>
+      <a class="btn" id="chat" href="https://wa.me/56984073718" target="_blank" rel="noopener noreferrer"
+        >Abrir WhatsApp <svg aria-hidden="true" class="out"><use href="#arrow" /></svg
+      ></a>
+      <p class="note">Confirma la ubicación y el horario directamente con la viña antes de viajar.</p>
+    </dialog>
+  </body>
+</html>
