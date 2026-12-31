@@ -1,6 +1,17 @@
-import { createRoom, rememberEntry } from './sala.js?v=19';
+import { createRoom, rememberEntry } from './sala.js?v=20';
 
 export const DEMOS = [
+  {
+    id: 'mar-y-tierra',
+    title: 'Mar y Tierra',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Gastronomía',
+    path: './mar-y-tierra/',
+    image: './mar-y-tierra/assets/portada.webp',
+    alt: 'Filete a la parrilla con camarones y puré en un plato de cerámica',
+    summary: 'Elige tus platos favoritos, arma una mesa en 3D y consulta por una reserva en WhatsApp.',
+    highlights: 'Mariscos y parrilla · Mesa 3D · Consultas por WhatsApp',
+  },
   {
     id: 'domos-munaq',
     title: 'Domos MunaQ',

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mar y Tierra · Restaurante en San Javier | Demo independiente</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#fcf6e9" />
+    <meta
+      name="description"
+      content="Explora la carta de Mar y Tierra en San Javier, arma tu mesa en 3D y consulta por una reserva en WhatsApp."
+    />
+    <meta
+      property="og:image"
+      content="https://cr1sdev.github.io/Demos-Web/mar-y-tierra/assets/portada.webp"
+    />
+    <link rel="icon" href="assets/sol.svg" />
+    <link rel="preload" as="image" href="assets/filete.webp" />
+    <link
+      rel="preload"
+      as="font"
+      crossorigin
+      href="../domos-munaq/assets/newsreader.woff2"
+      type="font/woff2"
+    />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="../entrada.css?v=5" />
+    <script src="../entrada.js?v=4" data-monitor="mar-y-tierra"></script>
+    <link rel="stylesheet" href="estilo.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body id="inicio">
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol viewBox="0 0 24 24" id="arrow"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol viewBox="0 0 24 24" id="bars"><path d="M2 7h20M2 16h20" /></symbol>
+      <symbol viewBox="0 0 24 24" id="x"><path d="M4 4l16 16m0-16L4 20" /></symbol>
+      <symbol viewBox="0 0 24 24" id="pin">
+        <path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="clock">
+        <path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="calendar">
+        <path
+          d="M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM8 3v4m8-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"
+        />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="phone">
+        <path d="M4 3h4l2 5-2.4 2.5a15 15 0 0 0 6 6L16 14l5 2v4c0 4-18-2-18-16q0-1 1-1Z" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="heart">
+        <path d="M12 21 4 13C-3 6 7 0 12 7c5-7 15-1 8 6Z" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="cube">
+        <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="reset"><path d="M4 4v6h6m-6 0a8 8 0 1 1 1 7" /></symbol>
+    </svg>
+    <div class="demo">
+      <a href="../#demos"
+        ><svg class="left" aria-hidden="true"><use href="#arrow" /></svg> Volver al catálogo</a
+      ><span>Demo independiente</span>
+    </div>
+    <header>
+      <a class="logo" href="#inicio"
+        ><img width="64" height="50" src="assets/sol.svg" alt="" />Mar <i>y</i> Tierra</a
+      >
+      <nav id="menu" aria-label="Principal">
+        <a href="#inicio">Inicio</a><a href="#carta">La carta</a><a href="#mesa">Mesa 3D</a
+        ><a href="#visita">Cómo llegar</a>
+      </nav>
+      <a class="btn" href="#mesa"
+        ><svg class="" aria-hidden="true"><use href="#calendar" /></svg> Reservar mesa</a
+      ><button id="toggle" aria-label="Menú" aria-expanded="false" aria-controls="menu">
+        <svg class="" aria-hidden="true"><use href="#bars" /></svg>
+      </button>
+    </header>
+    <main>
+      <section class="hero" aria-label="Presentación">
+        <div class="intro">
+          <p class="tag">
+            <svg class="" aria-hidden="true"><use href="#pin" /></svg> San Javier de Loncomilla
+          </p>
+          <h1>Mar <em>y</em><br />Tierra</h1>
+          <p class="lead">Pescados, mariscos y carnes a la parrilla en el corazón de San Javier.</p>
+          <div class="actions">
+            <a href="#carta" class="btn red"
+              >Ver la carta <svg class="down" aria-hidden="true"><use href="#arrow" /></svg></a
+            ><a class="link" href="#mesa"
+              ><svg class="" aria-hidden="true"><use href="#cube" /></svg> Arma tu mesa en 3D</a
+            >
+          </div>
+        </div>
+        <div class="gallery" role="group" aria-label="Platos destacados">
+          <div class="dish">
+            <img
+              width="640"
+              height="640"
+              src="assets/filete.webp"
+              alt="Filete Mar y Tierra"
+              class="current"
+              aria-hidden="false"
+              fetchpriority="high"
+            /><img
+              width="640"
+              height="640"
+              src="assets/ceviche.webp"
+              alt="Ceviche de reineta"
+              class=""
+              aria-hidden="true"
+              fetchpriority="low"
+            /><img
+              width="640"
+              height="640"
+              src="assets/lomo.webp"
+              alt="Lomo vetado"
+              class=""
+              aria-hidden="true"
+              fetchpriority="low"
+            />
+            <svg class="seal" aria-hidden="true" viewBox="0 0 140 140">
+              <defs><path id="circle" d="M70 70m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0" /></defs>
+              <circle cx="70" cy="70" r="69" fill="currentColor" />
+              <circle cx="70" cy="70" r="63" fill="none" stroke="#faf4df" />
+              <text fill="#fff9ec" font-size="12.3" letter-spacing="2.3" font-weight="700">
+                <textPath href="#circle" textLength="305">COCINA CHILENA ✦ REGIÓN DEL MAULE ✦</textPath>
+              </text>
+              <g
+                transform="rotate(-18 70 70)"
+                stroke="#fff9ec"
+                fill="none"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M34 71Q62 44 96 70L109 60Q105 70 109 80L96 70Q64 97 34 71ZM55 59Q66 71 54 83M63 57L78 49 83 60M68 84L80 89 83 81M66 65q5 5 0 10m8-10q5 5 0 10m7-8q3 3 0 6"
+                />
+                <circle cx="48" cy="69" r="1.6" fill="#fff9ec" />
+              </g>
+            </svg>
+          </div>
+          <div class="switch">
+            <button class="round" id="prev" aria-label="Plato anterior">
+              <svg class="left" aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <span aria-live="polite" aria-atomic="true"
+              ><b id="title">Filete Mar y Tierra</b><small id="counter">01 / 03</small></span
+            >
+            <button class="round" id="next" aria-label="Plato siguiente">
+              <svg class="" aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="ribbon">
+        <a href="#visita"
+          ><svg class="" aria-hidden="true"><use href="#pin" /></svg> Miraflores 1271, San Javier</a
+        >
+        <span
+          ><svg class="" aria-hidden="true"><use href="#clock" /></svg> Lun a sáb 12:00 – 20:00
+          <i></i> Dom 12:00 – 18:00</span
+        >
+        <a href="tel:+56979746629"
+          ><svg class="" aria-hidden="true"><use href="#phone" /></svg> +56 9 7974 6629</a
+        >
+      </div>
+      <section id="carta" class="pad">
+        <p class="tag">Sabores del Maule</p>
+        <h2>La <em>carta</em></h2>
+        <div class="filters" role="group" aria-label="Filtrar platos">
+          <button aria-pressed="true">Todos</button><button aria-pressed="false">Del mar</button
+          ><button aria-pressed="false">De la tierra</button
+          ><button id="saved" aria-pressed="false">
+            <svg class="" aria-hidden="true"><use href="#heart" /></svg> Favoritos <span>0</span>
+          </button>
+        </div>
+        <div class="list">
+          <article data-type="Especialidad" data-id="filete">
+            <img src="assets/filete.webp" alt="" loading="lazy" width="150" height="150" />
+            <div>
+              <h3>Filete Mar y Tierra</h3>
+              <p>Filete a la parrilla con salsa blanca y camarones.</p>
+              <b>$16.900</b>
+            </div>
+            <button
+              aria-label="Marcar Filete Mar y Tierra como favorito"
+              class="round"
+              aria-pressed="false"
+            >
+              <svg class="" aria-hidden="true"><use href="#heart" /></svg>
+            </button>
+          </article>
+          <article data-type="Del mar" data-id="ceviche">
+            <img src="assets/ceviche.webp" alt="" loading="lazy" width="150" height="150" />
+            <div>
+              <h3>Ceviche de reineta</h3>
+              <p>Reineta marinada en limón, con cebolla morada y cilantro.</p>
+              <b>$10.500</b>
+            </div>
+            <button
+              aria-label="Marcar Ceviche de reineta como favorito"
+              class="round"
+              aria-pressed="false"
+            >
+              <svg class="" aria-hidden="true"><use href="#heart" /></svg>
+            </button>
+          </article>
+          <article data-type="De la tierra" data-id="lomo">
+            <img src="assets/lomo.webp" alt="" loading="lazy" width="150" height="150" />
+            <div>
+              <h3>Lomo vetado</h3>
+              <p>Corte de vacuno a la parrilla con acompañamiento a elección.</p>
+              <b>$13.900</b>
+            </div>
+            <button aria-label="Marcar Lomo vetado como favorito" class="round" aria-pressed="false">
+              <svg class="" aria-hidden="true"><use href="#heart" /></svg>
+            </button>
+          </article>
+          <article data-type="Del mar" data-id="machas">
+            <img src="assets/machas.webp" alt="" loading="lazy" width="150" height="150" />
+            <div>
+              <h3>Machas a la parmesana</h3>
+              <p>Machas en su concha, gratinadas con queso parmesano.</p>
+              <b>$14.000</b>
+            </div>
+            <button
+              aria-label="Marcar Machas a la parmesana como favorito"
+              class="round"
+              aria-pressed="false"
+            >
+              <svg class="" aria-hidden="true"><use href="#heart" /></svg>
+            </button>
+          </article>
+          <article data-type="De la tierra" data-id="pollo">
+            <img src="assets/pollo.webp" alt="" loading="lazy" width="150" height="150" />
+            <div>
+              <h3>Pechuga de pollo</h3>
+              <p>A la plancha o a la parrilla, con acompañamiento a elección.</p>
+              <b>$8.900</b>
+            </div>
+            <button
+              aria-label="Marcar Pechuga de pollo como favorito"
+              class="round"
+              aria-pressed="false"
+            >
+              <svg class="" aria-hidden="true"><use href="#heart" /></svg>
+            </button>
+          </article>
+        </div>
+        <p hidden id="empty" role="status">Marca el corazón de un plato para verlo en tu mesa.</p>
+        <div class="end">
+          <p class="note">
+            Selección ilustrativa. Los precios de
+            <a href="https://imenu.imaule.cl/menu/12/" target="_blank" rel="noopener"
+              >iMenú <svg class="out" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+            son referenciales. Confirma la carta del día con el restaurante.
+          </p>
+          <a class="btn" href="#mesa"
+            >Ver mi mesa <svg class="down" aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="mesa">
+        <div class="stage">
+          <img
+            id="poster"
+            src="assets/mesa.webp"
+            width="1100"
+            height="950"
+            alt="Mesa ilustrativa con cuatro puestos"
+            loading="lazy"
+          />
+          <canvas
+            hidden
+            tabindex="0"
+            aria-label="Mesa 3D ilustrativa. Gira con las flechas y restablece la vista con cero."
+          ></canvas>
+          <div class="controls" hidden>
+            <span>Arrastra para girar</span
+            ><button aria-label="Girar a la izquierda">
+              <svg class="left" aria-hidden="true"><use href="#arrow" /></svg></button
+            ><button aria-label="Restablecer vista">
+              <svg class="" aria-hidden="true"><use href="#reset" /></svg></button
+            ><button aria-label="Girar a la derecha">
+              <svg class="" aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="formWrap">
+          <p class="tag">Reservas</p>
+          <h2>Tu <em>mesa</em></h2>
+          <p id="explain">Elige la fecha y consulta la disponibilidad con el restaurante.</p>
+          <form>
+            <div class="number">
+              <label for="pax">Personas</label
+              ><button type="button" class="round" id="less" aria-label="Quitar persona">−</button
+              ><output id="pax">4</output
+              ><button type="button" class="round" id="more" aria-label="Sumar persona">+</button>
+            </div>
+            <div class="when">
+              <label>Fecha<input type="date" name="day" required /></label
+              ><label>Hora<select name="hour" required></select></label>
+            </div>
+            <div class="choice">
+              <span id="favorites" aria-live="polite">Sin platos seleccionados</span
+              ><a href="#carta">Editar</a>
+            </div>
+            <button class="btn red">
+              Consultar por WhatsApp <svg class="out" aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <p class="note">La reserva queda pendiente hasta que el restaurante la confirme.</p>
+          </form>
+        </div>
+      </section>
+      <section id="visita" class="pad">
+        <div>
+          <p class="tag">Cómo llegar</p>
+          <h2>Miraflores <em>1271</em></h2>
+          <p>San Javier de Loncomilla, Región del Maule</p>
+          <a
+            class="btn"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Mar+y+Tierra+Miraflores+1271+San+Javier+Chile"
+            target="_blank"
+            rel="noopener"
+            >Abrir en Google Maps <svg class="out" aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="hours">
+          <h3>Horario de atención</h3>
+          <p>Lunes a sábado <b>12:00 – 20:00</b></p>
+          <p>Domingo <b>12:00 – 18:00</b></p>
+          <a href="tel:+56979746629"
+            ><svg class="" aria-hidden="true"><use href="#phone" /></svg> +56 9 7974 6629</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span
+        >Demo independiente de <a href="https://cr1sdev.github.io/">Cristóbal Soto</a>. Imágenes y mesa
+        ilustrativas.</span
+      ><a href="#inicio">Volver arriba ↑</a>
+    </footer>
+  </body>
+</html>
