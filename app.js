@@ -1,6 +1,17 @@
-import { createRoom, rememberEntry } from './sala.js?v=15';
+import { createRoom, rememberEntry } from './sala.js?v=16';
 
 export const DEMOS = [
+  {
+    id: 'millahue',
+    title: 'Sociedad Millahue',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Comercio',
+    path: './millahue/',
+    image: './millahue/assets/pino.webp',
+    alt: 'Piezas de pino radiata apiladas al borde de un bosque',
+    summary: 'Visualiza tu lote de pino radiata en 3D, calcula los metros cúbicos y prepara una cotización.',
+    highlights: 'Madera en 3D · Cubicación · Consulta por correo',
+  },
   {
     id: 'anago-izakaya',
     title: 'Anago Izakaya',

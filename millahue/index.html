@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#11251d" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Millahue · Aserradero en San Javier | Demo independiente</title>
+    <meta
+      name="description"
+      content="Propuesta para Sociedad Millahue SpA. Calcula el volumen de madera de pino radiata y prepara una solicitud de cotización."
+    />
+    <meta property="og:image" content="https://cr1sdev.github.io/Demos-Web/millahue/assets/pino.webp" />
+    <link rel="icon" href="assets/m.svg" />
+    <link rel="preload" href="assets/pino.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="../portada/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../portada/newsreader-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="../entrada.css?v=5" />
+    <script src="../entrada.js?v=4" data-monitor="millahue"></script>
+    <link rel="stylesheet" href="estilo.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body data-craft-page data-craft-preset="boutique" id="inicio">
+    <svg class="symbols" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+      <symbol id="cube" viewBox="0 0 24 24">
+        <path d="m12 1 10 5.5v11L12 23 2 17.5v-11ZM2 6.5 12 12l10-5.5M12 12v11M7 4l10 5.5" />
+      </symbol>
+      <symbol id="bars" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-5 9-8 12-3-3-8-7-8-12a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="tree" viewBox="0 0 24 24"><path d="m12 2-6 8h3l-5 8h16l-5-8h3ZM12 18v4" /></symbol>
+      <symbol id="saw" viewBox="0 0 24 24">
+        <path d="M2 20h20M4 17a8 8 0 0 1 16 0M1 17h3M2 11l3 2M6 7l2 3m4-6v5m6-2-2 3m6 1-3 2m1 4h3" />
+        <circle cx="12" cy="16" r="2" />
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5" />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" /></symbol>
+    </svg>
+    <div class="demo"><a href="../#demos">← Volver al catálogo</a><span>Demo independiente</span></div>
+    <main>
+      <section class="hero" aria-label="Aserradero Millahue">
+        <div class="photos">
+          <img
+            class="active"
+            src="assets/pino.webp"
+            width="1881"
+            height="836"
+            alt="Tablas y vigas de pino bajo el sol"
+            fetchpriority="high"
+          />
+          <img
+            src="assets/corte.webp"
+            width="1254"
+            height="624"
+            alt="Corte longitudinal de una pieza de pino"
+            fetchpriority="low"
+          />
+          <img
+            src="assets/bosque.webp"
+            width="1254"
+            height="624"
+            alt="Bosque de pinos al amanecer"
+            fetchpriority="low"
+          />
+        </div>
+        <header>
+          <a class="brand" href="#inicio"
+            ><img src="assets/m.svg" width="54" height="44" alt="" />Millahue</a
+          >
+          <nav id="nav" aria-label="Principal">
+            <a href="#aserradero">Aserradero</a><a href="#cotizador">Cotizador 3D</a
+            ><a href="#contacto">Contacto</a>
+          </nav>
+          <div class="tools">
+            <a class="outline" href="#cotizador"
+              >Cotizar madera <svg class="out"><use href="#arrow" /></svg
+            ></a>
+            <button id="toggle" aria-label="Menú principal" aria-expanded="false" aria-controls="nav">
+              <svg><use href="#bars" /></svg>
+            </button>
+          </div>
+        </header>
+        <div class="intro">
+          <p class="label"><i></i> Aserradero · San Javier, Chile</p>
+          <h1>Pino radiata<br /><em>del Maule.</em></h1>
+          <p class="lead">
+            Madera aserrada y elaborada para venta mayorista en San Javier de Loncomilla.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#cotizador"
+              ><svg><use href="#cube" /></svg>Cotizar en 3D
+              <svg class="out"><use href="#arrow" /></svg></a
+            ><a class="textlink" href="#aserradero"
+              >El aserradero <svg class="down"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="bottom">
+          <div class="position">
+            <b id="slide">01</b><span class="rail"><i></i></span>03
+          </div>
+          <div class="controls">
+            <span id="caption" aria-live="polite">Madera aserrada</span>
+            <button class="round" id="prev" aria-label="Foto anterior">
+              <svg class="prev"><use href="#arrow" /></svg>
+            </button>
+            <button class="round" id="next" aria-label="Foto siguiente">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="specs">
+        <div>
+          <svg><use href="#pin" /></svg>
+          <div><small>Origen</small>Región del Maule</div>
+        </div>
+        <div>
+          <svg><use href="#tree" /></svg>
+          <div><small>Especie</small>Pino radiata</div>
+        </div>
+        <div>
+          <svg><use href="#saw" /></svg>
+          <div><small>Proceso</small>Aserrado y elaboración</div>
+        </div>
+        <div>
+          <svg><use href="#layers" /></svg>
+          <div><small>Venta</small>Al por mayor</div>
+        </div>
+      </div>
+      <section class="pad" id="cotizador">
+        <div class="sectionhead">
+          <div>
+            <p class="label"><i></i>Cotizador 3D</p>
+            <h2>Arma tu <em>lote.</em></h2>
+          </div>
+          <p>
+            Ingresa las medidas de cada pieza para calcular los metros cúbicos y preparar tu consulta a
+            Millahue.
+          </p>
+        </div>
+        <div class="plan">
+          <div class="viewer">
+            <div class="topline">
+              <span class="mono" id="type">Pino radiata</span
+              ><button
+                class="round"
+                id="resetView"
+                aria-label="Restablecer vista"
+                title="Restablecer vista"
+              >
+                <svg><use href="#reset" /></svg>
+              </button>
+            </div>
+            <canvas
+              tabindex="0"
+              aria-label="Lote de pino en 3D. Usa las flechas para girar, más y menos para acercar o alejar y cero para restablecer."
+            ></canvas>
+            <div class="viewerbottom">
+              <div>
+                <strong id="count"></strong>
+                <p>Arrastra para girar</p>
+              </div>
+              <div class="tools">
+                <button class="round" id="less" aria-label="Alejar">−</button
+                ><button class="round" id="more" aria-label="Acercar">+</button>
+              </div>
+            </div>
+          </div>
+          <form id="config">
+            <fieldset>
+              <legend>Medidas de referencia</legend>
+              <div class="presets">
+                <button type="button" data-size="25,100" aria-pressed="false">Tabla</button>
+                <button type="button" data-size="50,100" aria-pressed="true">Listón</button>
+                <button type="button" data-size="100,150" aria-pressed="false">Viga</button>
+              </div>
+            </fieldset>
+            <div class="fields">
+              <label
+                >Espesor <small>mm</small
+                ><input
+                  type="number"
+                  inputmode="numeric"
+                  required
+                  min="10"
+                  max="300"
+                  value="50"
+                  name="thickness"
+              /></label>
+              <label
+                >Ancho <small>mm</small
+                ><input
+                  type="number"
+                  inputmode="numeric"
+                  required
+                  min="20"
+                  max="400"
+                  value="100"
+                  name="width"
+              /></label>
+              <label
+                >Largo <small>mm</small
+                ><input
+                  type="number"
+                  inputmode="numeric"
+                  required
+                  min="300"
+                  max="6500"
+                  value="3200"
+                  name="lengthMm"
+              /></label>
+              <label
+                >Cantidad <small>piezas</small
+                ><input
+                  type="number"
+                  inputmode="numeric"
+                  required
+                  min="1"
+                  max="9999"
+                  value="60"
+                  name="qty"
+              /></label>
+            </div>
+            <div class="total">Volumen del lote <output id="volume" aria-live="polite"></output></div>
+            <button class="btn dark" type="submit">
+              Agregar a la cotización <svg><use href="#plus" /></svg>
+            </button>
+            <button class="textlink" type="button" id="cancel" hidden>Cancelar edición</button>
+            <p class="note">
+              Medidas de ejemplo. Confirma disponibilidad, pedido mínimo y precios con el aserradero.
+            </p>
+          </form>
+        </div>
+        <section id="order" hidden aria-label="Resumen de la cotización">
+          <h3>Tu cotización</h3>
+          <div id="lines"></div>
+          <div class="total" aria-live="polite" id="grand"></div>
+          <div class="actions">
+            <button class="btn dark" id="prepare">
+              Preparar correo <svg><use href="#mail" /></svg>
+            </button>
+            <button class="textlink" id="add">
+              Otro lote <svg><use href="#plus" /></svg>
+            </button>
+          </div>
+        </section>
+      </section>
+      <section id="aserradero">
+        <img
+          loading="lazy"
+          src="assets/corte.webp"
+          alt="Detalle ilustrativo del aserrado de un tablón de pino"
+          width="1254"
+          height="624"
+        />
+        <div>
+          <p class="label"><i></i>Sociedad Millahue SpA</p>
+          <h2>El <em>aserradero.</em></h2>
+          <p>
+            En Millahue Sur, San Javier, trabajamos con pino radiata. Nuestro aserradero combina el corte
+            y la elaboración de madera para venta al por mayor.
+          </p>
+          <p>
+            Si compras para una obra o para abastecer tu negocio, indícanos las dimensiones y la cantidad
+            de piezas de cada tipo.
+          </p>
+          <a class="textlink" href="#cotizador"
+            >Calcular volumen <svg class="out"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="pad" id="contacto">
+        <div>
+          <p class="label"><i></i>Contacto</p>
+          <h2>Conversemos<em>.</em></h2>
+          <p>Millahue Sur, Lote 2 s/n<br />San Javier, Región del Maule</p>
+        </div>
+        <div class="channels">
+          <a href="tel:+56995993631"
+            >+56 9 9599 3631 <svg class="out"><use href="#arrow" /></svg
+          ></a>
+          <a href="mailto:smillahuespa@gmail.com"
+            >smillahuespa@gmail.com <svg class="out"><use href="#arrow" /></svg
+          ></a>
+          <a
+            href="https://www.google.com/maps/search/?api=1&amp;query=Millahue+Sur+Lote+2+San+Javier+Maule+Chile"
+            target="_blank"
+            rel="noopener"
+            >Ver sector en el mapa <svg class="out"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span
+        >Demo independiente de <a href="https://cr1sdev.github.io/">Cristóbal Soto</a>. Fotografías y
+        modelo 3D ilustrativos.</span
+      ><a href="#inicio">Volver arriba ↑</a>
+    </footer>
+    <dialog aria-labelledby="title">
+      <div class="row">
+        <h3 id="title">Solicitud de cotización</h3>
+        <button id="close" class="round" aria-label="Cerrar">
+          <svg><use href="#x" /></svg>
+        </button>
+      </div>
+      <p>Revisa tu consulta antes de abrir el correo. La demo no envía mensajes ni genera pedidos.</p>
+      <p id="long" hidden>
+        La lista es extensa. Copia el texto y pégalo en el correo que se abrirá en blanco.
+      </p>
+      <textarea rows="9" aria-label="Consulta para Millahue" readonly></textarea>
+      <div class="actions">
+        <a id="send" class="btn dark"
+          >Abrir correo <svg><use href="#mail" /></svg></a
+        ><button class="textlink" id="copy" aria-live="polite">Copiar texto</button>
+      </div>
+    </dialog>
+  </body>
+</html>
