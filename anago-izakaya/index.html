@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fbf3df" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Anago Izakaya · San Javier | Demo independiente</title>
+    <meta
+      name="description"
+      content="Propuesta de Cristóbal Soto para Anago Izakaya en San Javier de Loncomilla. Explora una carta japonesa, descubre el izakaya en 3D y prepara tu visita."
+    />
+    <meta
+      property="og:image"
+      content="https://cr1sdev.github.io/Demos-Web/anago-izakaya/assets/ramen.webp"
+    />
+    <link rel="icon" href="assets/anago.svg" />
+    <link rel="preload" href="assets/ramen.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/permanent-marker.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="../entrada.css?v=5" />
+    <script src="../entrada.js?v=4" data-monitor="anago"></script>
+    <link rel="stylesheet" href="estilo.css" />
+    <script src="app.js" type="module"></script>
+  </head>
+  <body data-craft-page data-craft-preset="boutique" id="inicio">
+    <svg width="0" height="0" class="symbols" aria-hidden="true">
+      <symbol viewBox="0 0 24 24" id="arrow"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+      <symbol viewBox="0 0 24 24" id="cal">
+        <rect x="3" y="5" width="18" height="16" rx="2.5" />
+        <path d="M3 10h18M7 3v4m10-4v4m-9 8 3 3 5-5" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="cube">
+        <path d="m12 1 10 5.5v11L12 23 2 17.5v-11ZM2 6.5 12 12l10-5.5M12 12v11" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="pin">
+        <path d="M20 10c0 5-5 9-8 12-3-3-8-7-8-12a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="time">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M12 6v6l4 2" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="tel">
+        <path d="M3 4q0-2 2-2h3l2 6-2 3q2 4 6 6l3-2 5 2v3q0 2-2 2C10 22 3 13 3 4Z" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="heart">
+        <path d="M12 21C9 18 2 13.5 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5.5-7 10-10 13Z" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="bars"><path d="M3 6h18M3 12h18M3 18h18" /></symbol>
+      <symbol viewBox="0 0 24 24" id="x"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol viewBox="0 0 24 24" id="reset"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></symbol>
+    </svg>
+    <div class="demo"><a href="../#demos">← Volver al catálogo</a><span>Demo independiente</span></div>
+    <header>
+      <a href="#inicio" class="brand"
+        ><img src="assets/anago.svg" width="50" height="50" alt="" /><span
+          >Anago<small>Izakaya</small></span
+        ></a
+      >
+      <nav aria-label="Principal" id="menu">
+        <a href="#carta">La carta</a><a href="#izakaya">Izakaya 3D</a><a href="#visita">Visítanos</a>
+      </nav>
+      <div class="right">
+        <button class="faves round" aria-label="Ver mis favoritos">
+          <svg><use href="#heart" /></svg><span hidden>0</span>
+        </button>
+        <button class="btn reserve">
+          <svg><use href="#cal" /></svg>Reservar mesa
+        </button>
+        <button id="toggle" aria-expanded="false" aria-label="Menú" aria-controls="menu">
+          <svg><use href="#bars" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <img
+          class="art"
+          src="assets/ramen.webp"
+          alt="Ramen con huevo, cebollín y cerdo frente a un sol rojo de tinta"
+          width="1825"
+          height="862"
+          fetchpriority="high"
+        />
+        <div class="intro">
+          <p class="tag">Cocina japonesa <i></i> San Javier</p>
+          <h1><span>Anago</span> <b>Izakaya</b></h1>
+          <p class="lead">
+            Un tazón de ramen, gyozas al centro y una mesa para compartir en San Javier de Loncomilla.
+          </p>
+          <div class="actions">
+            <a class="btn black" href="#carta"
+              >Ver la carta <svg class="down"><use href="#arrow" /></svg></a
+            ><a class="link" href="#izakaya"
+              ><svg><use href="#cube" /></svg>Explorar en 3D</a
+            >
+          </div>
+        </div>
+      </section>
+      <div class="strip">
+        <a href="#visita"
+          ><svg><use href="#pin" /></svg>Miraflores 1370, San Javier</a
+        >
+        <a href="#horario"
+          ><svg><use href="#time" /></svg>Martes a sábado</a
+        >
+        <a href="tel:+56942200096"
+          ><svg><use href="#tel" /></svg>+56 9 4220 0096</a
+        >
+      </div>
+      <section class="pad carta" id="carta">
+        <div class="sectionhead">
+          <div>
+            <p class="tag">Para compartir</p>
+            <h2>La carta<span>.</span></h2>
+          </div>
+          <div class="tabs" role="group" aria-label="Filtrar platos">
+            <button aria-pressed="true" data-kind="todo">Todo</button>
+            <button aria-pressed="false" data-kind="fideos">Fideos</button>
+            <button aria-pressed="false" data-kind="entradas">Entradas</button>
+          </div>
+        </div>
+        <div class="dishes">
+          <article id="tonkotsu" data-group="fideos">
+            <img
+              src="assets/tonkotsu.webp"
+              width="619"
+              height="619"
+              alt="Tazón de ramen con cerdo y huevo"
+              loading="lazy"
+            />
+            <h3>Ramen tonkotsu</h3>
+            <p>Fideos en caldo de cerdo, con huevo, chashu y cebollín.</p>
+          </article>
+          <article id="gyozas" data-group="entradas">
+            <img
+              src="assets/gyozas.webp"
+              width="619"
+              height="619"
+              alt="Gyozas sobre un plato de cerámica con salsa"
+              loading="lazy"
+            />
+            <h3>Gyozas al vapor</h3>
+            <p>Empanaditas japonesas al vapor con salsa de soya para mojar.</p>
+          </article>
+          <article id="udon" data-group="fideos">
+            <img
+              src="assets/udon.webp"
+              width="619"
+              height="619"
+              alt="Fideos udon con verduras"
+              loading="lazy"
+            />
+            <h3>Yaki udon</h3>
+            <p>Fideos gruesos salteados con verduras y un toque de sésamo.</p>
+          </article>
+          <article id="takoyaki" data-group="entradas">
+            <img
+              src="assets/takoyaki.webp"
+              width="619"
+              height="619"
+              alt="Bocados de takoyaki con salsa y virutas de bonito"
+              loading="lazy"
+            />
+            <h3>Takoyaki</h3>
+            <p>Bocaditos de pulpo con salsa, mayonesa japonesa y escamas de bonito.</p>
+          </article>
+        </div>
+        <div class="caption">
+          <p>Carta de muestra. Confirma con el local los ingredientes, precios y disponibilidad.</p>
+          <button class="link faves">
+            <svg><use href="#heart" /></svg>Mis favoritos
+          </button>
+        </div>
+      </section>
+      <section class="scene" id="izakaya">
+        <div class="studio">
+          <img
+            id="poster"
+            src="assets/maqueta.webp"
+            width="1200"
+            height="950"
+            alt="Maqueta ilustrativa de un izakaya japonés con faroles de papel rojo"
+            loading="lazy"
+          />
+          <canvas
+            tabindex="0"
+            hidden
+            aria-label="Maqueta del izakaya. Gira con las flechas, acerca y aleja con más y menos. Pulsa cero para restablecer."
+          ></canvas>
+          <div class="controls" hidden>
+            <button aria-label="Alejar">−</button
+            ><button aria-label="Restablecer vista">
+              <svg><use href="#reset" /></svg></button
+            ><button aria-label="Acercar">+</button>
+          </div>
+          <div class="light" hidden>
+            <button aria-pressed="false">Día</button><button aria-pressed="true">Noche</button>
+          </div>
+          <span id="hint">Maqueta ilustrativa</span>
+        </div>
+        <div class="story">
+          <p class="tag">Izakaya 3D</p>
+          <h2>A la luz de los <em>faroles</em></h2>
+          <p>
+            En Japón, un izakaya es un lugar para reunirse al final del día y pedir varios platos al
+            centro de la mesa.
+          </p>
+          <p id="explain">
+            Esta maqueta se inspira en las pequeñas tabernas japonesas. Es una interpretación artística
+            del concepto de Anago.
+          </p>
+          <button class="btn reserve">
+            <svg><use href="#cal" /></svg>Reservar mesa
+          </button>
+        </div>
+      </section>
+      <section class="pad visit" id="visita">
+        <div>
+          <p class="tag">San Javier de Loncomilla</p>
+          <h2>Visítanos<span>.</span></h2>
+          <p>Miraflores 1370, San Javier<br />Región del Maule, Chile</p>
+          <div class="actions">
+            <a
+              class="btn black"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Anago+Izakaya+Miraflores+1370+San+Javier+Chile"
+              target="_blank"
+              rel="noopener"
+              >Cómo llegar <svg class="out"><use href="#arrow" /></svg
+            ></a>
+            <a class="link" href="https://www.instagram.com/anagoizakaya/" target="_blank" rel="noopener"
+              >Instagram <svg class="out"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <div id="horario">
+          <h3>Horarios de referencia</h3>
+          <p>Almuerzo y cena de martes a sábado. Consulta los turnos del día antes de ir.</p>
+          <a class="link" href="tel:+56942200096"
+            ><svg><use href="#tel" /></svg>+56 9 4220 0096</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span
+        >Demo independiente de <a href="https://cr1sdev.github.io/">Cristóbal Soto</a>. Imágenes y
+        maqueta ilustrativas.</span
+      ><a href="#inicio">Volver arriba ↑</a>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button id="close" class="round" aria-label="Cerrar">
+        <svg><use href="#x" /></svg>
+      </button>
+      <h2 id="title">Mis favoritos</h2>
+      <div id="saved">
+        <div id="list"></div>
+        <button class="btn reserve">
+          Consultar una mesa <svg><use href="#arrow" /></svg>
+        </button>
+        <a class="link" href="#carta">Volver a la carta</a>
+      </div>
+      <form id="book" hidden>
+        <p>Solicita una mesa en San Javier. El restaurante confirma el horario y la disponibilidad.</p>
+        <div class="pair">
+          <label>Fecha<input type="date" name="date" required /></label>
+          <label
+            >Personas<input
+              type="number"
+              name="guests"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              required
+              value="2"
+          /></label>
+        </div>
+        <label
+          >Turno<select name="shift">
+            <option>Almuerzo</option>
+            <option>Cena</option>
+          </select></label
+        >
+        <label id="include"
+          ><input type="checkbox" name="favorites" checked /><span
+            >Consultar mis platos favoritos</span
+          ></label
+        >
+        <button class="btn">
+          Preparar consulta <svg><use href="#arrow" /></svg>
+        </button>
+      </form>
+      <div id="preview" hidden>
+        <textarea readonly rows="5" aria-label="Mensaje para el restaurante"></textarea>
+        <p>
+          Esta demo no confirma reservas. WhatsApp se abrirá con el teléfono publicado del local. Tú
+          decides si envías la consulta.
+        </p>
+        <a class="btn" id="send" target="_blank" rel="noopener"
+          >Abrir WhatsApp <svg class="out"><use href="#arrow" /></svg
+        ></a>
+        <div class="buttons">
+          <button id="edit">Editar</button><button id="copy" aria-live="polite">Copiar mensaje</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

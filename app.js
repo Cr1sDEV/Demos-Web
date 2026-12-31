@@ -1,6 +1,17 @@
-import { createRoom, rememberEntry } from './sala.js?v=14';
+import { createRoom, rememberEntry } from './sala.js?v=15';
 
 export const DEMOS = [
+  {
+    id: 'anago-izakaya',
+    title: 'Anago Izakaya',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Gastronomía',
+    path: './anago-izakaya/',
+    image: './anago-izakaya/assets/ramen.webp',
+    alt: 'Ramen con huevo y cerdo frente a un sol rojo de tinta',
+    summary: 'Explora una taberna japonesa en 3D, guarda tus platos favoritos y consulta por una mesa en San Javier.',
+    highlights: 'Carta japonesa · Izakaya 3D · Consultas de reserva',
+  },
   {
     id: 'aridos-maule',
     title: 'Áridos Maule',

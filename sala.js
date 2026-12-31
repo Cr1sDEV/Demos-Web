@@ -2,6 +2,7 @@ import { screens } from './pantallas.js?v=6';
 
 // Corte de línea, tamaño óptico y luz ambiente de cada portada.
 const art = {
+  'anago-izakaya': ['Anago', 'Izakaya', 10, '#ab3723'],
   'aridos-maule': ['Áridos', 'Maule', 10, '#b67919'],
   'vina-lacre-rojo': ['Viña', 'Lacre Rojo', 9.5, '#8b3924'],
   'panaderia-venecia': ['Panadería', 'Venecia', 9.5, '#b3541f'],
@@ -57,7 +58,7 @@ export function createRoom(demos) {
     btn.setAttribute('aria-label', 'Mostrar ' + demo.title);
     const img = new Image();
     img.alt = '';
-    img.dataset.focus = { 'aridos-maule': 0.33, 'vina-lacre-rojo': 0.253, 'veterinaria-tolwaka': 0.33, 'panaderia-venecia': -0.09 }[demo.id] || 0;
+    img.dataset.focus = { 'anago-izakaya': 0.23, 'aridos-maule': 0.33, 'vina-lacre-rojo': 0.253, 'veterinaria-tolwaka': 0.33, 'panaderia-venecia': -0.09 }[demo.id] || 0;
     img.draggable = false;
     img.fetchPriority = i === initial ? 'high' : 'low';
     img.src = demo.id === 'almendra-san-javier' ? './almendra-san-javier/assets/hero-room.webp' : demo.image;
