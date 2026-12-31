@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>El Guatón Lizana · San Javier de Loncomilla | Demo independiente</title>
+    <meta name="theme-color" content="#fff9e9" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="Propuesta para El Guatón Lizana. Conoce cuatro platos de la cocina criolla de San Javier, arma tu mesa en 3D y consulta por el almuerzo."
+    />
+    <meta
+      property="og:image"
+      content="https://cr1sdev.github.io/Demos-Web/el-guaton-lizana/assets/portada.webp"
+    />
+    <link rel="icon" href="assets/olla.svg" />
+    <link rel="preload" href="assets/portada.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/calistoga.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../portada/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="../entrada.css?v=5" />
+    <script src="../entrada.js?v=4" data-monitor="lizana"></script>
+    <link rel="stylesheet" href="estilo.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body id="inicio" data-craft-page data-craft-preset="boutique">
+    <svg class="symbols" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-5 9-8 12-3-3-8-7-8-12a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M12 6v6l4 2" />
+      </symbol>
+      <symbol id="phone" viewBox="0 0 24 24">
+        <path d="M3 4q0-2 2-2h3l2 6-2 3q2 4 6 6l3-2 5 2v3q0 2-2 2C10 22 3 13 3 4Z" />
+      </symbol>
+      <symbol id="chat" viewBox="0 0 24 24">
+        <path d="M5 18a9.7 9.7 0 1 1 4 3l-6 1 2-4Z" />
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M8.7 6.6c.6-.2 1-.1 1.2.7l.9 2c.2.5-.5 1.1-1 1.7.8 1.6 2 2.6 3.6 3.3.8-.8 1-1.7 1.8-1.3l2 1c.6.3.6.5.5 1.1-.3 1.6-1.9 2.4-3.5 1.9-3.7-1-7.6-5-7.3-8.1.1-.9.9-2 1.8-2.3"
+        />
+      </symbol>
+      <symbol id="cube" viewBox="0 0 24 24">
+        <path d="m12 1 10 5.5v11L12 23 2 17.5v-11ZM2 6.5 12 12l10-5.5M12 12v11M7 4l10 5.5" />
+      </symbol>
+      <symbol id="bars" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></symbol>
+      <symbol id="tray" viewBox="0 0 24 24">
+        <path d="M1 18h22M3 15a9 9 0 0 1 18 0ZM12 6V3M10 3h4M7 21h10" />
+      </symbol>
+    </svg>
+    <div class="demo"><a href="../#demos">← Volver al catálogo</a><span>Demo independiente</span></div>
+    <header>
+      <a href="#inicio" class="brand"
+        ><img src="assets/olla.svg" width="55" height="50" alt="" /><span>El Guatón<br />Lizana</span></a
+      >
+      <nav aria-label="Principal" id="nav">
+        <a href="#carta">La carta</a><a href="#mesa">Mesa 3D</a><a href="#historia">Nuestra historia</a
+        ><a href="#visita">Visítanos</a>
+      </nav>
+      <div class="group">
+        <a class="btn" href="#mesa"
+          ><svg><use href="#tray" /></svg>Mi mesa <b id="badge">0</b></a
+        >
+        <button id="toggle" aria-controls="nav" aria-label="Menú" aria-expanded="false">
+          <svg><use href="#bars" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <img
+          src="assets/portada.webp"
+          alt="Cazuela de vacuno con zapallo, choclo y papa en un plato de loza azul"
+          width="1860"
+          height="846"
+          fetchpriority="high"
+        />
+        <div class="intro">
+          <p class="tag">
+            <span aria-hidden="true">★</span> Cocina chilena desde 1982 <span aria-hidden="true">★</span>
+          </p>
+          <h1>El Guatón<br /><em>Lizana</em></h1>
+          <p class="lead">
+            Almuerzos caseros y platos de la cocina criolla en San Javier de Loncomilla.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#carta"
+              >Ver la carta <svg class="down"><use href="#arrow" /></svg
+            ></a>
+            <a class="link" href="#mesa"
+              ><svg><use href="#cube" /></svg>Arma tu mesa 3D</a
+            >
+          </div>
+        </div>
+      </section>
+      <div class="check"></div>
+      <div class="strip">
+        <a href="#visita"
+          ><svg><use href="#pin" /></svg><span>Ruta L-16 207, San Javier</span></a
+        >
+        <a href="#visita"
+          ><svg><use href="#clock" /></svg><span>Lun a vie · 11:30 a 15:30</span></a
+        >
+        <a href="tel:+56968203180"
+          ><svg><use href="#phone" /></svg>+56 9 6820 3180</a
+        >
+      </div>
+      <section class="pad" id="carta">
+        <div class="head">
+          <div>
+            <p class="tag">Los clásicos de la casa</p>
+            <h2>La carta</h2>
+          </div>
+          <a class="link" href="#mesa"
+            >Ver mi mesa <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="menu">
+          <article id="plateada">
+            <img
+              src="assets/plateada.webp"
+              width="627"
+              height="627"
+              alt="Plateada con puré y zanahoria"
+              loading="lazy"
+            />
+            <h3>Plateada</h3>
+            <p>Carne de vacuno a fuego lento, con su jugo y puré de papas.</p>
+          </article>
+          <article id="chorrillana">
+            <img
+              src="assets/chorrillana.webp"
+              width="627"
+              height="627"
+              alt="Papas fritas con carne, cebolla y huevos"
+              loading="lazy"
+            />
+            <h3>Chorrillana</h3>
+            <p>Papas fritas, tiras de carne, cebolla salteada y huevos fritos.</p>
+          </article>
+          <article id="cazuela">
+            <img
+              src="assets/cazuela.webp"
+              width="627"
+              height="627"
+              alt="Cazuela de vacuno con verduras"
+              loading="lazy"
+            />
+            <h3>Cazuela</h3>
+            <p>Caldo de vacuno con papa, zapallo, choclo y un toque de cilantro.</p>
+          </article>
+          <article id="porotos">
+            <img
+              src="assets/porotos.webp"
+              width="627"
+              height="627"
+              alt="Porotos con riendas y longaniza"
+              loading="lazy"
+            />
+            <h3>Porotos</h3>
+            <p>Porotos con riendas, zapallo y rodajas de longaniza dorada.</p>
+          </article>
+        </div>
+        <p class="note">
+          Carta ilustrativa. Consulta al local por el menú del día, los ingredientes y los precios.
+        </p>
+      </section>
+      <section id="mesa" class="pad">
+        <div class="stage">
+          <img
+            id="poster"
+            src="assets/mesa.webp"
+            width="1100"
+            height="1000"
+            alt="Ejemplo de mesa con los cuatro platos de la casa"
+            loading="lazy"
+          />
+          <canvas
+            hidden
+            tabindex="0"
+            aria-label="Mesa en tres dimensiones. Usa las flechas para girar, más y menos para acercar y alejar, y cero para restablecer."
+          ></canvas>
+          <span id="example">Mesa de ejemplo</span>
+          <div class="controls" hidden>
+            <button aria-label="Alejar">−</button
+            ><button aria-label="Restablecer vista">
+              <svg><use href="#reset" /></svg></button
+            ><button aria-label="Acercar">+</button>
+          </div>
+          <span id="hint" hidden>Arrastra para girar</span>
+        </div>
+        <div class="config">
+          <p class="tag">El almuerzo en 3D</p>
+          <h2>Arma tu mesa</h2>
+          <p>Elige hasta seis platos y prepara una consulta para saber qué hay hoy.</p>
+          <div id="choices"></div>
+          <div class="row">
+            <strong id="total" aria-live="polite">Sin platos</strong
+            ><button id="clear">Vaciar mesa</button>
+          </div>
+          <button class="btn" id="ask">
+            <svg><use href="#chat" /></svg>Consultar por WhatsApp
+          </button>
+          <p id="notice">La consulta no confirma pedidos ni reservas.</p>
+        </div>
+      </section>
+      <div class="check"></div>
+      <section class="pad story">
+        <div id="historia">
+          <p class="tag">San Javier de Loncomilla</p>
+          <h2>Desde 1982</h2>
+          <p>
+            En El Guatón Lizana, la hora de almuerzo se llena del aroma de la cazuela y de los porotos
+            recién hechos.
+          </p>
+          <p>
+            La comunidad de San Javier reconoció al restaurante en la categoría «Cocina Patrimonial» por
+            mantener vivas las recetas de la zona.
+          </p>
+          <a
+            href="https://sanjaviercreativo.cl/restaurant-2/"
+            class="link"
+            target="_blank"
+            rel="noopener"
+            >Ver en San Javier Creativo <svg class="up"><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div id="visita">
+          <img src="assets/olla.svg" alt="" width="60" height="55" />
+          <h2>Visítanos</h2>
+          <p>Ruta L-16 207, San Javier, Maule</p>
+          <p>Lunes a viernes de 11:30 a 15:30</p>
+          <a class="link" href="tel:+56968203180"
+            ><svg><use href="#phone" /></svg>+56 9 6820 3180</a
+          >
+          <div class="actions">
+            <a
+              class="btn"
+              href="https://www.google.com/maps/search/?api=1&amp;query=El+Guaton+Lizana+L-16+207+San+Javier+Chile"
+              target="_blank"
+              rel="noopener"
+              >Cómo llegar <svg class="up"><use href="#arrow" /></svg
+            ></a>
+            <a class="link" href="https://wa.me/56968203180" target="_blank" rel="noopener"
+              ><svg><use href="#chat" /></svg>WhatsApp</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span
+        >Demo independiente de <a href="https://cr1sdev.github.io/">Cristóbal Soto</a>. Imágenes y mesa
+        3D ilustrativas.</span
+      ><a href="#inicio">Volver arriba ↑</a>
+    </footer>
+    <dialog aria-labelledby="title">
+      <div class="row">
+        <h3 id="title">Tu consulta</h3>
+        <button id="close" aria-label="Cerrar">
+          <svg><use href="#x" /></svg>
+        </button>
+      </div>
+      <textarea rows="7" readonly aria-label="Mensaje para el restaurante"></textarea>
+      <p>Revisa el mensaje. Tú decides si lo envías al restaurante desde WhatsApp.</p>
+      <a id="send" target="_blank" rel="noopener" class="btn"
+        ><svg><use href="#chat" /></svg>Abrir WhatsApp</a
+      >
+      <div class="row">
+        <button id="edit">Editar mesa</button
+        ><button id="copy" aria-live="polite">Copiar mensaje</button>
+      </div>
+    </dialog>
+  </body>
+</html>

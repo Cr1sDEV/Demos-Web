@@ -1,6 +1,17 @@
-import { createRoom, rememberEntry } from './sala.js?v=17';
+import { createRoom, rememberEntry } from './sala.js?v=18';
 
 export const DEMOS = [
+  {
+    id: 'el-guaton-lizana',
+    title: 'El Guatón Lizana',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Gastronomía',
+    path: './el-guaton-lizana/',
+    image: './el-guaton-lizana/assets/portada.webp',
+    alt: 'Cazuela chilena de vacuno en un plato de loza con flores azules',
+    summary: 'Arma una mesa en 3D con platos de la cocina criolla y consulta el menú del día por WhatsApp.',
+    highlights: 'Carta chilena · Mesa 3D · Consultas por WhatsApp',
+  },
   {
     id: 'house-fitness',
     title: 'House Fitness',

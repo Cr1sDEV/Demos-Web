@@ -2,6 +2,7 @@ import { screens } from './pantallas.js?v=6';
 
 // Corte de línea, tamaño óptico y luz ambiente de cada portada.
 const art = {
+  'el-guaton-lizana': ['El Guatón', 'Lizana', 9, '#c77838'],
   'house-fitness': ['House', 'Fitness', 10, '#e34c1b'],
   millahue: ['Sociedad', 'Millahue', 9.5, '#97ad60'],
   'anago-izakaya': ['Anago', 'Izakaya', 10, '#ab3723'],
@@ -60,7 +61,7 @@ export function createRoom(demos) {
     btn.setAttribute('aria-label', 'Mostrar ' + demo.title);
     const img = new Image();
     img.alt = '';
-    img.dataset.focus = { 'house-fitness': 0.26, millahue: 0.21, 'anago-izakaya': 0.23, 'aridos-maule': 0.33, 'vina-lacre-rojo': 0.253, 'veterinaria-tolwaka': 0.33, 'panaderia-venecia': -0.09 }[demo.id] || 0;
+    img.dataset.focus = { 'el-guaton-lizana': 0.24, 'house-fitness': 0.26, millahue: 0.21, 'anago-izakaya': 0.23, 'aridos-maule': 0.33, 'vina-lacre-rojo': 0.253, 'veterinaria-tolwaka': 0.33, 'panaderia-venecia': -0.09 }[demo.id] || 0;
     img.draggable = false;
     img.fetchPriority = i === initial ? 'high' : 'low';
     img.src = demo.id === 'almendra-san-javier' ? './almendra-san-javier/assets/hero-room.webp' : demo.image;
