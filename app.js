@@ -1,6 +1,17 @@
-import { createRoom, rememberEntry } from './sala.js?v=16';
+import { createRoom, rememberEntry } from './sala.js?v=17';
 
 export const DEMOS = [
+  {
+    id: 'house-fitness',
+    title: 'House Fitness',
+    city: 'San Javier de Loncomilla, Maule',
+    category: 'Servicios',
+    path: './house-fitness/',
+    image: './house-fitness/assets/cuerdas.webp',
+    alt: 'Atleta en un gimnasio con cuerdas de batalla de color naranja',
+    summary: 'Explora entrenamientos, calcula el peso de una barra en 3D y guarda una visita en tu calendario.',
+    highlights: 'Barra interactiva · Actividades · Planificador de visitas',
+  },
   {
     id: 'millahue',
     title: 'Sociedad Millahue',

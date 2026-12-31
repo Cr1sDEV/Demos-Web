@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>House Fitness · Gimnasio en San Javier | Demo independiente</title>
+    <meta name="theme-color" content="#101010" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="Demo de House Fitness en San Javier de Loncomilla. Explora actividades, prueba una barra en 3D y planifica tu visita al gimnasio."
+    />
+    <meta
+      property="og:image"
+      content="https://cr1sdev.github.io/Demos-Web/house-fitness/assets/cuerdas.webp"
+    />
+    <link rel="icon" href="assets/hf.svg" />
+    <link rel="preload" href="assets/cuerdas.webp" as="image" fetchpriority="high" />
+    <link
+      rel="preload"
+      href="../aridos-maule/assets/anton.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="../portada/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="../entrada.css?v=5" />
+    <script src="../entrada.js?v=4" data-monitor="house-fitness"></script>
+    <link rel="stylesheet" href="estilo.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body id="inicio" data-craft-page data-craft-preset="estudio">
+    <svg aria-hidden="true" class="symbols">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-5 9-8 12-3-3-8-7-8-12a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.6" />
+        <path d="M12 6v6l4 2" />
+      </symbol>
+      <symbol id="date" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M3 10h18M7 3v4m10-4v4m-9 8 3 3 5-5" />
+      </symbol>
+      <symbol id="cube" viewBox="0 0 24 24">
+        <path d="m12 1 10 5.5v11L12 23 2 17.5v-11ZM2 6.5 12 12l10-5.5M12 12v11M7 4l10 5.5" />
+      </symbol>
+      <symbol id="bars" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" /></symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></symbol>
+      <symbol id="weight" viewBox="0 0 24 24">
+        <path d="M2 9v6m3-9v12m3-14v16m8-16v16m3-14v12m3-9v6M8 12h8" />
+      </symbol>
+      <symbol id="orbit" viewBox="0 0 24 24">
+        <path d="M14 18c4.6-.6 8-2.9 8-6 0-3.4-4.5-6-10-6S2 8.6 2 12c0 2.7 2.5 4.5 6 5.6m-2-4 3 4-4 3" />
+      </symbol>
+    </svg>
+    <div class="demo"><a href="../#demos">← Volver al catálogo</a><span>Demo independiente</span></div>
+    <header>
+      <a class="brand" href="#inicio" aria-label="House Fitness, inicio"
+        ><img width="72" height="46" src="assets/hf.svg" alt="" /><span>House Fitness</span></a
+      >
+      <nav id="nav" aria-label="Principal">
+        <a href="#actividades">Entrenamientos</a><a href="#barra">Barra 3D</a
+        ><a href="#horarios">Horarios y ubicación</a>
+      </nav>
+      <div class="tools">
+        <button class="btn visit">
+          Planifica tu visita <svg class="up"><use href="#arrow" /></svg>
+        </button>
+        <button id="toggle" aria-expanded="false" aria-label="Menú" aria-controls="nav">
+          <svg><use href="#bars" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <img
+          src="assets/cuerdas.webp"
+          alt="Atleta entrenando con cuerdas de batalla naranjas"
+          width="1837"
+          height="856"
+          fetchpriority="high"
+        />
+        <div class="intro">
+          <div class="tag"><i></i> San Javier de Loncomilla</div>
+          <h1 id="title">Entrena<br /><em>a tu ritmo.</em></h1>
+          <p>Fuerza, entrenamiento funcional y baile. Elige cómo moverte en House Fitness.</p>
+          <div class="actions">
+            <a class="btn" href="#actividades"
+              >Ver entrenamientos <svg class="down"><use href="#arrow" /></svg></a
+            ><a class="link" href="#barra"
+              ><svg><use href="#cube" /></svg>Probar barra 3D</a
+            >
+          </div>
+        </div>
+      </section>
+      <div class="strip" id="horarios">
+        <a href="#ubicacion"
+          ><svg><use href="#pin" /></svg><span><small>San Javier</small>Chorrillos 1331</span></a
+        >
+        <div>
+          <svg><use href="#clock" /></svg><span><small>Lunes a viernes</small>07:00 – 23:00</span>
+        </div>
+        <div>
+          <svg><use href="#date" /></svg><span><small>Sábados</small>09:00 – 16:00</span>
+        </div>
+        <a class="link" href="#ubicacion"
+          >Cómo llegar <svg class="up"><use href="#arrow" /></svg
+        ></a>
+      </div>
+      <section id="actividades" class="pad">
+        <p class="tag"><i></i> Entrenamientos</p>
+        <h2>Elige tu <em>estilo.</em></h2>
+        <div class="options">
+          <article>
+            <img
+              src="assets/fuerza.webp"
+              width="635"
+              height="809"
+              alt="Entrenamiento con mancuernas"
+              loading="lazy"
+            />
+            <div>
+              <h3>Fuerza</h3>
+              <p>Sesiones con pesas y barras, a tu propio ritmo.</p>
+              <button
+                class="visit"
+                data-choice="Fuerza"
+                aria-label="Planificar visita para consultar por fuerza"
+              >
+                <svg class="up"><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </article>
+          <article>
+            <img
+              src="assets/funcional.webp"
+              width="635"
+              height="809"
+              alt="Sentadilla con pesa rusa"
+              loading="lazy"
+            />
+            <div>
+              <h3>Funcional</h3>
+              <p>Circuitos que combinan fuerza, movilidad y resistencia.</p>
+              <button
+                class="visit"
+                data-choice="Funcional"
+                aria-label="Planificar visita para consultar por funcional"
+              >
+                <svg class="up"><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </article>
+          <article>
+            <img
+              src="assets/baile.webp"
+              width="635"
+              height="809"
+              alt="Clase de baile en grupo"
+              loading="lazy"
+            />
+            <div>
+              <h3>Baile</h3>
+              <p>Coreografías en grupo al ritmo de la música.</p>
+              <button
+                class="visit"
+                data-choice="Baile"
+                aria-label="Planificar visita para consultar por baile"
+              >
+                <svg class="up"><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+        <p class="note">
+          Actividades de referencia. Consulta en recepción por clases, planes y cupos disponibles.
+        </p>
+      </section>
+      <section class="pad" id="barra">
+        <p class="tag"><i></i> Calculadora de carga</p>
+        <h2>Arma tu <em>barra.</em></h2>
+        <div class="barlayout">
+          <div class="stage">
+            <div class="stagehead">
+              <span id="mode"
+                ><svg><use href="#cube" /></svg>Barra</span
+              ><button class="icon" id="cam" aria-label="Restablecer vista" hidden>
+                <svg><use href="#reset" /></svg>
+              </button>
+            </div>
+            <canvas
+              hidden
+              tabindex="0"
+              aria-label="Barra en tres dimensiones. Usa las flechas para girar y cero para restablecer."
+            ></canvas>
+            <svg
+              id="flat"
+              role="img"
+              aria-label="Distribución de los discos en la barra"
+              viewBox="0 0 600 170"
+            >
+              <rect x="12" y="80" width="576" height="10" rx="3" fill="#cacaca" />
+              <g id="plates"></g>
+            </svg>
+            <div class="stagefoot">
+              <span id="hint" hidden
+                ><svg><use href="#orbit" /></svg>Arrastra para girar</span
+              ><span id="side">Por lado</span>
+            </div>
+          </div>
+          <div class="config">
+            <div class="row">
+              <span>Peso total</span><output id="weightTotal" aria-live="polite">70 kg</output>
+            </div>
+            <div class="row">
+              <span>Barra base</span>
+              <div class="base" role="group" aria-label="Peso de la barra">
+                <button aria-pressed="false">15 kg</button><button aria-pressed="true">20 kg</button>
+              </div>
+            </div>
+            <div class="discs">
+              <p>Agrega un disco por lado</p>
+              <div id="sizes"></div>
+            </div>
+            <div class="row remove">
+              <button id="undo">Quitar último par</button
+              ><button id="empty">
+                <svg><use href="#reset" /></svg>Vaciar barra
+              </button>
+            </div>
+            <p class="note" id="summary" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+      <section id="ubicacion" class="pad">
+        <div>
+          <p class="tag"><i></i> San Javier, Maule</p>
+          <h2>Ven a <em>House.</em></h2>
+          <p class="address">Chorrillos 1331, San Javier de Loncomilla</p>
+          <div class="actions">
+            <button class="btn visit">
+              Planifica tu visita <svg class="up"><use href="#arrow" /></svg></button
+            ><a
+              class="link map"
+              target="_blank"
+              rel="noopener"
+              href="https://www.google.com/maps/search/?api=1&amp;query=House+Fitness+Chorrillos+1331+San+Javier+Chile"
+              >Google Maps <svg class="up"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="hours">
+          <div class="row"><span>Lunes a viernes</span><b>07:00 – 23:00</b></div>
+          <div class="row"><span>Sábado</span><b>09:00 – 16:00</b></div>
+          <div class="row"><span>Domingo</span><b>Cerrado</b></div>
+          <p class="note">Horarios de referencia. Confirma los días festivos con el gimnasio.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span
+        >Demo independiente de <a href="https://cr1sdev.github.io/">Cristóbal Soto</a>. Imágenes
+        ilustrativas.</span
+      ><a href="#inicio">Volver arriba ↑</a>
+    </footer>
+    <dialog aria-labelledby="visitTitle">
+      <button class="icon" id="close" aria-label="Cerrar">
+        <svg><use href="#x" /></svg>
+      </button>
+      <p class="tag"><i></i> House Fitness</p>
+      <h3 id="visitTitle">Planifica tu visita</h3>
+      <p>Guarda un recordatorio para pasar por recepción y consultar planes. No reserva una clase.</p>
+      <form>
+        <label
+          >Quiero consultar por<select name="activity">
+            <option>Planes y precios</option>
+            <option>Fuerza</option>
+            <option>Funcional</option>
+            <option>Baile</option>
+          </select></label
+        >
+        <div class="dates">
+          <label>Fecha<input type="date" name="date" required /></label
+          ><label>Hora en Chile<select name="slot" required></select></label>
+        </div>
+        <p id="times" class="note" aria-live="polite"></p>
+        <button class="btn" type="submit">
+          <svg><use href="#date" /></svg>Guardar en mi calendario
+        </button>
+      </form>
+      <div id="done" hidden>
+        <p id="detail"></p>
+        <p>Abre el archivo .ics descargado para añadir la visita a tu calendario.</p>
+        <a target="_blank" rel="noopener" class="btn map"
+          >Ver cómo llegar <svg class="up"><use href="#arrow" /></svg></a
+        ><button class="link" id="edit">Cambiar fecha u hora</button>
+      </div>
+    </dialog>
+  </body>
+</html>
