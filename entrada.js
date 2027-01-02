@@ -81,6 +81,27 @@
   }
   document.addEventListener('DOMContentLoaded', addReturn, { once: true });
 
+  // Almendra, Espacio Alma y Venecia fijan la cabecera a la ventana. Se baja
+  // mientras el aviso está a la vista para que no lo tape.
+  function clearNotice() {
+    const notice = document.querySelector('#aviso-demo.sobre-cabecera');
+    if (!notice) return;
+    let last;
+    const place = () => {
+      const visible = Math.min(
+        notice.offsetHeight,
+        Math.max(0, notice.getBoundingClientRect().bottom),
+      );
+      if (visible === last) return;
+      last = visible;
+      document.documentElement.style.setProperty('--aviso-visible', `${visible}px`);
+    };
+    new ResizeObserver(place).observe(notice);
+    window.addEventListener('scroll', place, { passive: true });
+    place();
+  }
+  document.addEventListener('DOMContentLoaded', clearNotice, { once: true });
+
   if (!fresh || (previous.monitor && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   const image = new URL(previous.image, location.href);
   if (image.origin !== location.origin || !/\.(webp|png)$/i.test(image.pathname)) return;

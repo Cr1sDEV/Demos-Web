@@ -76,6 +76,26 @@ html.entry-gallery::after {
   }
 }
 
+/* Aviso de que la demo no pertenece al negocio. Va primero en el <body> de cada una. */
+#aviso-demo {
+  all: unset;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+  background: #fdf1c7;
+  color: #33290f;
+  font:
+    500 13px/1.45 system-ui,
+    sans-serif;
+  text-align: center;
+  text-wrap: balance;
+}
+#aviso-demo.sobre-cabecera ~ header,
+#aviso-demo.sobre-cabecera ~ #root #site-header {
+  top: var(--aviso-visible, 35px);
+}
+
 /* El enlace pertenece a la galería y mantiene el mismo diseño en las nueve demos. */
 #return-to-monitor {
   all: unset;

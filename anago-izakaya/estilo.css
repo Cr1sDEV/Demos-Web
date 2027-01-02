@@ -160,9 +160,6 @@ footer,
 footer a:hover {
   text-decoration: underline;
 }
-.demo > span {
-  color: #ecdbc1;
-}
 header {
   height: 88px;
   position: relative;
