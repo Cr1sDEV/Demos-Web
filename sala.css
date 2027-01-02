@@ -6,13 +6,14 @@
   cursor: progress;
 }
 .room {
-  --sw: min(70vw, 115svh);
-  --sh: min(65svh, 52vw);
+  --alto: calc(100svh - var(--aviso));
+  --sw: min(70vw, var(--alto) * 1.15);
+  --sh: min(var(--alto) * 0.65, 52vw);
   --edge: clamp(20px, 4.3vw, 100px);
   --light: #ae6330;
   display: grid;
-  height: 100vh;
-  height: 100svh;
+  height: calc(100vh - var(--aviso));
+  height: var(--alto);
   min-height: 460px;
   grid-template-rows: 15% 1fr 19%;
   grid-template-columns: minmax(0, 1fr);
@@ -407,7 +408,7 @@
 @media (max-aspect-ratio: 6/5) {
   .room {
     --sw: 79vw;
-    --sh: min(65svh, 94vw);
+    --sh: min(var(--alto) * 0.65, 94vw);
   }
   .film button {
     width: 4.6vw;
@@ -417,7 +418,7 @@
 @media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
   .room {
     --sw: 80vw;
-    --sh: min(64svh, 147vw);
+    --sh: min(var(--alto) * 0.64, 147vw);
     grid-template-rows: 13% 1fr 22%;
   }
   .signature {
@@ -559,8 +560,8 @@
 @media (max-height: 620px) and (orientation: landscape) {
   .room {
     min-height: 320px;
-    --sw: min(69vw, 112svh);
-    --sh: 63svh;
+    --sw: min(69vw, var(--alto) * 1.12);
+    --sh: calc(var(--alto) * 0.63);
     grid-template-rows: 17% 1fr 18%;
   }
   .deck {

@@ -19,6 +19,8 @@
   --line: #e3deda;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --header: 82px;
+  /* Alto de la franja de aviso. La galería 3D lo descuenta para caber en la ventana. */
+  --aviso: 35px;
   scroll-behavior: smooth;
   scroll-padding-top: var(--header);
 }
@@ -93,6 +95,36 @@ button {
 .skip:focus {
   clip-path: none;
   top: 10px;
+}
+.aviso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--aviso);
+  padding: 8px 16px;
+  background: #fdf1c7;
+  color: #33290f;
+  font:
+    500 13px/1.45 system-ui,
+    sans-serif;
+  text-align: center;
+  text-wrap: balance;
+}
+.aviso-catalogo {
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  :root {
+    --aviso: 54px;
+  }
+}
+@media (max-width: 360px) {
+  :root {
+    --aviso: 73px;
+  }
 }
 .wrap {
   width: min(86%, 1300px);

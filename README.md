@@ -206,7 +206,7 @@ La vitrina 3D de Panadería Freire (`panaderia-freire/scene3d.js`) carga de form
 
 ## Aviso de propuesta independiente
 
-Las diecinueve demos son propuestas de Cristóbal Soto y no tienen relación con los negocios que muestran. Cada una lo indica en una franja al inicio de la página y usa `noindex,nofollow` para pedir a los buscadores que no la muestren. No bloquees estas páginas en un `robots.txt`: el buscador necesita abrirlas para leer esa instrucción.
+Las diecinueve demos son propuestas de Cristóbal Soto y no tienen relación con los negocios que muestran. Cada una lo indica en una franja al inicio de la página y usa `noindex,nofollow` para pedir a los buscadores que no la muestren. La portada muestra el mismo aviso arriba y junto a las tarjetas. Usa solo `noindex` para que los buscadores puedan seguir sus enlaces y leer la instrucción de cada demo. No bloquees estas páginas en un `robots.txt`: el buscador necesita abrirlas para leer esa instrucción.
 
 ## Portada del catálogo
 
